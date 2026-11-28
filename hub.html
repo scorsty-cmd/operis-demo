@@ -12,39 +12,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-cream: #f7f5f0;
-  --bg-card: #ffffff;
-  --bg-navy: #0e1526;
-  --bg-navy-soft: #162038;
-  --accent: #0e8f5c;
+  --bg-cream: #08090C;
+  --bg-card: #121621;
+  --bg-navy: #EDEAE3;
+  --bg-navy-soft: #181D2B;
+  --accent: #18b58d;
   --accent-bright: #18b58d;
-  --accent-soft: rgba(14, 143, 92, 0.09);
-  --amber: #d97706;
-  --blue: #0284c7;
-  --indigo: #4f46e5;
-  --teal: #0f766e;
-  --text-main: #0e1526;
-  --text-body: #3f4a5e;
-  --text-muted: #647087;
-  --border: rgba(14, 21, 38, 0.10);
-  --border-strong: rgba(14, 21, 38, 0.16);
-  --shadow-sm: 0 4px 16px rgba(14, 21, 38, 0.04);
-  --shadow-md: 0 16px 38px rgba(14, 21, 38, 0.08);
-  --shadow-lg: 0 26px 60px rgba(14, 21, 38, 0.16);
+  --accent-soft: rgba(24, 181, 141, 0.14);
+  --amber: #f59e0b;
+  --blue: #38bdf8;
+  --indigo: #818cf8;
+  --teal: #2dd4bf;
+  --text-main: #EDEAE3;
+  --text-body: #B5BCC9;
+  --text-muted: #7C8596;
+  --border: rgba(237, 234, 227, 0.11);
+  --border-strong: rgba(237, 234, 227, 0.20);
+  --shadow-sm: 0 6px 22px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 28px 66px rgba(0, 0, 0, 0.62);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #08090C; }
 
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-cream);
+  background-color: #08090C;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(24, 181, 141, 0.09), transparent 34%),
-    radial-gradient(circle at 88% 10%, rgba(2, 132, 199, 0.06), transparent 30%),
-    linear-gradient(rgba(14, 21, 38, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 21, 38, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    radial-gradient(circle at 14% 0%, rgba(24, 181, 141, 0.13), transparent 36%),
+    radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.08), transparent 32%),
+    linear-gradient(rgba(237, 234, 227, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 234, 227, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
@@ -57,12 +57,12 @@ body {
   padding: 0 24px;
 }
 
-/* ===== NAVBAR ===== */
+/* ===== NAVBAR (DARK OBSIDIAN GLASS) ===== */
 header.navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(247, 245, 240, 0.88);
+  background: rgba(8, 9, 12, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
@@ -112,7 +112,7 @@ header.navbar {
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(14, 143, 92, 0.32); }
 
 .btn-secondary {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--bg-navy);
   font-weight: 700;
   font-size: 13.5px;
@@ -126,7 +126,7 @@ header.navbar {
   gap: 7px;
   transition: all 0.2s;
 }
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(24, 181, 141, 0.08); }
 
 /* ===== HERO HEADER ===== */
 .hub-hero {
@@ -139,8 +139,8 @@ header.navbar {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  background: rgba(18, 22, 33, 0.85);
+  border: 1px solid rgba(24, 181, 141, 0.28);
   box-shadow: var(--shadow-sm);
   color: var(--bg-navy);
   font-size: 12px;
@@ -187,8 +187,8 @@ header.navbar {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
+  background: rgba(18, 22, 33, 0.82);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 12px 16px;
@@ -212,11 +212,11 @@ header.navbar {
   cursor: pointer;
   transition: all 0.2s;
 }
-.filter-btn:hover { background: var(--bg-cream); color: var(--bg-navy); }
+.filter-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--bg-navy); }
 .filter-btn.active {
-  background: var(--bg-navy);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(14, 21, 38, 0.16);
+  background: var(--accent);
+  color: #04130d;
+  box-shadow: 0 4px 16px rgba(24, 181, 141, 0.32);
 }
 
 .search-wrap {
@@ -229,7 +229,7 @@ header.navbar {
   padding: 9px 14px 9px 36px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: var(--bg-cream);
+  background: #0B0E14;
   color: var(--bg-navy);
   font-family: inherit;
   font-size: 13px;
@@ -237,7 +237,7 @@ header.navbar {
   outline: none;
   transition: border-color 0.2s, background 0.2s;
 }
-.search-wrap input:focus { border-color: var(--accent); background: #ffffff; }
+.search-wrap input:focus { border-color: var(--accent); background: #121621; }
 .search-wrap .s-ic {
   position: absolute;
   left: 13px;
@@ -486,7 +486,7 @@ footer.corp-footer {
   <div class="navbar-inner">
     <a href="index.html" class="brand">
       <div class="brand-logo">
-        <img src="assets/operis_emblem_light.png" alt="Operis AI Logo">
+        <img src="assets/operis_emblem_dark.png" alt="Operis AI Logo">
       </div>
       <div>
         <div class="brand-name">operis<span>AI</span></div>
