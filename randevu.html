@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operis AI — 7/24 Randevu & Ön Eleme AI Demosu | Diş, Estetik, Veteriner, Oto, Pilates, Eğitim</title>
+<meta name="description" content="Operis AI 7/24 WhatsApp & Instagram Yapay Zeka Asistanı Canlı Demosu: Diş klinikleri, estetik merkezleri, veterinerler, oto servisler, pilates stüdyoları ve eğitim kurumları için insan gibi konuşan AI danışman.">
+<link rel="canonical" href="https://operisai.com.tr/randevu.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090C;
+  --bg-elev: #0E1117;
+  --bg-card: #131722;
+  --bg-card-2: #181D2B;
+  --border: rgba(237, 234, 227, 0.10);
+  --border-strong: rgba(237, 234, 227, 0.18);
+  --text: #EDEAE3;
+  --text-soft: #B5BCC9;
+  --text-muted: #7C8596;
+  --accent: #18b58d;
+  --accent-dark: #0e8f5c;
+  --accent-glow: rgba(24, 181, 141, 0.16);
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --sky: #38bdf8;
+  --wa-bg: #0b141a;
+  --wa-header: #1f2c34;
+  --wa-in: #202c33;
+  --wa-out: #005c4b;
+  --wa-input: #2a3942;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(24, 181, 141, 0.12), transparent 34%),
+    radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.08), transparent 32%);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ===== NAVBAR ===== */
+header.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(8, 9, 12, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #18b58d, #0e8f5c);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #08090C; font-size: 16px;
+  box-shadow: 0 6px 18px rgba(24, 181, 141, 0.28);
+}
+.brand-name { font-weight: 800; font-size: 18px; letter-spacing: -0.4px; }
+.brand-name span { color: var(--accent); }
+.brand-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 0.6px; text-transform: uppercase; font-weight: 700; }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn-ghost {
+  background: rgba(255,255,255,0.04); color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+  text-decoration: none; cursor: pointer; font-family: inherit;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary {
+  background: linear-gradient(135deg, #18b58d, #0e8f5c); color: #04130d;
+  border: none; border-radius: 999px; padding: 9px 17px;
+  font-size: 12.5px; font-weight: 800; text-decoration: none;
+  cursor: pointer; font-family: inherit; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: 0 6px 20px rgba(24, 181, 141, 0.28);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(24, 181, 141, 0.38); }
+
+/* ===== CONTAINER & HERO ===== */
+.container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 56px; }
+.top-header {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 18px; margin-bottom: 20px;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 700; color: var(--accent);
+  background: var(--accent-glow); border: 1px solid rgba(24,181,141,0.28);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+}
+.pulse {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(24,181,141,0.7); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(24,181,141,0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(24,181,141,0); }
+  100% { box-shadow: 0 0 0 0 rgba(24,181,141,0); }
+}
+.top-header h1 {
+  font-size: clamp(24px, 3vw, 36px); font-weight: 800; letter-spacing: -0.9px; line-height: 1.14;
+}
+.top-header h1 span { color: var(--accent); }
+.top-header p { color: var(--text-soft); font-size: 14.5px; max-width: 680px; margin-top: 6px; }
+
+.biz-customizer {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 8px 12px; border-radius: 14px;
+}
+.biz-customizer label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+.biz-customizer input {
+  background: var(--bg-elev); border: 1px solid var(--border-strong); color: var(--text);
+  border-radius: 9px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+  font-family: inherit; width: 210px; outline: none;
+}
+.biz-customizer input:focus { border-color: var(--accent); }
+
+/* ===== SECTOR TABS ===== */
+.sector-bar {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.sector-tab {
+  background: var(--bg-card); color: var(--text-soft);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 14px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.sector-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.sector-tab.active {
+  background: linear-gradient(135deg, rgba(24,181,141,0.18), rgba(14,143,92,0.08));
+  border-color: var(--accent); color: var(--text);
+  box-shadow: 0 6px 20px rgba(24,181,141,0.14);
+}
+.sector-tab .s-badge {
+  font-size: 10px; padding: 2px 6px; border-radius: 999px;
+  background: rgba(255,255,255,0.07); color: var(--text-muted);
+}
+.sector-tab.active .s-badge { background: var(--accent); color: #04130d; font-weight: 800; }
+
+/* ===== MAIN WORKSPACE GRID ===== */
+.workspace {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 20px; align-items: start;
+}
+
+/* ===== WHATSAPP SIMULATOR ===== */
+.wa-shell {
+  background: var(--wa-bg); border: 1px solid var(--border-strong);
+  border-radius: 22px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  display: flex; flex-direction: column; height: 690px;
+}
+.wa-header {
+  background: var(--wa-header); padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.wa-profile { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.wa-avatar {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #18b58d, #0e8f5c);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  position: relative;
+}
+.wa-avatar::after {
+  content: ""; position: absolute; bottom: 1px; right: 1px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #25d366; border: 2px solid var(--wa-header);
+}
+.wa-title { font-weight: 800; font-size: 14.5px; color: #e9edef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-status { font-size: 11.5px; color: #8696a0; display: flex; align-items: center; gap: 6px; }
+.ai-mode-pill {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: rgba(24,181,141,0.18); color: #5eead4; border: 1px solid rgba(24,181,141,0.3);
+}
+.wa-hdr-btns { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all 0.2s;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+.wa-chips {
+  background: #111b21; padding: 9px 12px;
+  display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,0.05);
+  scrollbar-width: none;
+}
+.wa-chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; background: #1f2c34; color: #d1d7db;
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 999px;
+  padding: 6px 11px; font-size: 11.8px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all 0.18s;
+}
+.chip:hover { border-color: var(--accent); color: #fff; background: rgba(24,181,141,0.16); }
+
+.wa-messages {
+  flex: 1; overflow-y: auto; padding: 16px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.msg {
+  max-width: 84%; padding: 9px 12px 7px; border-radius: 12px;
+  font-size: 13.6px; line-height: 1.48; position: relative; word-wrap: break-word;
+  white-space: pre-wrap; animation: msgIn 0.22s ease;
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.msg.in { align-self: flex-start; background: var(--wa-in); color: #e9edef; border-top-left-radius: 3px; }
+.msg.out { align-self: flex-end; background: var(--wa-out); color: #e9edef; border-top-right-radius: 3px; }
+.msg-meta {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  font-size: 10px; color: rgba(233,237,239,0.58); margin-top: 4px;
+}
+.ticks { color: #53bdeb; font-weight: 700; }
+
+.rich-card {
+  margin-top: 8px; background: rgba(8, 12, 18, 0.65);
+  border: 1px solid rgba(24,181,141,0.38); border-radius: 11px;
+  padding: 10px 12px; font-size: 12.5px;
+}
+.rich-card.urgent { border-color: rgba(244,63,94,0.55); background: rgba(244,63,94,0.10); }
+.rich-card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 800; color: var(--accent); margin-bottom: 6px; font-size: 12px;
+}
+.rich-card.urgent .rich-card-head { color: #fb7185; }
+.rich-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; color: #d1d7db; font-size: 12px; }
+.rich-card-grid span b { color: #fff; }
+
+.typing-bubble {
+  align-self: flex-start; background: var(--wa-in); padding: 10px 14px;
+  border-radius: 12px; border-top-left-radius: 3px; display: inline-flex; gap: 5px;
+}
+.typing-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #8696a0;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes bounce { 0%,80%,100% { transform: scale(0.75); opacity: 0.45; } 40% { transform: scale(1.1); opacity: 1; } }
+
+.wa-input-bar {
+  background: var(--wa-header); padding: 10px 12px;
+  display: flex; align-items: center; gap: 8px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.wa-input-bar input {
+  flex: 1; background: var(--wa-input); color: #e9edef;
+  border: 1px solid transparent; border-radius: 22px;
+  padding: 10px 15px; font-size: 13.5px; font-family: inherit; outline: none;
+}
+.wa-input-bar input:focus { border-color: rgba(24,181,141,0.5); }
+.wa-input-bar input::placeholder { color: #8696a0; }
+.mic-btn, .send-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; transition: all 0.2s; flex-shrink: 0;
+}
+.mic-btn { background: rgba(255,255,255,0.08); color: #e9edef; }
+.mic-btn.recording { background: var(--rose); color: #fff; animation: pulse 1.2s infinite; }
+.send-btn { background: var(--accent); color: #04130d; font-weight: 800; }
+.send-btn:hover { background: #22d3a5; }
+
+/* ===== RIGHT CRM & COMMAND PANEL ===== */
+.crm-panel {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
+  min-height: 690px;
+}
+.crm-top {
+  padding: 16px 18px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(24,181,141,0.07), transparent);
+}
+.crm-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.crm-top h2 { font-size: 15.5px; font-weight: 800; }
+.crm-sub { font-size: 12px; color: var(--text-muted); }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kpi {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 11px;
+}
+.kpi-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+.kpi-val { font-size: 17px; font-weight: 800; color: var(--text); margin-top: 2px; }
+.kpi-val.green { color: var(--accent); }
+.kpi-val.amber { color: var(--amber); }
+
+.crm-tabs {
+  display: flex; border-bottom: 1px solid var(--border); padding: 0 12px; gap: 4px;
+  background: var(--bg-elev);
+}
+.crm-tab {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-muted); padding: 11px 12px; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all 0.2s;
+}
+.crm-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.crm-body { padding: 16px; flex: 1; overflow-y: auto; max-height: 495px; }
+.crm-section { display: none; }
+.crm-section.active { display: block; }
+
+.lead-card {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+}
+.lead-card.highlight { border-color: rgba(24,181,141,0.45); background: rgba(24,181,141,0.06); }
+.lead-card.urgent-card { border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.08); }
+.lead-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.lead-title { font-weight: 800; font-size: 13.5px; }
+.badge {
+  font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+}
+.badge.green { background: rgba(24,181,141,0.18); color: #5eead4; }
+.badge.amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
+.badge.rose { background: rgba(244,63,94,0.2); color: #fda4af; }
+.lead-meta { font-size: 12px; color: var(--text-soft); display: flex; flex-wrap: wrap; gap: 8px 14px; }
+
+.service-item {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 12px; padding: 11px 13px; margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  cursor: pointer; transition: all 0.18s;
+}
+.service-item:hover { border-color: var(--accent); transform: translateX(2px); }
+.service-name { font-weight: 700; font-size: 13px; }
+.service-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+.service-price { font-weight: 800; font-size: 12.5px; color: var(--accent); white-space: nowrap; }
+
+.step-box {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 13px; padding: 12px 14px; margin-bottom: 10px;
+}
+.step-num { font-size: 11px; color: var(--accent); font-weight: 800; margin-bottom: 3px; }
+.step-box h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+.step-box p { font-size: 12.3px; color: var(--text-soft); }
+
+.pilot-bar {
+  margin-top: 22px; background: linear-gradient(135deg, #131b2c, #0f1f1c);
+  border: 1px solid rgba(24,181,141,0.28); border-radius: 18px;
+  padding: 20px 22px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 16px;
+}
+.pilot-bar h3 { font-size: 18px; font-weight: 800; }
+.pilot-bar p { font-size: 13.5px; color: var(--text-soft); margin-top: 3px; }
+
+@media (max-width: 980px) {
+  .workspace { grid-template-columns: 1fr; }
+  .wa-shell { height: 610px; }
+  .crm-panel { min-height: auto; }
+}
+@media (max-width: 600px) {
+  .nav-inner { padding: 10px 14px; }
+  .container { padding: 16px 14px 44px; }
+  .biz-customizer { width: 100%; }
+  .biz-customizer input { flex: 1; width: auto; }
+  .kpi-row { grid-template-columns: repeat(3, 1fr); }
+  .kpi-val { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="https://operisai.com.tr/">
+      <div class="brand-mark">O</div>
+      <div>
+        <div class="brand-name">Operis<span>AI</span></div>
+        <div class="brand-sub">7/24 Randevu & Ön Eleme</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a class="btn-ghost" href="https://operisai.com.tr/hub.html">Tüm Demolar</a>
+      <a class="btn-primary" id="navWaCta" href="https://wa.me/905464827930?text=Merhaba%2C%2014%20g%C3%BCn%20%C3%BCcretsiz%20AI%20randevu%20asistan%C4%B1%20pilotu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">14 Gün Ücretsiz Pilot</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="top-header">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span> CANLI İNSAN GİBİ YAPAY ZEKA DANIŞMANI · 6 SEKTÖR</div>
+      <h1><span id="heroBizName">Dent Konak</span> için 7/24 <span>WhatsApp & DM</span> Asistanı</h1>
+      <p id="heroSubtitle">Bot kalıpları olmadan, gerçek bir klinik koordinatörü gibi her soruyu yanıtlar, ön eleme yapar ve randevuyu anında takvime işler. İstediğiniz her soruyu yazın veya mikrofonla sorun.</p>
+    </div>
+    <div class="biz-customizer">
+      <label for="bizInput">İşletme Adı</label>
+      <input id="bizInput" type="text" placeholder="Kendi işletme adınızı yazın...">
+      <button class="btn-ghost" id="applyBizBtn" type="button">Uygula</button>
+    </div>
+  </section>
+
+  <nav class="sector-bar" id="sectorBar" aria-label="Sektör seçimi"></nav>
+
+  <section class="workspace">
+    <!-- LEFT: WHATSAPP LIVE SIMULATOR -->
+    <div class="wa-shell">
+      <div class="wa-header">
+        <div class="wa-profile">
+          <div class="wa-avatar" id="waAvatar">🦷</div>
+          <div style="min-width:0">
+            <div class="wa-title" id="waTitle">Dent Konak · Selin</div>
+            <div class="wa-status">
+              <span id="waStatusText">çevrimiçi · 3 sn yanıt</span>
+              <span class="ai-mode-pill" id="aiModePill">Canlı AI</span>
+            </div>
+          </div>
+        </div>
+        <div class="wa-hdr-btns">
+          <button class="icon-btn" id="resetBtn" type="button" title="Sohbeti sıfırla">↻ Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="wa-chips" id="quickChips"></div>
+
+      <div class="wa-messages" id="chatBox"></div>
+
+      <form class="wa-input-bar" id="chatForm">
+        <button class="mic-btn" id="micBtn" type="button" title="Sesli soru sor (Türkçe)">🎤</button>
+        <input id="msgInput" type="text" autocomplete="off" placeholder="İstediğiniz her şeyi sorun (fiyat, ağrı, taksit, randevu, acil durum)...">
+        <button class="send-btn" type="submit" aria-label="Gönder">➤</button>
+      </form>
+    </div>
+
+    <!-- RIGHT: LIVE CRM & CALENDAR -->
+    <aside class="crm-panel">
+      <div class="crm-top">
+        <div class="crm-top-row">
+          <div>
+            <h2>Canlı İşletme CRM & Randevu Paneli</h2>
+            <div class="crm-sub" id="crmSub">AI sohbetinden tespit edilen talepler anlık buraya ve sekreter WhatsApp'ına düşer</div>
+          </div>
+          <span class="badge green mono" id="crmLiveTag">SYNC OK</span>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-lbl">Lead Skoru</div>
+            <div class="kpi-val green" id="kpiScore">%62</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Tespit Edilen Niyet</div>
+            <div class="kpi-val amber" id="kpiIntent" style="font-size:13.5px;padding-top:3px">Karşılama</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Oluşan Kayıt</div>
+            <div class="kpi-val" id="kpiCount">1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crm-tabs">
+        <button class="crm-tab active" data-tab="leads" type="button">📋 Canlı Talepler</button>
+        <button class="crm-tab" data-tab="services" type="button">💎 Hizmet & Fiyatlar</button>
+        <button class="crm-tab" data-tab="setup" type="button">⚡ 1 Günde Kurulum</button>
+      </div>
+
+      <div class="crm-body">
+        <div class="crm-section active" id="tab-leads">
+          <div id="crmList"></div>
+        </div>
+        <div class="crm-section" id="tab-services">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Herhangi bir hizmete tıklayın — WhatsApp'ta anında gerçekçi bir danışan gibi soralım:</p>
+          <div id="serviceList"></div>
+        </div>
+        <div class="crm-section" id="tab-setup">
+          <div class="step-box">
+            <div class="step-num mono">ADIM 01 · 15 DAKİKA</div>
+            <h4>İşletme Bilgi Bankası</h4>
+            <p>Hizmet/fiyat aralığınız, çalışma saatleriniz, adresiniz ve sekreter WhatsApp numaranız sisteme tanımlanır. AI dışarıdan bilgi uydurmaz.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num mono">ADIM 02 · 2 SAAT</div>
+            <h4>WhatsApp & Instagram DM + Takvim Bağlantısı</h4>
+            <p>Mevcut WhatsApp Business hattınıza veya Instagram DM'inize bağlanır. Onaylanan her randevu Google Takvim'e ve yetkili WhatsApp'ına düşer.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num mono">ADIM 03 · 14 GÜN ÜCRETSİZ PİLOT</div>
+            <h4>Risksiz Canlı Test</h4>
+            <p>14 gün boyunca gece-gündüz gerçek müşterilerinize nasıl cevap verdiğini izlersiniz. Memnun kalmazsanız tek kuruş ödemezsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="pilot-bar">
+    <div>
+      <h3>Bu asistanı <span id="pilotBizName">işletmeniz</span> için 14 gün ücretsiz kuralım</h3>
+      <p>Kendi hizmet listeniz, fiyatlarınız ve marka dilinizle 24 saat içinde canlıya alıyoruz.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn-primary" id="pilotWaBtn" href="https://wa.me/905464827930" target="_blank" rel="noopener">WhatsApp'tan Pilot Başlat</a>
+      <a class="btn-ghost" href="tel:+905464827930">📞 0546 482 79 30</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const AI_PROXY_URL = "https://ai.operisai.com.tr/chat";
+
+const SECTORS = {
+  dis_klinigi: {
+    key: "dis_klinigi",
+    label: "Diş Kliniği",
+    short: "Sağlık",
+    icon: "🦷",
+    defaultBiz: "Dent Konak Ağız & Diş Sağlığı",
+    agentName: "Selin",
+    agentRole: "Hasta İlişkileri Koordinatörü",
+    subtitle: "İmplant, zirkonyum, kanal tedavisi, ağrı ve taksit sorularına gerçek bir klinik koordinatörü gibi empatik ve net cevap verir; muayene randevusunu takvime işler.",
+    hours: "Hafta içi 09:00–20:00, Cumartesi 09:30–17:00 (Pazar kapalı)",
+    location: "Alsancak / Konak, İzmir — Kıbrıs Şehitleri yakını, otopark anlaşmalı",
+    payment: "Kredi kartına 6–9 taksit, nakit/havale avantajı, ücretsiz panoramik ön değerlendirme",
+    safetyRule: "ASLA tıbbi teşhis koyma, antibiyotik/ağrı kesici adı veya dozu önerme. Şiddetli ağrı/şişlik varsa empatiyle yaklaş ve aynı gün acil muayene slotu öner.",
+    greeting: (biz) => `Merhaba, ${biz}'tan Selin ben 👋 Diş tedavileri, fiyat aralıkları veya uygun bir muayene saati için aklınızdaki her şeyi sorabilirsiniz. Nasıl yardımcı olabilirim?`,
+    chips: [
+      "İmplant fiyatları ne kadar, taksit var mı?",
+      "Gece dişim çok ağrıyor yarın yer var mı?",
+      "Zirkonyum kaplama kaç günde bitiyor?",
+      "Yarın saat 14:30 için muayene randevusu alabilir miyim?",
+      "Çocuk diş hekiminiz var mı?"
+    ],
+    services: [
+      { name: "İmplant Tedavisi (Alman / İsviçre)", price: "14.500 – 24.000 TL", desc: "3D tomografi planlamalı, ömür boyu sertifikalı", q: "İmplant fiyatları ve markaları hakkında bilgi alabilir miyim?" },
+      { name: "Zirkonyum Kaplama (Diş Başı)", price: "5.500 – 7.200 TL", desc: "Doğal ışık geçirgenliği, 4–5 günde teslim", q: "Zirkonyum kaplama kaç günde bitiyor ve diş başı fiyat nedir?" },
+      { name: "Kanal Tedavisi & Dolgu", price: "3.200 – 5.800 TL", desc: "Dijital apex ölçümü, tek seansta ağrısız işlem", q: "Ağrıyan dişim için kanal tedavisi fiyatı ve süresi nedir?" },
+      { name: "Diş Taşı Temizliği & Beyazlatma", price: "2.400 – 6.500 TL", desc: "Ofis tipi lazer beyazlatma + polisaj", q: "Diş taşı temizliği ve beyazlatma yaptırmak istiyorum, fiyat nedir?" }
+    ],
+    initialLead: { code: "#RND-4102", name: "Mehmet K.", detail: "İmplant ön muayene · Yarın 11:00", status: "Takvime İşlendi", tone: "green" }
+  },
+
+  veteriner: {
+    key: "veteriner",
+    label: "Veteriner & Pet",
+    short: "7/24 Acil",
+    icon: "🐾",
+    defaultBiz: "Konak Veteriner Kliniği",
+    agentName: "Ece",
+    agentRole: "Klinik Koordinatörü",
+    subtitle: "Aşı takvimi, kısırlaştırma, pet kuaför ve gece acil durumlarında panik içindeki hasta sahibini sakinleştirir; acil vakaları anında nöbetçi hekime yönlendirir.",
+    hours: "Her gün 09:00–21:00 · 7/24 Nöbetçi Acil Müdahale Hattı aktif",
+    location: "Konak / Alsancak, İzmir — Kapı önü araç bırakma ve ücretsiz otopark",
+    payment: "Kredi kartına taksit, çoklu aşı paketi indirimi, mikroçip + pasaport kaydı",
+    safetyRule: "ASLA evde ilaç/insan ilacı önerme. Zehirlenme, nefes darlığı, trafik kazası, sürekli kusma/kanama gibi acil belirtilerde derhal 'ACİL' olarak işaretle ve nöbetçi hekime yönlendir.",
+    greeting: (biz) => `Merhaba, ${biz}'nden Ece ben 🐾 Minik dostunuzla ilgili aşı, muayene, kısırlaştırma ya da acil bir durum varsa hemen yazabilirsiniz. Kedi mi köpek mi, kaç aylık/yaşında?`,
+    chips: [
+      "Yavru kedim için karma aşı fiyatı nedir?",
+      "Köpeğim az önce çikolata yedi ne yapmalıyım?!",
+      "Kedi kısırlaştırma fiyatları ve bakım süreci?",
+      "Yarın 16:00'da muayene randevusu alabilir miyiz?",
+      "Pet kuaför ve tırnak kesimi yapıyor musunuz?"
+    ],
+    services: [
+      { name: "Genel Muayene & Check-Up", price: "950 TL", desc: "Fiziksel muayene, ateş, kulak/diş kontrolü", q: "Genel muayene ücreti nedir, bugün gelebilir miyiz?" },
+      { name: "Karma / Kuduz / Lösemi Aşıları", price: "850 – 1.250 TL", desc: "Orijinal soğuk zincir aşısı + dijital aşı hatırlatma", q: "Yavru kedimin karma ve kuduz aşıları için fiyat ve takvim nedir?" },
+      { name: "Kısırlaştırma Operasyonu", price: "4.500 – 7.500 TL", desc: "Gaz anestezisi + operasyon öncesi kan tahlili", q: "Kedi kısırlaştırma ücreti ne kadar, gaz anestezisi mi kullanıyorsunuz?" },
+      { name: "7/24 Acil Müdahale & Yatış", price: "Öncelikli Triyaj", desc: "Nöbetçi veteriner hekim, dijital röntgen & kan cihazı", q: "Gece acil bir durumda nöbetçi hekiminiz açık mı?" }
+    ],
+    initialLead: { code: "#VET-2084", name: "Ayşe T. (Pamuk - Kedi)", detail: "Karma Aşı 2. Doz · Bugün 17:30", status: "Onaylandı", tone: "green" }
+  },
+
+  estetik_guzellik: {
+    key: "estetik_guzellik",
+    label: "Estetik & Güzellik",
+    short: "IG DM",
+    icon: "✨",
+    defaultBiz: "Aura Estetik & Güzellik",
+    agentName: "Defne",
+    agentRole: "Güzellik & İşlem Danışmanı",
+    subtitle: "Instagram reklamlarından gelen lazer, cilt bakımı ve paket sorularını 3 saniyede sıcak bir danışman gibi yanıtlar; soğumadan ön görüşme randevusu alır.",
+    hours: "Salı–Pazar 10:00–20:00 (Pazartesi kapalı)",
+    location: "Bostanlı / Karşıyaka, İzmir — Tramvay 2 dk, vale hizmeti",
+    payment: "Seans başı ödeme veya 6–8 seans paketlerde %20 indirim, kredi kartına 6 taksit",
+    safetyRule: "Tıbbi garanti/kesin sonuç sözü verme; cilt/kıl tipine göre uzman analizinde netleşeceğini nazikçe belirt ve ücretsiz cilt/kıl analizi randevusu öner.",
+    greeting: (biz) => `Merhaba, ${biz}'ten Defne ben ✨ Lazer epilasyon, medikal cilt bakımı ya da paket kampanyalarımızla ilgili merak ettiğiniz her şeyi sorabilirsiniz. Hangi işlemle ilgileniyordunuz?`,
+    chips: [
+      "Tüm vücut buz lazer paket fiyatı nedir?",
+      "Hydrafacial cilt bakımı kaç dakika sürüyor?",
+      "Yazın lazer epilasyon yapılır mı?",
+      "Cumartesi 13:00'te ücretsiz analiz randevusu var mı?",
+      "Seans paketlerinde taksit imkanı var mı?"
+    ],
+    services: [
+      { name: "Buz Lazer Epilasyon (Tüm Vücut)", price: "1.950 TL / Seans", desc: "FDA onaylı diyot/alexandrite başlık, 8 seans pakette %20 indirim", q: "Tüm vücut buz lazer tek seans ve 8 seans paket fiyatı nedir?" },
+      { name: "Hydrafacial Medikal Cilt Bakımı", price: "2.200 TL", desc: "60 dk derin gözenek temizliği + LED terapi", q: "Hydrafacial cilt bakımı neleri kapsıyor ve fiyat nedir?" },
+      { name: "Bölgesel İncelme (G5 + Lenf Drenaj)", price: "1.400 TL / Seans", desc: "6 seanslık sıkılaşma protokolü", q: "Bölgesel incelme paketleriniz hakkında bilgi alabilir miyim?" },
+      { name: "Kaş Laminasyon & İpek Kirpik", price: "1.100 – 1.650 TL", desc: "Doğal lifting, 6–8 hafta kalıcılık", q: "İpek kirpik ve kaş laminasyonu için bu hafta yer var mı?" }
+    ],
+    initialLead: { code: "#EST-7741", name: "Zeynep A.", detail: "Buz Lazer Ücretsiz Analiz · Yarın 14:00", status: "IG DM'den Geldi", tone: "green" }
+  },
+
+  oto_servis: {
+    key: "oto_servis",
+    label: "Oto Servis & Detailing",
+    short: "Atölye",
+    icon: "🚗",
+    defaultBiz: "Ege Pro Oto Servis & Detailing",
+    agentName: "Mert",
+    agentRole: "Servis Danışmanı",
+    subtitle: "Atölye yoğunluğunda telefonlara bakılamazken aracın marka-model-yılını ve işlemi toplar, net fiyat aralığı verir ve lift randevusunu oluşturur.",
+    hours: "Pazartesi–Cumartesi 08:30–19:00",
+    location: "Bornova / 3. Sanayi Sitesi, İzmir — Müşteri bekleme salonu & ikame araç desteği",
+    payment: "Kredi kartına 6 taksit, faturalı 1 yıl işçilik garantisi",
+    safetyRule: "Aracı lifte almadan kesin mekanik arıza teşhisi koyma; arıza lambası veya ses şikayetinde ücretsiz bilgisayarlı arıza tespit randevusu öner.",
+    greeting: (biz) => `Merhaba, ${biz}'ten Mert ben 🚗 Periyodik bakım, seramik kaplama, PPF ya da arıza tespiti için yazabilirsiniz. Aracınızın marka, model ve yılını paylaşırsanız hemen net bilgi vereyim.`,
+    chips: [
+      "2021 Volkswagen Golf 1.5 TSI periyodik bakım ne kadar?",
+      "Seramik kaplama ve PPF kaç gün sürüyor?",
+      "Motor arıza lambası yandı bugün bakabilir misiniz?",
+      "Yarın sabah 10:00'da bakım randevusu alabilir miyim?",
+      "Orijinal parça mı kullanıyorsunuz, garanti var mı?"
+    ],
+    services: [
+      { name: "Periyodik Yağ & Filtre Bakımı", price: "4.800 – 7.500 TL", desc: "Castrol/Liqui Moly + Mann filtre + 32 nokta kontrol", q: "Aracım için periyodik bakım fiyatı ve hangi yağı kullandığınızı öğrenebilir miyim?" },
+      { name: "9H Seramik Kaplama + Pasta Cila", price: "12.500 – 18.000 TL", desc: "2 yıl garantili, 2 gün teslim süresi", q: "Seramik kaplama işlemi kaç gün sürüyor ve garanti kapsamı nedir?" },
+      { name: "TPU Şeffaf PPF Kaput / Tam Araç", price: "14.000 TL'den başlar", desc: "Kendi kendini yenileyen 190 mikron film", q: "Ön kaput ve tampon için PPF kaplama fiyatı nedir?" },
+      { name: "Bilgisayarlı Arıza Tespiti & Fren", price: "Ücretsiz Tespit", desc: "OBD profesyonel tarama + şeffaf onaylı teklif", q: "Aracımda motor arıza ışığı yandı, bugün tespit yapabilir misiniz?" }
+    ],
+    initialLead: { code: "#OTO-3319", name: "Burak Y.", detail: "2022 BMW 320i Periyodik Bakım · Yarın 09:30", status: "Lift Ayrıldı", tone: "green" }
+  },
+
+  spor_pilates: {
+    key: "spor_pilates",
+    label: "Spor & Pilates",
+    short: "Stüdyo",
+    icon: "🧘",
+    defaultBiz: "Nova Reformer Pilates Studio",
+    agentName: "Zeynep",
+    agentRole: "Stüdyo Koordinatörü",
+    subtitle: "Eğitmenler dersteyken gelen reformer pilates, grup ders saati ve üyelik sorularını anında yanıtlar; ücretsiz/indirimli deneme dersine kaydeder.",
+    hours: "Pazartesi–Cumartesi 08:00–21:30 · Pazar 10:00–16:00",
+    location: "Mavişehir / Karşıyaka, İzmir — Duş, dolap ve ücretsiz otopark",
+    payment: "8 / 12 / 24 derslik paketler, arkadaşını getir indirimi, kredi kartına taksit",
+    safetyRule: "Bel/boyun fıtığı veya hamilelik belirtilirse mutlaka fizyoterapist/sertifikalı eğitmen eşliğinde birebir değerlendirme yapılacağını güven vererek belirt.",
+    greeting: (biz) => `Merhaba, ${biz}'dan Zeynep ben 🧘‍♀️ Reformer pilates paketlerimiz, ders saatleri veya ilk deneme dersiniz için merak ettiğiniz her şeyi sorabilirsiniz. Daha önce reformer deneyiminiz oldu mu?`,
+    chips: [
+      "Aylık 8 ve 12 ders reformer fiyatları nedir?",
+      "Bel fıtığım var pilates yapabilir miyim?",
+      "Akşam 19:00 sonrası grup dersi var mı?",
+      "Yarın 18:30 için deneme dersi ayırabilir miyim?",
+      "Birebir (özel) ders ile düet ders farkı nedir?"
+    ],
+    services: [
+      { name: "İlk Tanışma & Postür Analizi Dersi", price: "Ücretsiz / 450 TL", desc: "45 dk birebir değerlendirme + alet tanıtımı", q: "İlk deneme dersi için uygun saatleriniz neler?" },
+      { name: "8 Derslik Grup Reformer Paketi", price: "4.400 TL", desc: "Maksimum 4 kişilik butik grup, 5 hafta geçerli", q: "8 derslik grup reformer paketi fiyatı ve saatleri nedir?" },
+      { name: "12 Derslik Birebir (PT) Paket", price: "9.600 TL", desc: "Size özel eğitmen, esnek saat ve fıtık/hamilelik uyumlu", q: "Birebir özel reformer pilates paketi hakkında bilgi alabilir miyim?" },
+      { name: "Hamile Pilatesi & Klinik Reformer", price: "850 TL / Ders", desc: "Fizyoterapist eşliğinde güvenli program", q: "Hamile pilatesi veya bel fıtığı için özel programınız var mı?" }
+    ],
+    initialLead: { code: "#PLT-5510", name: "Selin D.", detail: "Reformer Deneme Dersi · Yarın 19:00", status: "Slot Ayrıldı", tone: "green" }
+  },
+
+  egitim_kurs: {
+    key: "egitim_kurs",
+    label: "Eğitim & Dil Kursu",
+    short: "Kayıt",
+    icon: "🎓",
+    defaultBiz: "Ege Akademi Dil & Sınav Merkezi",
+    agentName: "Cem",
+    agentRole: "Eğitim Danışmanı",
+    subtitle: "Kayıt döneminde aynı anda 5 kuruma yazan öğrenci ve velilere ilk ve en net cevabı verir; seviye tespiti ve kayıt görüşmesi randevusu oluşturur.",
+    hours: "Her gün 09:30–20:30",
+    location: "Bornova / Alsancak, İzmir — Metroya 3 dk yürüme mesafesi",
+    payment: "Erken kayıt %15 indirimi, 9 aya kadar taksit, ücretsiz seviye tespit sınavı",
+    safetyRule: "Kesin puan/geçme garantisi verme; devamlılık + haftalık deneme takibiyle öğrencinin hedefine göre plan çıkarıldığını samimiyetle anlat.",
+    greeting: (biz) => `Merhaba, ${biz}'nden Cem ben 🎓 İngilizce konuşma grupları, IELTS/YDS hazırlık ya da genç/çocuk programlarımız hakkında her şeyi sorabilirsiniz. Kendiniz için mi yoksa öğrenciniz için mi bilgi alıyorsunuz?`,
+    chips: [
+      "Genel İngilizce kur fiyatları ve taksit nasıl?",
+      "IELTS hazırlık programı kaç ay sürüyor?",
+      "Sınıflar kaç kişilik, akşam grubu var mı?",
+      "Ücretsiz seviye tespit randevusu alabilir miyim?",
+      "Online mı yüz yüze mi eğitim veriyorsunuz?"
+    ],
+    services: [
+      { name: "Genel İngilizce (A1–C1) Kuru", price: "11.500 TL / Kur", desc: "Max 10 kişilik sınıf + haftalık Speaking Club dahil", q: "Genel İngilizce kur süresi, sınıf mevcudu ve fiyatı nedir?" },
+      { name: "IELTS / TOEFL / YDS Hazırlık", price: "14.900 TL", desc: "12 hafta yoğun program + 8 tam simülasyon sınavı", q: "IELTS hazırlık programı ne zaman başlıyor ve ücreti nedir?" },
+      { name: "Speaking Club & İş İngilizcesi", price: "4.200 TL / Ay", desc: "Native eğitmenle haftada 2 akşam pratik", q: "Sadece konuşma pratiği için akşam grubunuz var mı?" },
+      { name: "Ücretsiz Seviye Tespit & Danışmanlık", price: "Ücretsiz", desc: "20 dk yazılı + sözlü seviye analizi ve yol haritası", q: "Ücretsiz seviye tespit sınavı için bu hafta randevu alabilir miyim?" }
+    ],
+    initialLead: { code: "#EGT-9021", name: "Emre B.", detail: "IELTS Seviye Tespiti · Yarın 17:00", status: "Görüşme Planlandı", tone: "green" }
+  }
+};
+
+// URL Parametreleri (?sektor=veteriner&ad=Konak+Veteriner)
+const params = new URLSearchParams(window.location.search);
+let currentSectorKey = SECTORS[params.get("sektor")] ? params.get("sektor") : "dis_klinigi";
+let customBizName = (params.get("ad") || params.get("isletme") || "").trim();
+let chatHistory = [];
+let leadRecords = [];
+let leadScore = 62;
+let usingCloudAI = true;
+
+const chatBox = document.getElementById("chatBox");
+const crmList = document.getElementById("crmList");
+const serviceList = document.getElementById("serviceList");
+const quickChips = document.getElementById("quickChips");
+const sectorBar = document.getElementById("sectorBar");
+const msgInput = document.getElementById("msgInput");
+const bizInput = document.getElementById("bizInput");
+
+function getSector() { return SECTORS[currentSectorKey]; }
+function getBizName() { return customBizName || getSector().defaultBiz; }
+function nowTime() {
+  const d = new Date();
+  return d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function renderSectorBar() {
+  sectorBar.innerHTML = Object.values(SECTORS).map(s => `
+    <button class="sector-tab ${s.key === currentSectorKey ? "active" : ""}" data-sector="${s.key}" type="button">
+      <span>${s.icon}</span>
+      <span>${s.label}</span>
+      <span class="s-badge">${s.short}</span>
+    </button>
+  `).join("");
+  sectorBar.querySelectorAll(".sector-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentSectorKey = btn.dataset.sector;
+      customBizName = "";
+      bizInput.value = "";
+      initSector();
+    });
+  });
+}
+
+function updatePilotLinks() {
+  const biz = getBizName();
+  const s = getSector();
+  const waText = encodeURIComponent(`Merhaba Fuat Bey, ${biz} (${s.label}) için 7/24 AI randevu asistanı 14 günlük ücretsiz pilotu hakkında görüşmek istiyorum.`);
+  document.getElementById("pilotWaBtn").href = `https://wa.me/905464827930?text=${waText}`;
+  document.getElementById("navWaCta").href = `https://wa.me/905464827930?text=${waText}`;
+  document.getElementById("pilotBizName").textContent = biz;
+}
+
+function renderServices() {
+  const s = getSector();
+  serviceList.innerHTML = s.services.map((srv, idx) => `
+    <div class="service-item" data-idx="${idx}">
+      <div>
+        <div class="service-name">${srv.name}</div>
+        <div class="service-desc">${srv.desc}</div>
+      </div>
+      <div class="service-price">${srv.price}</div>
+    </div>
+  `).join("");
+  serviceList.querySelectorAll(".service-item").forEach(el => {
+    el.addEventListener("click", () => {
+      const srv = s.services[Number(el.dataset.idx)];
+      if (srv) sendUserMessage(srv.q);
+    });
+  });
+}
+
+function renderCRM() {
+  document.getElementById("kpiScore").textContent = `%${leadScore}`;
+  document.getElementById("kpiCount").textContent = String(leadRecords.length);
+  crmList.innerHTML = leadRecords.map(r => `
+    <div class="lead-card ${r.urgent ? "urgent-card" : (r.fresh ? "highlight" : "")}">
+      <div class="lead-head">
+        <div class="lead-title">${r.name} <span class="mono" style="color:var(--text-muted);font-size:11px">${r.code}</span></div>
+        <span class="badge ${r.tone}">${r.status}</span>
+      </div>
+      <div class="lead-meta">
+        <span>📌 ${r.detail}</span>
+        <span>🕒 ${r.time || "Az önce"}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function appendMessage(role, text, cardHtml = "") {
+  const div = document.createElement("div");
+  div.className = `msg ${role === "user" ? "out" : "in"}`;
+  const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+  div.innerHTML = `${safe}${cardHtml}<div class="msg-meta"><span>${nowTime()}</span>${role === "user" ? '<span class="ticks">✓✓</span>' : ""}</div>`;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTyping() {
+  const t = document.createElement("div");
+  t.className = "typing-bubble";
+  t.id = "typingIndicator";
+  t.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+  chatBox.appendChild(t);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+function hideTyping() {
+  const t = document.getElementById("typingIndicator");
+  if (t) t.remove();
+}
+
+function buildSystemPrompt() {
+  const s = getSector();
+  const biz = getBizName();
+  const srvLines = s.services.map(x => `- ${x.name}: ${x.price} (${x.desc})`).join("\n");
+  return `Sen "${biz}" (${s.label}) bünyesinde çalışan gerçek insan danışman ${s.agentName} (${s.agentRole}) gibi davranıyorsun.
+KONUŞMA TARZI (ÇOK ÖNEMLİ):
+- Asla robotik, kalıp veya yapay zeka gibi konuşma. "Ben bir yapay zeka asistanıyım", "Size nasıl yardımcı olabilirim?" gibi bot cümleleri YASAK.
+- Samimi, güven veren, doğal WhatsApp Türkçesi kullan. Kısa ve net yaz (2-4 cümle, gereksiz uzun listeler yapma).
+- Kullanıcının her sorusuna (fiyat, süre, ağrı, korku, taksit, otopark, hafta sonu, marka/model, acil durum, iptal, indirim, sohbet) bağlamı koparmadan gerçek bir uzman insan gibi cevap ver.
+- Önceki mesajları hatırla; kullanıcı adını, saatini veya aracını/evcil hayvanını söylediyse tekrar sorma.
+- Sohbeti doğal biçimde tek bir küçük soruyla randevuya yönlendir (baskıcı olma).
+
+İŞLETME BİLGİ BANKASI (DIŞINDAN UYDURMA):
+- İşletme: ${biz}
+- Çalışma Saatleri: ${s.hours}
+- Konum: ${s.location}
+- Ödeme: ${s.payment}
+- Hizmetler & Fiyat Aralıkları:
+${srvLines}
+- Güvenlik Kuralı: ${s.safetyRule}
+
+YAPISAL AKSİYON ETİKETLERİ (Gerekirse yanıtın EN SONUNA tek satır ekle, kullanıcıya görünmeyecek):
+- Müşteri randevu için gün/saat ve en az bir işlem/isim belirttiyse veya onayladıysa:
+  [RANDEVU|işlem|gün ve saat|müşteri adı veya Misafir]
+- Sağlık/veterinerde gerçek bir ACİL durum bildirildiyse (zehirlenme, şiddetli kanama, nefes darlığı, dayanılmaz gece ağrısı):
+  [ACIL|kısa özet]`;
+}
+
+async function askCloudAI() {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7000);
+    const res = await fetch(AI_PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system: buildSystemPrompt(),
+        messages: chatHistory.slice(-8)
+      }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (data && data.reply && data.reply.trim().length > 4) {
+      usingCloudAI = true;
+      document.getElementById("aiModePill").textContent = "Canlı Bulut AI";
+      return data.reply.trim();
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function localHumanFallback(userText) {
+  usingCloudAI = false;
+  document.getElementById("aiModePill").textContent = "Akıllı Yerel Motor";
+  const s = getSector();
+  const biz = getBizName();
+  const t = userText.toLocaleLowerCase("tr-TR");
+
+  // Acil durum kontrolü
+  if (/(çikolata|zehir|kanama|nefes|kaza|çok ağrı|dayanılmaz|şişti|acil)/.test(t) && (s.key === "veteriner" || s.key === "dis_klinigi")) {
+    if (s.key === "veteriner") {
+      return `Hemen sakin olun, çikolata köpekler için toksik olabildiği için hiç vakit kaybetmememiz gerekiyor. Evde kusturmaya çalışmadan ne kadar ve ne tür çikolata yediğini not edip hemen kliniğimize geçebilirsiniz — nöbetçi hekimimize şimdiden haber veriyorum. Gelmeden önce yoldayken telefon numaranızı bırakabilir misiniz?\n[ACIL|Köpek çikolata/toksik şüphesi — acil triyaj]`;
+    }
+    return `Çok geçmiş olsun, gece diş ağrısı gerçekten çok zorlayıcı oluyor. İlaç önermem doğru olmaz ama yarın sabah ilk saatte (09:30) acil muayene slotu açabilirim ki hekimimiz hemen rahatlatsın. Adınızı ve telefon numaranızı paylaşırsanız o saati hemen adınıza kilitleyeyim.\n[ACIL|Şiddetli diş ağrısı — öncelikli muayene]`;
+  }
+
+  // Randevu niyeti
+  if (/(randevu|saat|yarın|bugün|cumartesi|pazartesi|salı|çarşamba|perşembe|cuma|10:00|11:00|13:00|14:30|16:00|17:00|18:30|19:00|gelebilir|ayırt|ayır)/.test(t)) {
+    const saatMatch = userText.match(/\b(\d{1,2}[:.]\d{2})\b/);
+    const gunMatch = userText.match(/(yarın|bugün|cumartesi|pazartesi|salı|çarşamba|perşembe|cuma)/i);
+    const zaman = `${gunMatch ? gunMatch[0] : "Yarın"} ${saatMatch ? saatMatch[1] : "14:30"}`;
+    const ilkHizmet = s.services[0].name;
+    return `Harika, ${zaman} için takvimimize baktım ve yerimiz müsait 👍 Sizin için ön kaydı hemen oluşturdum, adres ve hatırlatma mesajını WhatsApp'tan otomatik ileteceğiz. Gelmeden önce başka sormak istediğiniz bir detay var mı?\n[RANDEVU|${ilkHizmet}|${zaman}|Yeni Danışan]`;
+  }
+
+  // Fiyat / taksit / paket sorusu
+  if (/(fiyat|ne kadar|ücret|taksit|paket|indirim|kaç tl|bütçe)/.test(t)) {
+    const eslesen = s.services.find(x => t.split(/\s+/).some(w => w.length > 3 && x.name.toLocaleLowerCase("tr-TR").includes(w))) || s.services[0];
+    return `${eslesen.name} için güncel aralığımız **${eslesen.price}** (${eslesen.desc}). Ayrıca ${s.payment.toLowerCase()} imkanımız da var. Size en net planı çıkarabilmemiz için bu hafta kısa bir ön görüşme ayarlayalım mı?`;
+  }
+
+  // Adres / saat / konum
+  if (/(nerede|adres|konum|otopark|saat kaç|açık mı|pazar|hafta sonu)/.test(t)) {
+    return `${biz} olarak ${s.location} konumundayız. Çalışma saatlerimiz: ${s.hours}. Hangi gün ve saat aralığı size daha rahat uyar?`;
+  }
+
+  // Hizmet eşleşmesi
+  const matched = s.services.find(x => t.split(/\s+/).some(w => w.length > 3 && (x.name + " " + x.desc).toLocaleLowerCase("tr-TR").includes(w)));
+  if (matched) {
+    return `${matched.name} konusunda yardımcı olayım: ${matched.desc}. Güncel fiyat aralığı **${matched.price}** civarında. İsterseniz detayları yüz yüze konuşup size özel plan çıkarabileceğimiz uygun bir saat bakalım, hangi gün müsait olursunuz?`;
+  }
+
+  return `Tabii, ${biz} olarak bu konuda memnuniyetle yardımcı oluruz. ${s.services[0].name} (${s.services[0].price}) başta olmak üzere tüm işlemlerimizde ön değerlendirmeyi titizlikle yapıyoruz. İsterseniz tam ihtiyacınızı biraz daha paylaşın ya da size uygun bir gün söyleyin, takvimden hemen bakalım.`;
+}
+
+function updateIntentAndScore(userText, isUrgent, isBooking) {
+  const t = userText.toLocaleLowerCase("tr-TR");
+  const intentEl = document.getElementById("kpiIntent");
+  if (isUrgent) {
+    intentEl.textContent = "🚨 Acil Triyaj";
+    leadScore = 98;
+  } else if (isBooking) {
+    intentEl.textContent = "✅ Randevu Onay";
+    leadScore = 95;
+  } else if (/(fiyat|ücret|ne kadar|taksit|paket)/.test(t)) {
+    intentEl.textContent = "💰 Fiyat & Paket";
+    leadScore = Math.min(92, leadScore + 12);
+  } else if (/(adres|nerede|saat|açık)/.test(t)) {
+    intentEl.textContent = "📍 Konum & Saat";
+    leadScore = Math.min(88, leadScore + 8);
+  } else {
+    intentEl.textContent = "💬 Bilgi & Ön Eleme";
+    leadScore = Math.min(85, leadScore + 7);
+  }
+  document.getElementById("kpiScore").textContent = `%${leadScore}`;
+}
+
+function parseAndHandleReply(rawReply, userText) {
+  let text = rawReply;
+  let cardHtml = "";
+  let isBooking = false;
+  let isUrgent = false;
+
+  const rndMatch = text.match(/\[RANDEVU\|([^|\]]+)\|([^|\]]+)\|([^\]]+)\]/i);
+  if (rndMatch) {
+    isBooking = true;
+    text = text.replace(rndMatch[0], "").trim();
+    const code = `#RND-${Math.floor(1000 + Math.random() * 8999)}`;
+    const proc = rndMatch[1].trim();
+    const when = rndMatch[2].trim();
+    const person = rndMatch[3].trim();
+    cardHtml = `
+      <div class="rich-card">
+        <div class="rich-card-head"><span>✅ RANDEVU TAKVİME İŞLENDİ</span><span class="mono">${code}</span></div>
+        <div class="rich-card-grid">
+          <span><b>İşletme:</b> ${getBizName()}</span>
+          <span><b>Danışan:</b> ${person}</span>
+          <span><b>İşlem:</b> ${proc}</span>
+          <span><b>Zaman:</b> ${when}</span>
+        </div>
+      </div>`;
+    leadRecords.unshift({ code, name: person, detail: `${proc} · ${when}`, status: "Yeni Randevu", tone: "green", time: nowTime(), fresh: true });
+  }
+
+  const acilMatch = text.match(/\[ACIL\|([^\]]+)\]/i);
+  if (acilMatch) {
+    isUrgent = true;
+    text = text.replace(acilMatch[0], "").trim();
+    const code = `#ACL-${Math.floor(100 + Math.random() * 899)}`;
+    const sum = acilMatch[1].trim();
+    cardHtml = `
+      <div class="rich-card urgent">
+        <div class="rich-card-head"><span>🚨 ÖNCELİKLİ ACİL BİLDİRİMİ</span><span class="mono">${code}</span></div>
+        <div style="color:#fecdd3;font-size:12px">Yetkili nöbetçi ekibe anında WhatsApp alarmı iletildi: <b>${sum}</b></div>
+      </div>`;
+    leadRecords.unshift({ code, name: "Acil Başvuru", detail: sum, status: "ACİL ÖNCELİK", tone: "rose", time: nowTime(), urgent: true });
+  }
+
+  updateIntentAndScore(userText, isUrgent, isBooking);
+  renderCRM();
+  appendMessage("assistant", text, cardHtml);
+  chatHistory.push({ role: "assistant", content: text });
+}
+
+async function sendUserMessage(text) {
+  const clean = (text || "").trim();
+  if (!clean) return;
+  msgInput.value = "";
+  appendMessage("user", clean);
+  chatHistory.push({ role: "user", content: clean });
+  showTyping();
+
+  const cloudReply = await askCloudAI();
+  hideTyping();
+  const finalReply = cloudReply || localHumanFallback(clean);
+  parseAndHandleReply(finalReply, clean);
+}
+
+function initSector() {
+  const s = getSector();
+  const biz = getBizName();
+  chatHistory = [];
+  leadScore = 62;
+  leadRecords = [{ ...s.initialLead, time: "Bugün" }];
+
+  document.title = `${biz} — 7/24 AI Asistan Demosu | Operis AI`;
+  document.getElementById("heroBizName").textContent = biz;
+  document.getElementById("heroSubtitle").textContent = s.subtitle;
+  document.getElementById("waAvatar").textContent = s.icon;
+  document.getElementById("waTitle").textContent = `${biz} · ${s.agentName}`;
+  document.getElementById("kpiIntent").textContent = "Karşılama";
+  bizInput.placeholder = biz;
+
+  quickChips.innerHTML = s.chips.map(c => `<button class="chip" type="button">${c}</button>`).join("");
+  quickChips.querySelectorAll(".chip").forEach(ch => {
+    ch.addEventListener("click", () => sendUserMessage(ch.textContent));
+  });
+
+  chatBox.innerHTML = "";
+  const welcome = s.greeting(biz);
+  appendMessage("assistant", welcome);
+  chatHistory.push({ role: "assistant", content: welcome });
+
+  renderSectorBar();
+  renderServices();
+  renderCRM();
+  updatePilotLinks();
+}
+
+// Form & Buttons
+document.getElementById("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  sendUserMessage(msgInput.value);
+});
+document.getElementById("resetBtn").addEventListener("click", initSector);
+document.getElementById("applyBizBtn").addEventListener("click", () => {
+  customBizName = bizInput.value.trim();
+  initSector();
+});
+bizInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); customBizName = bizInput.value.trim(); initSector(); }
+});
+
+// CRM Tabs
+document.querySelectorAll(".crm-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".crm-tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".crm-section").forEach(x => x.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
+  });
+});
+
+// Türkçe Sesli Soru (Web Speech API)
+const micBtn = document.getElementById("micBtn");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  const rec = new SpeechRecognition();
+  rec.lang = "tr-TR";
+  rec.interimResults = false;
+  micBtn.addEventListener("click", () => {
+    try {
+      micBtn.classList.add("recording");
+      rec.start();
+    } catch (_) {}
+  });
+  rec.onresult = (e) => {
+    micBtn.classList.remove("recording");
+    const transcript = e.results?.[0]?.[0]?.transcript;
+    if (transcript) sendUserMessage(transcript);
+  };
+  rec.onerror = () => micBtn.classList.remove("recording");
+  rec.onend = () => micBtn.classList.remove("recording");
+} else {
+  micBtn.style.display = "none";
+}
+
+initSector();
+</script>
+</body>
+</html>
