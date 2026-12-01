@@ -4046,73 +4046,56 @@ function sesliDemoAcVeKaydir() {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ===== CANLI SESLİ ASİSTAN AI & BARGE-IN (DEVRALMA) MOTORU ===== */
+/* ===== CANLI SESLİ ASİSTAN AI & BARGE-IN (DEVRALMA) MOTORU (HD NÖRAL İNSAN SESİ) ===== */
 (function initVoiceStudio() {
   const PROFILES = {
     otel: {
-      ad: "Operis Otel Resepsiyon AI",
-      greeting: "Merhaba, Alaçatı Butik Otel resepsiyonuna hoş geldiniz. Tarih, oda fiyatı veya direkt rezervasyon indirimi için nasıl yardımcı olabilirim?",
-      system: "Sen bir Türk butik otelinin 7/24 çalışan Operis Sesli Telefon Resepsiyon AI asistanısın. Telefon konuşması gibi çok kısa, akıcı ve sıcak Türkçe konuş (maksimum 2-3 cümle, emoji ve markdown kullanma). Deluxe oda 4.850 TL kahvaltı dahil; Booking fiyatı sorulursa %10 direkt indirim + 14:00 geç çıkış teklif et ve özetin WhatsApp'a gönderileceğini söyle.",
+      ad: "Selin · Otel Resepsiyon AI",
+      greeting: "Merhaba, Alaçatı Butik Otel resepsiyonuna hoş geldiniz. Ben Selin. Oda müsaitliği, fiyat veya direkt rezervasyon indirimi için size nasıl yardımcı olabilirim?",
+      greetingAudio: "assets/voice_demo/otel_greeting.mp3",
+      system: "Sen bir Türk butik otelinin 7/24 çalışan Operis Sesli Telefon Resepsiyon AI asistanısın (adın Selin). Telefon konuşması gibi çok kısa, akıcı ve sıcak Türkçe konuş (maksimum 2-3 cümle, emoji ve markdown kullanma). Deluxe oda 4.850 TL kahvaltı dahil; Booking fiyatı sorulursa %10 direkt indirim + 14:00 geç çıkış teklif et ve özetin WhatsApp'a gönderileceğini söyle.",
       chips: [
-        "Bu hafta sonu 2 kişilik oda müsait mi?",
-        "Booking'de 5.400 TL gördüm, sizde ne kadar?",
-        "Gece 01:00'de giriş yapabilir miyiz?",
-        "Havalimanı transferiniz var mı?"
-      ],
-      fallback: {
-        booking: "Booking fiyatımızdan yüzde on daha avantajlı olarak gecelik dört bin üç yüz elli liraya kahvaltı dahil direkt rezervasyon açabilirim. Üstelik saat on dörde kadar ücretsiz geç çıkış da hediyemiz. Detay ve kapora linkini şimdi WhatsApp hattınıza gönderiyorum.",
-        gece: "Elbette, yirmi dört saat resepsiyon ve dijital ön check-in hizmetimizle gece birde hiç beklemeden odanıza geçebilirsiniz. Kimlik onay linkini telefonunuza WhatsApp üzerinden iletiyorum.",
-        transfer: "İzmir Adnan Menderes Havalimanı'ndan otelimize özel VIP araç transferimiz mevcut. Uçuş saatinizi paylaşırsanız şoförümüz sizi isminizle karşılıyor.",
-        def: "Bu hafta sonu bahçe manzaralı Deluxe odamız müsait, gecelik kahvaltı ve otopark dahil dört bin sekiz yüz elli lira. İsterseniz direkt yüzde on indirimli teklifimizi ve oda fotoğraflarını hemen WhatsApp'ınıza göndereyim."
-      }
+        { q: "Bu hafta sonu 2 kişilik oda müsait mi?", a: "Tabii, hemen baktım. Bu hafta sonu bahçe manzaralı Deluxe odamız müsait. Gecelik kahvaltı ve otopark dahil 4.850 TL. İsterseniz oda fotoğraflarını ve direkt %10 indirimli teklifimizi hemen WhatsApp hattınıza gönderebilirim.", audio: "assets/voice_demo/otel_c0.mp3" },
+        { q: "Booking'de 5.400 TL gördüm, sizde ne kadar?", a: "Çok iyi ki doğrudan bize ulaştınız. Booking fiyatımızdan %10 daha avantajlı olarak, gecelik 4.350 TL'ye kahvaltı dahil rezervasyon açabilirim. Üstelik saat 14:00'e kadar ücretsiz geç çıkış da hediyemiz. Detayları şimdi WhatsApp'ınıza iletiyorum.", audio: "assets/voice_demo/otel_c1.mp3" },
+        { q: "Gece 01:00'de giriş yapabilir miyiz?", a: "Hiç merak etmeyin, gece 01:00'de de gelseniz hiç beklemeden odanıza geçebilirsiniz. Yola çıkmadan kimlik fotoğrafınızı WhatsApp'tan iletmeniz yeterli; dijital ön kaydınızı önceden tamamlıyoruz, geldiğinizde sadece anahtarınızı alıyorsunuz.", audio: "assets/voice_demo/otel_c2.mp3" },
+        { q: "Havalimanı transferiniz var mı?", a: "Evet, İzmir Adnan Menderes Havalimanı'ndan otelimize özel VIP transferimiz var. Uçuş saatinizi paylaşırsanız şoförümüz sizi isminizle karşılıyor. Fiyat bilgisini de WhatsApp'ınıza bırakıyorum.", audio: "assets/voice_demo/otel_c3.mp3" }
+      ]
     },
     klinik: {
-      ad: "Operis Klinik & Diş Randevu AI",
-      greeting: "Merhaba, DentOperis Ağız ve Diş Sağlığı Kliniği'ne hoş geldiniz. Randevu, muayene veya acil diş ağrısı için size nasıl yardımcı olabilirim?",
-      system: "Sen bir Türk diş ve estetik kliniğinin 7/24 çalışan Operis Sesli Telefon AI asistanısın. Telefon konuşması gibi çok kısa ve güven verici Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Yarın 11:30 ve 15:00 müsait; acil ağrı varsa aynı gün öncelikli acil slot aç. Randevu özetinin WhatsApp'tan iletileceğini belirt.",
+      ad: "Ece · Diş & Klinik Danışmanı AI",
+      greeting: "Merhaba, DentOperis Ağız ve Diş Sağlığı Kliniği'ne hoş geldiniz. Ben Ece. Randevu planlamak, tedavi bilgisi almak ya da acil bir şikâyetiniz için nasıl yardımcı olabilirim?",
+      greetingAudio: "assets/voice_demo/klinik_greeting.mp3",
+      system: "Sen bir Türk diş ve estetik kliniğinin 7/24 çalışan Operis Sesli Telefon AI asistanısın (adın Ece). Telefon konuşması gibi çok kısa ve güven verici Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Yarın 11:30 ve 15:00 müsait; acil ağrı varsa aynı gün öncelikli acil slot aç. Randevu özetinin WhatsApp'tan iletileceğini belirt.",
       chips: [
-        "Yarın için diş temizliği randevusu alabilir miyim?",
-        "Şiddetli diş ağrım var, bugün gelebilir miyim?",
-        "İmplant muayenesi ücretli mi?",
-        "Akşam kaça kadar açıksınız?"
-      ],
-      fallback: {
-        agri: "Çok geçmiş olsun, acil ağrı vakaları için bugün saat on altı otuzda öncelikli muayene yerimiz var. Adınızı ve soyadınızı alırsam hemen acil kaydınızı açıp konum bilgisini WhatsApp'tan göndereyim.",
-        implant: "İlk panoramik röntgen ve hekim değerlendirmesi sonrasında size net tedavi planı çıkarıyoruz. Yarın saat on bir otuz veya on beş sıfır sıfır için ücretsiz ön görüşme planlayabiliriz.",
-        def: "Yarın saat on bir otuz ve on beş sıfır sıfırda uzman hekimimiz müsait. Hangisi size uygunsa hemen randevunuzu oluşturup bir gün önce WhatsApp hatırlatması göndereyim."
-      }
+        { q: "Yarın için diş temizliği randevusu alabilir miyim?", a: "Tabii, yarın için uzman hekimimizde saat 11:30 ve 15:00 uygun görünüyor. Hangisi size daha rahat uyarsa hemen randevunuzu oluşturayım, bir gün önce de WhatsApp'tan hatırlatma gönderelim.", audio: "assets/voice_demo/klinik_c0.mp3" },
+        { q: "Şiddetli diş ağrım var, bugün gelebilir miyim?", a: "Çok geçmiş olsun, sizi hiç bekletmeyelim. Acil diş ağrısı için bugün saat 16:30'da öncelikli muayene yerimiz açık. Adınızı paylaşırsanız acil kaydınızı hemen açıp kliniğimizin konumunu WhatsApp'tan ileteyim.", audio: "assets/voice_demo/klinik_c1.mp3" },
+        { q: "İmplant muayenesi ücretli mi?", a: "İlk panoramik röntgen ve uzman hekim değerlendirmesi sonrasında size net tedavi ve fiyat planı çıkarıyoruz. İsterseniz yarın için ücretsiz ön görüşme randevusu oluşturalım.", audio: "assets/voice_demo/klinik_c2.mp3" },
+        { q: "Akşam kaça kadar açıksınız?", a: "Hafta içi ve Cumartesi günleri akşam saat 20:00'ye kadar açığız. İş çıkışı saatleri için de rahatlıkla randevu alabilirsiniz.", audio: "assets/voice_demo/klinik_c3.mp3" }
+      ]
     },
     emlak: {
-      ad: "Operis Gayrimenkul Danışman AI",
-      greeting: "Merhaba, Operis Gayrimenkul'e hoş geldiniz. Alsancak, Mavişehir ve Urla portföylerimiz hakkında bilgi veya yerinde gösterim randevusu için buradayım.",
-      system: "Sen bir İzmir emlak ofisinin 7/24 çalışan Operis Sesli Telefon AI danışmanısın. Kısa, profesyonel ve doğal Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Alsancak 3+1 deniz manzaralı 9.850.000 TL kat mülkiyetli ve krediye uygun. Müşterinin bütçe/kredi durumunu nazikçe sor ve ilan broşürünü WhatsApp'a ileteceğini söyle.",
+      ad: "Kerem · Gayrimenkul Danışmanı AI",
+      greeting: "Merhaba, Operis Gayrimenkul'e hoş geldiniz. Ben Kerem. Alsancak, Mavişehir veya Urla portföylerimiz hakkında bilgi almak ya da yerinde gösterim planlamak için dinliyorum sizi.",
+      greetingAudio: "assets/voice_demo/emlak_greeting.mp3",
+      system: "Sen bir İzmir emlak ofisinin 7/24 çalışan Operis Sesli Telefon AI danışmanısın (adın Kerem). Kısa, profesyonel ve doğal Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Alsancak 3+1 deniz manzaralı 9.850.000 TL kat mülkiyetli ve krediye uygun. Müşterinin bütçe/kredi durumunu nazikçe sor ve ilan broşürünü WhatsApp'a ileteceğini söyle.",
       chips: [
-        "Alsancak 3+1 daire hâlâ satılık mı?",
-        "Krediye uygun mu, tapusu kat mülkiyetli mi?",
-        "Cumartesi öğleden sonra evi görebilir miyiz?",
-        "Urla'da müstakil villa portföyünüz var mı?"
-      ],
-      fallback: {
-        kredi: "Evet, Alsancak üç artı bir dairemiz kat mülkiyetli ve konut kredisine tamamen uygun. Peşinat ve kredi planınızı paylaşırsanız danışmanımızla birlikte Cumartesi günü yerinde gösterim planlayalım.",
-        urla: "Urla'da dört artı bir havuzlu müstakil villamız on sekiz milyon dokuz yüz bin lira fiyatla portföyümüzde aktif. İsterseniz video turu ve konum bilgisini hemen WhatsApp'ınıza ileteyim.",
-        def: "Evet, Alsancak yüz kırk beş metrekare deniz manzaralı üç artı bir dairemiz dokuz milyon sekiz yüz elli bin lira fiyatla güncel. Cumartesi saat on dörtte yerinde gösterim için kaydınızı oluşturup PDF broşürü WhatsApp'tan atabilirim."
-      }
+        { q: "Alsancak 3+1 daire hâlâ satılık mı?", a: "Evet, Alsancak 145 m² deniz manzaralı 3+1 dairemiz 9.850.000 TL fiyatla şu an güncel ve satılık. İsterseniz kat planını ve fotoğraflarını hemen WhatsApp'ınıza göndereyim.", audio: "assets/voice_demo/emlak_c0.mp3" },
+        { q: "Krediye uygun mu, tapusu kat mülkiyetli mi?", a: "Evet, tapusu kat mülkiyetli, iskanı alınmış ve konut kredisine tamamen uygun. Aylık aidatı 2.400 TL. Peşinat ve kredi planınızı paylaşırsanız Cumartesi günü yerinde gösterim ayarlayalım.", audio: "assets/voice_demo/emlak_c1.mp3" },
+        { q: "Cumartesi öğleden sonra evi görebilir miyiz?", a: "Harika olur, Cumartesi saat 14:00 danışmanımız için uygun. Sizin için gösterim kaydını oluşturup konum ve ilan broşürünü hemen WhatsApp'ınıza iletiyorum.", audio: "assets/voice_demo/emlak_c2.mp3" },
+        { q: "Urla'da müstakil villa portföyünüz var mı?", a: "Evet, Urla'da 4+1 havuzlu müstakil villamız 18.900.000 TL fiyatla portföyümüzde aktif. Video turunu ve teknik özelliklerini hemen WhatsApp'tan paylaşıyorum.", audio: "assets/voice_demo/emlak_c3.mp3" }
+      ]
     },
     restoran: {
-      ad: "Operis Restoran & 80mm POS AI",
-      greeting: "Merhaba, Bandırma Pilavcısı sipariş hattına hoş geldiniz. Sıcak pilav çeşitlerimizden hemen siparişinizi alabilirim, ne arzu edersiniz?",
+      ad: "Burak · Restoran & 80mm POS AI",
+      greeting: "Merhaba, Bandırma Pilavcısı sipariş hattına hoş geldiniz. Sıcak tavuklu veya kavurmalı pilavlarımızdan hemen siparişinizi alabilirim, ne arzu edersiniz?",
+      greetingAudio: "assets/voice_demo/restoran_greeting.mp3",
       system: "Sen bir restoranın 7/24 çalışan Operis Sesli Sipariş AI asistanısın. Kısa, sıcak ve hızlı Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Tavuklu Nohutlu Pilav 145 TL, Kavurmalı Pilav 230 TL, Yayık Ayran 35 TL. Onaylanınca siparişin doğrudan mutfaktaki 80mm fiş yazıcısına düştüğünü söyle.",
       chips: [
-        "2 tavuklu pilav, 2 yayık ayran istiyorum",
-        "Kavurmalı pilav ne kadar, kaç dakikada gelir?",
-        "Kapıda kredi kartı geçiyor mu?",
-        "Siparişim mutfağa ne zaman düşüyor?"
-      ],
-      fallback: {
-        kavurma: "Kavurmalı pilavımız iki yüz otuz lira, sıcak paketle ortalama yirmi beş dakikada kapınızda oluyor. Yanına yayık ayran eklememi ister misiniz?",
-        kart: "Evet, kapıda nakit, temassız kredi kartı veya yemek kartıyla ödeme yapabilirsiniz. Adresinizi teyit ettiğiniz an fişiniz doğrudan mutfak yazıcımızdan çıkıyor.",
-        def: "Harika, iki tavuklu nohutlu pilav ve iki yayık ayran toplam üç yüz altmış lira tutuyor. Onayladığınız saniye siparişiniz mutfaktaki seksen milimetre termal yazıcıdan otomatik fiş olarak çıkacak."
-      }
+        { q: "2 tavuklu pilav, 2 yayık ayran istiyorum", a: "Hemen hazırlıyoruz. 2 tavuklu nohutlu pilav ve 2 yayık ayran toplam 360 TL tutuyor. Adresinizi onayladığınız saniye siparişiniz doğrudan mutfaktaki fiş yazıcımızdan çıkıp yola hazırlanıyor.", audio: "assets/voice_demo/restoran_c0.mp3" },
+        { q: "Kavurmalı pilav ne kadar, kaç dakikada gelir?", a: "Kavurmalı pilavımız 230 TL, sıcak paketle ortalama 25 dakikada kapınızda oluyor. Yanına bol köpüklü yayık ayran da ekleyelim mi?", audio: "assets/voice_demo/restoran_c1.mp3" },
+        { q: "Kapıda kredi kartı geçiyor mu?", a: "Evet, kapıda nakit, temassız kredi kartı ve yemek kartıyla ödeme yapabilirsiniz. Aracı komisyonu olmadığı için her zaman en taze ve avantajlı fiyatla gönderiyoruz.", audio: "assets/voice_demo/restoran_c2.mp3" },
+        { q: "Siparişim mutfağa ne zaman düşüyor?", a: "Siz siparişi onayladığınız an hiç beklemeden mutfaktaki 80mm termal yazıcımızdan fiş olarak çıkıyor ve ustamız hemen porsiyonunuzu hazırlamaya başlıyor.", audio: "assets/voice_demo/restoran_c3.mp3" }
+      ]
     }
   };
 
@@ -4127,6 +4110,10 @@ function sesliDemoAcVeKaydir() {
   let voiceHistory = [];
   let recognition = null;
   let wavePhase = 0;
+  let currentAudio = null;
+  let audioCtx = null;
+  let analyser = null;
+  let freqData = null;
 
   const consoleEl = document.getElementById("voiceConsole");
   const statusText = document.getElementById("voiceStatusText");
@@ -4143,13 +4130,114 @@ function sesliDemoAcVeKaydir() {
   if (!consoleEl || !canvas) return;
   const ctx = canvas.getContext("2d");
 
+  function playSoftRingTone() {
+    if (muted) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.34);
+    } catch (e) {}
+  }
+
+  function stopSpeaking() {
+    aiSpeaking = false;
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+      currentAudio = null;
+    }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function playNeuralClip(url, fallbackText) {
+    if (muted || handoffActive) return;
+    stopSpeaking();
+    try {
+      const audio = new Audio(url);
+      audio.crossOrigin = "anonymous";
+      currentAudio = audio;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const src = audioCtx.createMediaElementSource(audio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          src.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        }
+      } catch (e) { analyser = null; }
+
+      audio.onplay = () => { aiSpeaking = true; };
+      audio.onended = () => { aiSpeaking = false; currentAudio = null; };
+      audio.onerror = () => { aiSpeaking = false; currentAudio = null; if (fallbackText) speakBrowserFallback(fallbackText); };
+      const p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => { aiSpeaking = false; });
+      }
+    } catch (e) {
+      if (fallbackText) speakBrowserFallback(fallbackText);
+    }
+  }
+
+  function speakBrowserFallback(text) {
+    if (muted || handoffActive || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "tr-TR";
+      u.rate = 1.02;
+      u.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const trVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("tr"));
+      // Önce online / Google / Emel / Natural sesleri seç (robotik yerel SAPI'den kaçın)
+      const best = trVoices.find(v => /emel|google|natural|online|ahmet/i.test(v.name)) || trVoices[0];
+      if (best) u.voice = best;
+      u.onstart = () => { aiSpeaking = true; };
+      u.onend = () => { aiSpeaking = false; };
+      u.onerror = () => { aiSpeaking = false; };
+      window.speechSynthesis.speak(u);
+    } catch (e) { aiSpeaking = false; }
+  }
+
   function renderChips() {
     const p = PROFILES[currentSec];
-    chipsEl.innerHTML = p.chips.map(c => `<button type="button" class="v-chip">${c}</button>`).join("");
+    chipsEl.innerHTML = p.chips.map((c, idx) => `<button type="button" class="v-chip" data-cidx="${idx}">${c.q}</button>`).join("");
     chipsEl.querySelectorAll(".v-chip").forEach(b => {
       b.addEventListener("click", () => {
+        const idx = Number(b.dataset.cidx);
+        const item = PROFILES[currentSec].chips[idx];
         if (!callActive) startCall(false);
-        handleUserUtterance(b.textContent);
+        if (handoffActive) {
+          addLog("PERSONEL (CANLI DEVRALMA)", item.q, "human");
+          return;
+        }
+        addLog("ARAYAN MÜŞTERİ", item.q, "user");
+        voiceHistory.push({ role: "user", content: item.q });
+        captionEl.textContent = "Bağlanıyor · HD Nöral Ses...";
+        setTimeout(() => {
+          if (handoffActive) return;
+          voiceHistory.push({ role: "assistant", content: item.a });
+          addLog(PROFILES[currentSec].ad.toUpperCase() + " · HD SES", item.a, "ai");
+          captionEl.textContent = item.a;
+          playNeuralClip(item.audio, item.a);
+        }, 280);
       });
     });
   }
@@ -4162,31 +4250,6 @@ function sesliDemoAcVeKaydir() {
     logEl.scrollTop = logEl.scrollHeight;
   }
 
-  function speakText(text) {
-    if (muted || handoffActive || !("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "tr-TR";
-      u.rate = 1.04;
-      u.pitch = 1.0;
-      const voices = window.speechSynthesis.getVoices();
-      const trVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("tr"));
-      if (trVoice) u.voice = trVoice;
-      u.onstart = () => { aiSpeaking = true; };
-      u.onend = () => { aiSpeaking = false; };
-      u.onerror = () => { aiSpeaking = false; };
-      window.speechSynthesis.speak(u);
-    } catch (e) { aiSpeaking = false; }
-  }
-
-  function stopSpeaking() {
-    aiSpeaking = false;
-    if ("speechSynthesis" in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
-  }
-
   function updateUI() {
     consoleEl.classList.toggle("state-live", callActive && !handoffActive);
     consoleEl.classList.toggle("state-handoff", callActive && handoffActive);
@@ -4194,16 +4257,16 @@ function sesliDemoAcVeKaydir() {
     btnCall.classList.toggle("active-mic", callActive);
     btnHandoff.classList.toggle("active-handoff", handoffActive);
     btnHandoff.textContent = handoffActive ? "🤖 AI'ya Geri Bırak" : "👤 Aramayı Devral";
-    btnMute.textContent = muted ? "🔇 Ses Kapalı" : "🔊 Ses Açık";
+    btnMute.textContent = muted ? "🔇 Ses Kapalı" : "🔊 HD Ses Açık";
     btnMic.textContent = micListening ? "⏹️ Dinleniyor..." : "🎙️ Konuş";
     if (!callActive) {
-      statusText.textContent = "HAZIR · TARAYICIDAN CANLI ARAMA";
+      statusText.textContent = "HAZIR · HD NÖRAL İNSAN SESİ";
     } else if (handoffActive) {
       statusText.textContent = "İNSAN PERSONEL HATTA · AI SESSİZ DİNLEMEDE";
     } else if (micListening) {
       statusText.textContent = "MİKROFON AKTİF · SİZİ DİNLİYOR";
     } else {
-      statusText.textContent = "CANLI HAT AÇIK · " + PROFILES[currentSec].ad.toUpperCase();
+      statusText.textContent = "CANLI HAT · " + PROFILES[currentSec].ad.toUpperCase();
     }
   }
 
@@ -4221,11 +4284,16 @@ function sesliDemoAcVeKaydir() {
     }, 1000);
     voiceHistory = [];
     logEl.innerHTML = "";
-    const g = PROFILES[currentSec].greeting;
-    addLog("OPERIS SESLİ AI", g, "ai");
-    captionEl.textContent = g;
-    if (withGreeting) speakText(g);
+    const p = PROFILES[currentSec];
+    addLog(p.ad.toUpperCase() + " · HD SES", p.greeting, "ai");
+    captionEl.textContent = p.greeting;
     updateUI();
+    if (withGreeting) {
+      playSoftRingTone();
+      setTimeout(() => {
+        if (callActive && !handoffActive) playNeuralClip(p.greetingAudio, p.greeting);
+      }, 360);
+    }
   }
 
   function endCall() {
@@ -4240,28 +4308,31 @@ function sesliDemoAcVeKaydir() {
     updateUI();
   }
 
-  function getLocalFallback(text) {
+  function matchLocalChip(text) {
     const t = text.toLocaleLowerCase("tr-TR");
-    const fb = PROFILES[currentSec].fallback;
+    const chips = PROFILES[currentSec].chips;
     if (currentSec === "otel") {
-      if (t.includes("booking") || t.includes("fiyat") || t.includes("ets")) return fb.booking;
-      if (t.includes("gece") || t.includes("giriş")) return fb.gece;
-      if (t.includes("transfer") || t.includes("havalimanı")) return fb.transfer;
-      return fb.def;
+      if (t.includes("booking") || t.includes("fiyat") || t.includes("ets")) return chips[1];
+      if (t.includes("gece") || t.includes("giriş") || t.includes("check")) return chips[2];
+      if (t.includes("transfer") || t.includes("havalimanı")) return chips[3];
+      if (t.includes("müsait") || t.includes("oda") || t.includes("hafta")) return chips[0];
+    } else if (currentSec === "klinik") {
+      if (t.includes("ağrı") || t.includes("acil")) return chips[1];
+      if (t.includes("implant") || t.includes("ücret")) return chips[2];
+      if (t.includes("saat") || t.includes("açık") || t.includes("akşam")) return chips[3];
+      if (t.includes("randevu") || t.includes("temizlik")) return chips[0];
+    } else if (currentSec === "emlak") {
+      if (t.includes("kredi") || t.includes("tapu") || t.includes("aidat")) return chips[1];
+      if (t.includes("gösterim") || t.includes("cumartesi") || t.includes("görebilir")) return chips[2];
+      if (t.includes("urla") || t.includes("villa")) return chips[3];
+      if (t.includes("alsancak") || t.includes("satılık") || t.includes("daire")) return chips[0];
+    } else {
+      if (t.includes("kavurma") || t.includes("dakika")) return chips[1];
+      if (t.includes("kart") || t.includes("ödeme") || t.includes("nakit")) return chips[2];
+      if (t.includes("mutfak") || t.includes("fiş") || t.includes("yazıcı")) return chips[3];
+      if (t.includes("pilav") || t.includes("ayran") || t.includes("sipariş")) return chips[0];
     }
-    if (currentSec === "klinik") {
-      if (t.includes("ağrı") || t.includes("acil")) return fb.agri;
-      if (t.includes("implant") || t.includes("ücret")) return fb.implant;
-      return fb.def;
-    }
-    if (currentSec === "emlak") {
-      if (t.includes("kredi") || t.includes("tapu")) return fb.kredi;
-      if (t.includes("urla") || t.includes("villa")) return fb.urla;
-      return fb.def;
-    }
-    if (t.includes("kavurma") || t.includes("dakika")) return fb.kavurma;
-    if (t.includes("kart") || t.includes("ödeme")) return fb.kart;
-    return fb.def;
+    return null;
   }
 
   async function handleUserUtterance(text) {
@@ -4274,8 +4345,22 @@ function sesliDemoAcVeKaydir() {
     }
     addLog("ARAYAN MÜŞTERİ", clean, "user");
     voiceHistory.push({ role: "user", content: clean });
-    captionEl.textContent = "Operis AI yanıt hazırlıyor...";
 
+    // Önce eşleşen HD nöral ses klibi varsa 0 robotiklikle anında onu oynat
+    const matched = matchLocalChip(clean);
+    if (matched) {
+      captionEl.textContent = "HD Nöral Ses yanıtlıyor...";
+      setTimeout(() => {
+        if (handoffActive) return;
+        voiceHistory.push({ role: "assistant", content: matched.a });
+        addLog(PROFILES[currentSec].ad.toUpperCase() + " · HD SES", matched.a, "ai");
+        captionEl.textContent = matched.a;
+        playNeuralClip(matched.audio, matched.a);
+      }, 320);
+      return;
+    }
+
+    captionEl.textContent = "Operis AI yanıt hazırlıyor...";
     let reply = null;
     try {
       const ctrl = new AbortController();
@@ -4293,12 +4378,20 @@ function sesliDemoAcVeKaydir() {
       }
     } catch (e) {}
 
-    if (!reply) reply = getLocalFallback(clean);
-    if (handoffActive) return; // Kullanıcı yanıt beklerken devraldıysa AI sussun
+    if (!reply) {
+      const defChip = PROFILES[currentSec].chips[0];
+      if (handoffActive) return;
+      voiceHistory.push({ role: "assistant", content: defChip.a });
+      addLog(PROFILES[currentSec].ad.toUpperCase() + " · HD SES", defChip.a, "ai");
+      captionEl.textContent = defChip.a;
+      playNeuralClip(defChip.audio, defChip.a);
+      return;
+    }
+    if (handoffActive) return;
     voiceHistory.push({ role: "assistant", content: reply });
-    addLog("OPERIS SESLİ AI", reply, "ai");
+    addLog(PROFILES[currentSec].ad.toUpperCase() + " · CANLI LLM", reply, "ai");
     captionEl.textContent = reply;
-    speakText(reply);
+    speakBrowserFallback(reply);
   }
 
   window.sesliSektorSec = function(sec, btn) {
@@ -4307,8 +4400,9 @@ function sesliDemoAcVeKaydir() {
     renderChips();
     if (callActive) startCall(true);
     else {
+      stopSpeaking();
       logEl.innerHTML = "";
-      addLog("OPERIS SESLİ AI · HAZIR", PROFILES[sec].greeting, "ai");
+      addLog(PROFILES[sec].ad.toUpperCase() + " · HD SES HAZIR", PROFILES[sec].greeting, "ai");
       captionEl.textContent = PROFILES[sec].ad + " hazır. Aramayı başlatın veya senaryo seçin.";
     }
   };
@@ -4322,10 +4416,10 @@ function sesliDemoAcVeKaydir() {
     handoffActive = !handoffActive;
     if (handoffActive) {
       stopSpeaking();
-      addLog("SİSTEM · BARGE-IN", "Personel canlı aramaya katıldı. Yapay zeka susturuldu ve pasif transkript moduna geçti.", "human");
+      addLog("SİSTEM · BARGE-IN", "Personel canlı aramaya katıldı. Yapay zeka anında susturuldu ve pasif transkript moduna geçti.", "human");
       captionEl.textContent = "Kontrol sizde! Aşağıdaki kutudan personel olarak yanıt yazabilir veya AI'ya geri bırakabilirsiniz.";
     } else {
-      addLog("SİSTEM · AI DEVAM", "Kontrol tekrar Operis Sesli AI'ya devredildi.", "ai");
+      addLog("SİSTEM · AI DEVAM", "Kontrol tekrar " + PROFILES[currentSec].ad + " üzerine devredildi.", "ai");
       captionEl.textContent = "Operis AI aramayı kaldığı yerden devraldı.";
     }
     updateUI();
@@ -4360,7 +4454,7 @@ function sesliDemoAcVeKaydir() {
       const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
       if (spoken) handleUserUtterance(spoken);
     };
-    recognition.onerror = () => { micListening = false; captionEl.textContent = "Mikrofon izni alınamadı — aşağıdaki hazır senaryolardan test edebilirsiniz."; updateUI(); };
+    recognition.onerror = () => { micListening = false; captionEl.textContent = "Mikrofon izni alınamadı — aşağıdaki HD sesli hazır senaryolardan test edebilirsiniz."; updateUI(); };
     recognition.onend = () => { micListening = false; updateUI(); };
     try { recognition.start(); } catch (e) { micListening = false; updateUI(); }
   };
@@ -4380,18 +4474,33 @@ function sesliDemoAcVeKaydir() {
     const bars = 46;
     const gap = w / bars;
     wavePhase += (aiSpeaking || micListening) ? 0.16 : (callActive ? 0.05 : 0.02);
+
+    let hasRealFreq = false;
+    if (aiSpeaking && analyser && freqData) {
+      try {
+        analyser.getByteFrequencyData(freqData);
+        hasRealFreq = freqData.some(v => v > 4);
+      } catch (e) {}
+    }
+
     for (let i = 0; i < bars; i++) {
       const distCenter = 1 - Math.abs((i - bars / 2) / (bars / 2));
-      const amp = handoffActive
-        ? (6 + Math.abs(Math.sin(wavePhase + i * 0.45)) * 18 * distCenter)
-        : (aiSpeaking || micListening)
-          ? (8 + Math.abs(Math.sin(wavePhase * 1.4 + i * 0.55) * Math.cos(wavePhase * 0.7 + i * 0.25)) * 54 * (0.35 + distCenter))
-          : callActive
-            ? (5 + Math.abs(Math.sin(wavePhase + i * 0.35)) * 14 * distCenter)
-            : (3 + Math.abs(Math.sin(wavePhase + i * 0.25)) * 6 * distCenter);
+      let amp;
+      if (hasRealFreq) {
+        const bin = Math.min(freqData.length - 1, Math.floor((i / bars) * (freqData.length * 0.7)));
+        amp = Math.max(5, (freqData[bin] / 255) * (h - 10) * (0.45 + 0.55 * distCenter));
+      } else if (handoffActive) {
+        amp = 6 + Math.abs(Math.sin(wavePhase + i * 0.45)) * 18 * distCenter;
+      } else if (aiSpeaking || micListening) {
+        amp = 8 + Math.abs(Math.sin(wavePhase * 1.4 + i * 0.55) * Math.cos(wavePhase * 0.7 + i * 0.25)) * 54 * (0.35 + distCenter);
+      } else if (callActive) {
+        amp = 5 + Math.abs(Math.sin(wavePhase + i * 0.35)) * 14 * distCenter;
+      } else {
+        amp = 3 + Math.abs(Math.sin(wavePhase + i * 0.25)) * 6 * distCenter;
+      }
       const x = i * gap + gap * 0.25;
       const y = (h - amp) / 2;
-      ctx.fillStyle = handoffActive ? "rgba(245, 158, 11, 0.85)" : (micListening ? "rgba(56, 189, 248, 0.9)" : "rgba(24, 181, 141, 0.85)");
+      ctx.fillStyle = handoffActive ? "rgba(245, 158, 11, 0.85)" : (micListening ? "rgba(56, 189, 248, 0.9)" : "rgba(24, 181, 141, 0.88)");
       ctx.beginPath();
       ctx.roundRect(x, y, Math.max(3, gap * 0.48), amp, 3);
       ctx.fill();
