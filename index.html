@@ -4099,6 +4099,30 @@ function sesliDemoAcVeKaydir() {
     }
   };
 
+  const TTS_PROXY_URL = "https://ai.operisai.com.tr/tts";
+  const EXTRA_CLIPS = {
+    otel: {
+      hello: { a: "Merhaba, çok teşekkür ederim, harikayım. Ben Selin, otelimizin 7/24 açık dijital resepsiyonuyum. Tarih ve kişi sayısını paylaşırsanız size en avantajlı direkt fiyatımızı hemen çıkarayım.", audio: "assets/voice_demo/otel_hello.mp3" },
+      thanks: { a: "Rica ederim, ne demek! Tüm detayları ve konum bilgisini WhatsApp hattınıza bıraktım. Sizi otelimizde ağırlamaktan mutluluk duyarız, güzel günler dilerim.", audio: "assets/voice_demo/otel_thanks.mp3" },
+      info: { a: "Tüm konaklamalarımıza serpme Ege kahvaltısı, ücretsiz otopark ve hızlı internet dahildir. Çocuklu aileler için geniş aile süitlerimiz de mevcut. Hangi tarihler için bakıyordunuz?", audio: "assets/voice_demo/otel_info.mp3" }
+    },
+    klinik: {
+      hello: { a: "Merhaba, çok iyiyim teşekkür ederim. Ben Ece, DentOperis klinik danışmanıyım. Muayene, diş temizliği veya acil bir şikâyetiniz için nasıl yardımcı olabilirim?", audio: "assets/voice_demo/klinik_hello.mp3" },
+      thanks: { a: "Rica ederim, şimdiden çok geçmiş olsun. Randevu ve konum bilgilerinizi WhatsApp hattınıza ilettim, kliniğimizde görüşmek üzere.", audio: "assets/voice_demo/klinik_thanks.mp3" },
+      info: { a: "Kliniğimizde uzman hekimlerimizle implant, zirkonyum, beyazlatma ve rutin muayene yapıyoruz. İlk görüşme için yarın sabah veya öğleden sonra size uygun bir saat ayıralım mı?", audio: "assets/voice_demo/klinik_info.mp3" }
+    },
+    emlak: {
+      hello: { a: "Merhaba, iyiyim sağ olun, siz nasılsınız? Ben Kerem. Satılık veya kiralık aradığınız bölge ve oda sayısını söylerseniz portföyümüzdeki en güncel ilanları hemen paylaşayım.", audio: "assets/voice_demo/emlak_hello.mp3" },
+      thanks: { a: "Rica ederim, her zaman buradayım. İlan broşürünü ve konumu WhatsApp hattınıza ilettim, görüşmek üzere iyi günler dilerim.", audio: "assets/voice_demo/emlak_thanks.mp3" },
+      info: { a: "Portföyümüzde Alsancak, Mavişehir, Bostanlı ve Urla bölgelerinde kat mülkiyetli ve krediye uygun güncel daire ve villalarımız var. Bütçe aralığınızı paylaşırsanız en uygun seçenekleri çıkarayım.", audio: "assets/voice_demo/emlak_info.mp3" }
+    },
+    restoran: {
+      hello: { a: "Merhaba, hoş geldiniz! Sıcacık tavuklu nohutlu ve kavurmalı pilavlarımız hazır. Kaç porsiyon hazırlayalım?", audio: "assets/voice_demo/restoran_hello.mp3" },
+      thanks: { a: "Afiyet olsun şimdiden! Siparişiniz mutfaktaki yazıcımızdan çıktı, sıcak sıcak yola çıkıyor. Tekrar görüşmek üzere.", audio: "assets/voice_demo/restoran_thanks.mp3" },
+      info: { a: "Tavuklu nohutlu pilav 145 TL, kavurmalı pilav 230 TL, yayık ayran 35 TL. Ortalama 25 dakikada sıcak teslim ediyoruz. Hemen oluşturalım mı?", audio: "assets/voice_demo/restoran_info.mp3" }
+    }
+  };
+
   let currentSec = "otel";
   let callActive = false;
   let handoffActive = false;
@@ -4111,6 +4135,7 @@ function sesliDemoAcVeKaydir() {
   let recognition = null;
   let wavePhase = 0;
   let currentAudio = null;
+  let currentBlobUrl = null;
   let audioCtx = null;
   let analyser = null;
   let freqData = null;
@@ -4158,17 +4183,18 @@ function sesliDemoAcVeKaydir() {
       try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
       currentAudio = null;
     }
-    if ("speechSynthesis" in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+    if (currentBlobUrl) {
+      try { URL.revokeObjectURL(currentBlobUrl); } catch (e) {}
+      currentBlobUrl = null;
     }
   }
 
-  function playNeuralClip(url, fallbackText) {
+  function playAudioSource(url, applyWarmEQ = false) {
     if (muted || handoffActive) return;
     stopSpeaking();
     try {
       const audio = new Audio(url);
-      audio.crossOrigin = "anonymous";
+      if (!url.startsWith("blob:")) audio.crossOrigin = "anonymous";
       currentAudio = audio;
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -4179,41 +4205,54 @@ function sesliDemoAcVeKaydir() {
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 128;
           freqData = new Uint8Array(analyser.frequencyBinCount);
-          src.connect(analyser);
+          if (applyWarmEQ) {
+            const warm = audioCtx.createBiquadFilter();
+            warm.type = "peaking"; warm.frequency.value = 210; warm.Q.value = 1.2; warm.gain.value = 2.8;
+            const soft = audioCtx.createBiquadFilter();
+            soft.type = "peaking"; soft.frequency.value = 3400; soft.Q.value = 1.4; soft.gain.value = -2.0;
+            src.connect(warm);
+            warm.connect(soft);
+            soft.connect(analyser);
+          } else {
+            src.connect(analyser);
+          }
           analyser.connect(audioCtx.destination);
         }
       } catch (e) { analyser = null; }
 
       audio.onplay = () => { aiSpeaking = true; };
       audio.onended = () => { aiSpeaking = false; currentAudio = null; };
-      audio.onerror = () => { aiSpeaking = false; currentAudio = null; if (fallbackText) speakBrowserFallback(fallbackText); };
+      audio.onerror = () => { aiSpeaking = false; currentAudio = null; };
       const p = audio.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => { aiSpeaking = false; });
       }
-    } catch (e) {
-      if (fallbackText) speakBrowserFallback(fallbackText);
-    }
+    } catch (e) { aiSpeaking = false; }
   }
 
-  function speakBrowserFallback(text) {
-    if (muted || handoffActive || !("speechSynthesis" in window)) return;
+  async function speakLiveNeuralTTS(text) {
+    if (muted || handoffActive || !text) return;
     try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "tr-TR";
-      u.rate = 1.02;
-      u.pitch = 1.0;
-      const voices = window.speechSynthesis.getVoices();
-      const trVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("tr"));
-      // Önce online / Google / Emel / Natural sesleri seç (robotik yerel SAPI'den kaçın)
-      const best = trVoices.find(v => /emel|google|natural|online|ahmet/i.test(v.name)) || trVoices[0];
-      if (best) u.voice = best;
-      u.onstart = () => { aiSpeaking = true; };
-      u.onend = () => { aiSpeaking = false; };
-      u.onerror = () => { aiSpeaking = false; };
-      window.speechSynthesis.speak(u);
-    } catch (e) { aiSpeaking = false; }
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 9000);
+      const res = await fetch(TTS_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tm);
+      if (!res.ok || handoffActive) return;
+      const blob = await res.blob();
+      if (!blob || blob.size < 200 || handoffActive) return;
+      const blobUrl = URL.createObjectURL(blob);
+      currentBlobUrl = blobUrl;
+      playAudioSource(blobUrl, true);
+    } catch (e) {}
+  }
+
+  function playNeuralClip(url) {
+    playAudioSource(url, false);
   }
 
   function renderChips() {
@@ -4311,26 +4350,34 @@ function sesliDemoAcVeKaydir() {
   function matchLocalChip(text) {
     const t = text.toLocaleLowerCase("tr-TR");
     const chips = PROFILES[currentSec].chips;
+    const ex = EXTRA_CLIPS[currentSec];
+    if (/(teşekkür|sağ ol|görüşürüz|iyi günler|hoşça kal|tamamdır|eyvallah)/.test(t)) return ex.thanks;
+    if (/^(merhaba|selam|iyi akşamlar|günaydın|nasılsın|alo|hey|kolay gelsin)/.test(t) && t.length < 36) return ex.hello;
+
     if (currentSec === "otel") {
-      if (t.includes("booking") || t.includes("fiyat") || t.includes("ets")) return chips[1];
-      if (t.includes("gece") || t.includes("giriş") || t.includes("check")) return chips[2];
-      if (t.includes("transfer") || t.includes("havalimanı")) return chips[3];
-      if (t.includes("müsait") || t.includes("oda") || t.includes("hafta")) return chips[0];
+      if (/(booking|ets|tatilbudur|komisyon|indirim|kaç para|fiyat)/.test(t)) return chips[1];
+      if (/(gece|giriş|check|kimlik|pasaport|saat kaç)/.test(t)) return chips[2];
+      if (/(transfer|havalimanı|uçak|şoför)/.test(t)) return chips[3];
+      if (/(kahvaltı|otopark|havuz|çocuk|internet|wifi|süit)/.test(t)) return ex.info;
+      if (/(müsait|oda|hafta|yer var|rezervasyon|kişi)/.test(t)) return chips[0];
     } else if (currentSec === "klinik") {
-      if (t.includes("ağrı") || t.includes("acil")) return chips[1];
-      if (t.includes("implant") || t.includes("ücret")) return chips[2];
-      if (t.includes("saat") || t.includes("açık") || t.includes("akşam")) return chips[3];
-      if (t.includes("randevu") || t.includes("temizlik")) return chips[0];
+      if (/(ağrı|acil|kanama|şiş|bugün)/.test(t)) return chips[1];
+      if (/(implant|ücret|fiyat|röntgen|zirkonyum|beyazlat)/.test(t)) return chips[2];
+      if (/(saat|açık|akşam|kaça kadar|cumartesi)/.test(t)) return chips[3];
+      if (/(randevu|temizlik|muayene|yarın|hekim)/.test(t)) return chips[0];
+      if (/(tedavi|hizmet|neler|bilgi)/.test(t)) return ex.info;
     } else if (currentSec === "emlak") {
-      if (t.includes("kredi") || t.includes("tapu") || t.includes("aidat")) return chips[1];
-      if (t.includes("gösterim") || t.includes("cumartesi") || t.includes("görebilir")) return chips[2];
-      if (t.includes("urla") || t.includes("villa")) return chips[3];
-      if (t.includes("alsancak") || t.includes("satılık") || t.includes("daire")) return chips[0];
+      if (/(kredi|tapu|aidat|iskan|peşinat)/.test(t)) return chips[1];
+      if (/(gösterim|cumartesi|görebilir|randevu|gez)/.test(t)) return chips[2];
+      if (/(urla|villa|müstakil|havuz)/.test(t)) return chips[3];
+      if (/(alsancak|satılık|daire|fiyat|kaç para)/.test(t)) return chips[0];
+      if (/(portföy|bölge|mavişehir|bostanlı|kiralık)/.test(t)) return ex.info;
     } else {
-      if (t.includes("kavurma") || t.includes("dakika")) return chips[1];
-      if (t.includes("kart") || t.includes("ödeme") || t.includes("nakit")) return chips[2];
-      if (t.includes("mutfak") || t.includes("fiş") || t.includes("yazıcı")) return chips[3];
-      if (t.includes("pilav") || t.includes("ayran") || t.includes("sipariş")) return chips[0];
+      if (/(kavurma|dakika|kaç dk|ne kadar sürer)/.test(t)) return chips[1];
+      if (/(kart|ödeme|nakit|yemek kartı|temassız)/.test(t)) return chips[2];
+      if (/(mutfak|fiş|yazıcı|pos)/.test(t)) return chips[3];
+      if (/(fiyat|menü|kaç lira|ne kadar)/.test(t)) return ex.info;
+      if (/(pilav|ayran|sipariş|istiyorum|porsiyon)/.test(t)) return chips[0];
     }
     return null;
   }
@@ -4389,9 +4436,9 @@ function sesliDemoAcVeKaydir() {
     }
     if (handoffActive) return;
     voiceHistory.push({ role: "assistant", content: reply });
-    addLog(PROFILES[currentSec].ad.toUpperCase() + " · CANLI LLM", reply, "ai");
+    addLog(PROFILES[currentSec].ad.toUpperCase() + " · CANLI SES", reply, "ai");
     captionEl.textContent = reply;
-    speakBrowserFallback(reply);
+    speakLiveNeuralTTS(reply);
   }
 
   window.sesliSektorSec = function(sec, btn) {
