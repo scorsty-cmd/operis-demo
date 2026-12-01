@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60 Saniyelik Gelir Kaçağı & AI Hazırlık Testi | Operis AI</title>
+<meta name="description" content="İşletmeniz geç yanıt, gece mesajları ve kaçan telefonlardan ayda kaç TL kaybediyor? 5 soruda ücretsiz AI Hazırlık Skoru ve sektörünüze özel gelir kurtarma raporu alın.">
+<link rel="canonical" href="https://operisai.com.tr/kayip-testi.html">
+<meta property="og:title" content="İşletmeniz Geç Yanıttan Ayda Kaç TL Kaybediyor? | Operis AI">
+<meta property="og:description" content="5 soruda ücretsiz AI Hazırlık Skoru ve aylık kayıp gelir raporunuzu hesaplayın.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://operisai.com.tr/kayip-testi.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Operis AI Gelir Kaçağı ve AI Hazırlık Testi",
+  "url": "https://operisai.com.tr/kayip-testi.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+  "publisher": { "@type": "Organization", "name": "Operis AI", "url": "https://operisai.com.tr" }
+}
+</script>
+<style>
+:root {
+  --gece: #08090C;
+  --gece-y: #0E0F14;
+  --gece-k: #14161D;
+  --kagit: #EDEAE3;
+  --kul: #C9CCD4;
+  --kul-s: #8A8E99;
+  --cizgi: rgba(201, 204, 212, 0.14);
+  --cizgi-strong: rgba(201, 204, 212, 0.25);
+  --accent: #18b58d;
+  --accent-deep: #0e8f5c;
+  --amber: #f59e0b;
+  --danger: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background-color: var(--gece);
+  background-image:
+    radial-gradient(circle at 82% 10%, rgba(24, 181, 141, 0.13), transparent 38%),
+    radial-gradient(circle at 12% 75%, rgba(245, 158, 11, 0.06), transparent 36%),
+    linear-gradient(rgba(237, 234, 227, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 234, 227, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  color: var(--kul);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8, 9, 12, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cizgi);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--kagit);
+  font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 700;
+}
+.brand img { width: 28px; height: 28px; object-fit: contain; }
+.brand span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 11px; text-decoration: none;
+  font-size: 13.5px; font-weight: 600; cursor: pointer; border: none;
+  transition: transform 0.18s ease, border-color 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-ghost { border: 1px solid var(--cizgi-strong); color: var(--kagit); background: rgba(255,255,255,0.03); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #04130e; font-weight: 700; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-lg { padding: 14px 22px; font-size: 15px; border-radius: 13px; }
+
+.container { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+.hero { padding: 48px 0 28px; text-align: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em;
+  color: var(--accent); background: rgba(24, 181, 141, 0.1);
+  border: 1px solid rgba(24, 181, 141, 0.28);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Inter Tight', sans-serif; font-size: clamp(28px, 4.6vw, 46px);
+  line-height: 1.08; letter-spacing: -0.03em; color: var(--kagit); margin-bottom: 14px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { color: var(--kul-s); font-size: 15.5px; max-width: 620px; margin: 0 auto; }
+
+.quiz-shell {
+  background: var(--gece-y);
+  border: 1px solid var(--cizgi);
+  border-radius: 22px;
+  padding: 28px;
+  margin: 18px 0 64px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.progress-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--kul-s);
+}
+.progress-top strong { color: var(--accent); }
+.progress-track {
+  width: 100%; height: 6px; background: rgba(255,255,255,0.06);
+  border-radius: 999px; overflow: hidden; margin-bottom: 26px;
+}
+.progress-fill {
+  height: 100%; width: 20%;
+  background: linear-gradient(90deg, var(--accent), #34d399);
+  border-radius: 999px; transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.step-title {
+  font-family: 'Inter Tight', sans-serif; font-size: clamp(21px, 3vw, 27px);
+  color: var(--kagit); margin-bottom: 8px; letter-spacing: -0.02em;
+}
+.step-sub { color: var(--kul-s); font-size: 14px; margin-bottom: 22px; }
+
+.options-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.opt-card {
+  text-align: left; background: var(--gece-k); border: 1px solid var(--cizgi);
+  border-radius: 15px; padding: 16px 18px; cursor: pointer;
+  color: var(--kagit); display: flex; flex-direction: column; gap: 5px;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+}
+.opt-card:hover { border-color: rgba(24,181,141,0.55); background: rgba(24,181,141,0.06); transform: translateY(-1px); }
+.opt-card.selected { border-color: var(--accent); background: rgba(24,181,141,0.13); box-shadow: 0 0 0 1px rgba(24,181,141,0.35); }
+.opt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 15px; }
+.opt-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--kul-s);
+  background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 999px;
+}
+.opt-card.selected .opt-badge { color: var(--accent); background: rgba(24,181,141,0.16); }
+.opt-desc { font-size: 12.8px; color: var(--kul-s); }
+
+.quiz-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--cizgi);
+}
+.hint-mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--kul-s); }
+
+/* Result Card — Screenshot-optimized */
+.result-wrap { display: none; }
+.result-wrap.active { display: block; animation: fadeUp 0.35s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.score-card {
+  background: linear-gradient(160deg, #11141d 0%, #0b0d13 100%);
+  border: 1px solid var(--cizgi-strong);
+  border-radius: 20px; padding: 26px; margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.score-card::before {
+  content: ''; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(24,181,141,0.18), transparent 70%); pointer-events: none;
+}
+.score-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  padding-bottom: 20px; border-bottom: 1px solid var(--cizgi);
+}
+.score-ring-wrap { display: flex; align-items: center; gap: 18px; }
+.ring {
+  width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  background: conic-gradient(var(--ring-color, var(--accent)) calc(var(--pct, 60) * 1%), rgba(255,255,255,0.08) 0);
+}
+.ring::after {
+  content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #0d1018;
+}
+.ring-val {
+  position: relative; z-index: 2; text-align: center;
+  font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 28px; color: var(--kagit); line-height: 1;
+}
+.ring-val small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--kul-s); margin-top: 3px; }
+.archetype-pill {
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+}
+.pill-high { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+.pill-mid { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+.pill-good { background: rgba(24, 181, 141, 0.14); color: #6ee7b7; border: 1px solid rgba(24,181,141,0.35); }
+.score-heading { font-family: 'Inter Tight', sans-serif; font-size: 24px; color: var(--kagit); margin-bottom: 4px; }
+.score-sub { font-size: 13.8px; color: var(--kul-s); max-width: 480px; }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin-top: 20px;
+}
+.kpi-box {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--cizgi);
+  border-radius: 14px; padding: 15px;
+}
+.kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--kul-s); margin-bottom: 6px; }
+.kpi-num { font-family: 'Inter Tight', sans-serif; font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; color: var(--kagit); }
+.kpi-num.loss { color: #fca5a5; }
+.kpi-num.gain { color: var(--accent); }
+.kpi-note { font-size: 11.8px; color: var(--kul-s); margin-top: 4px; }
+
+.plan-box {
+  background: var(--gece-k); border: 1px solid var(--cizgi);
+  border-radius: 18px; padding: 22px; margin-bottom: 20px;
+}
+.plan-box h3 { font-family: 'Inter Tight', sans-serif; font-size: 18px; color: var(--kagit); margin-bottom: 14px; }
+.plan-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.plan-list li {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.025); border: 1px solid var(--cizgi);
+  font-size: 13.8px; color: var(--kul);
+}
+.plan-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: rgba(24,181,141,0.12); border: 1px solid rgba(24,181,141,0.3);
+  width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0;
+}
+
+.cta-panel {
+  background: linear-gradient(135deg, rgba(24,181,141,0.14), rgba(14,143,92,0.06));
+  border: 1px solid rgba(24,181,141,0.35);
+  border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+}
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.share-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cizgi);
+}
+.method-note { font-size: 12px; color: var(--kul-s); margin-top: 14px; }
+.toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 300;
+  background: var(--accent); color: #04130e; font-weight: 700; font-size: 13px;
+  padding: 10px 16px; border-radius: 11px; opacity: 0; pointer-events: none;
+  transform: translateY(10px); transition: all 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer {
+  border-top: 1px solid var(--cizgi); padding: 24px 0 40px; text-align: center;
+  font-size: 13px; color: var(--kul-s);
+}
+footer a { color: var(--kul); text-decoration: none; margin: 0 8px; }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .quiz-shell { padding: 20px 16px; }
+  .nav-right .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/operis_emblem_dark.png" alt="Operis AI">
+      Operis <span>AI</span>
+    </a>
+    <div class="nav-right">
+      <a class="btn btn-ghost hide-sm" href="karsilastirma.html">Karşılaştırma</a>
+      <a class="btn btn-ghost hide-sm" href="hub.html">Canlı Demolar</a>
+      <a class="btn btn-primary" href="https://wa.me/905464827930?text=Merhaba%2C%2014%20g%C3%BCn%20%C3%BCcretsiz%20Operis%20AI%20pilotu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">14 Gün Ücretsiz Pilot</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">● 60 SANİYELİK ÜCRETSİZ DENETİM · KAYIT GEREKTİRMEZ</div>
+    <h1>İşletmeniz Geç Yanıttan Ayda <em>Kaç TL</em> Kaybediyor?</h1>
+    <p>5 hızlı soruyla WhatsApp, Instagram DM ve telefon hattınızdaki gelir kaçağını hesaplayın; <strong>AI Hazırlık Skorunuzu</strong> ve sektörünüze özel kurtarma planınızı anında görün.</p>
+  </section>
+
+  <section class="quiz-shell" id="quizBox">
+    <div id="quizFlow">
+      <div class="progress-top">
+        <span id="stepLabel">ADIM 1 / 5</span>
+        <strong id="stepPct">%20</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <h2 class="step-title" id="qTitle"></h2>
+      <p class="step-sub" id="qSub"></p>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="quiz-footer">
+        <button type="button" class="btn btn-ghost" id="prevBtn" style="visibility:hidden;">← Önceki Soru</button>
+        <span class="hint-mono">operisai.com.tr · şeffaf hesaplama</span>
+      </div>
+    </div>
+
+    <div class="result-wrap" id="resultWrap">
+      <div class="score-card" id="screenshotCard">
+        <div class="score-top">
+          <div class="score-ring-wrap">
+            <div class="ring" id="scoreRing"><div class="ring-val"><span id="scoreNum">0</span><small>/ 100</small></div></div>
+            <div>
+              <span class="archetype-pill" id="archPill">ANALİZ</span>
+              <h2 class="score-heading" id="archTitle">—</h2>
+              <p class="score-sub" id="archDesc">—</p>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="hint-mono" id="sectorBadge">SEKTÖR</div>
+            <div style="font-size:12px;color:var(--kul-s);margin-top:4px;">Operis AI Gelir Kaçağı Raporu</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">TAHMİNİ AYLIK GELİR KAÇAĞI</div>
+            <div class="kpi-num loss" id="monthlyLoss">0 TL</div>
+            <div class="kpi-note" id="lostLeadsNote">Ayda kaçan sıcak talep</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">YILLIK TOPLAM KAÇAK</div>
+            <div class="kpi-num loss" id="yearlyLoss">0 TL</div>
+            <div class="kpi-note">12 aylık kümülatif etki</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">KURTARILACAK EKİP SÜRESİ</div>
+            <div class="kpi-num gain" id="savedHours">0 saat/ay</div>
+            <div class="kpi-note">Tekrarlayan soru & ön eleme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-box">
+        <h3 id="planHeading">Sektörünüz İçin 3 Hızlı Kurtarma Adımı</h3>
+        <ul class="plan-list" id="planList"></ul>
+      </div>
+
+      <div class="cta-panel">
+        <div>
+          <strong style="color:var(--kagit);font-size:17px;display:block;margin-bottom:4px;">Bu kaçağı 14 gün boyunca ücretsiz kapatıp gerçek rakamlarla test edin.</strong>
+          <span style="font-size:13.8px;color:var(--kul);">Kurulumu biz yapıyoruz, mevcut WhatsApp numaranız değişmiyor, satışlarınızdan %0 komisyon alıyoruz.</span>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" id="waPilotBtn" href="#" target="_blank" rel="noopener">Bu Raporla 14 Gün Ücretsiz Pilot Başlat →</a>
+          <a class="btn btn-ghost btn-lg" id="sectorDemoBtn" href="hub.html">Sektörünüzün Canlı Demosunu Deneyin</a>
+        </div>
+      </div>
+
+      <div class="share-bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="copyLinkBtn">🔗 Rapor Linkini Kopyala</button>
+          <a class="btn btn-ghost" id="shareWaBtn" href="#" target="_blank" rel="noopener">📤 Sonucu WhatsApp'ta Paylaş</a>
+        </div>
+        <button type="button" class="btn btn-ghost" id="restartBtn">↻ Testi Yeniden Çöz</button>
+      </div>
+      <p class="method-note">* Hesaplama; seçtiğiniz günlük talep hacmi, yanıt hızına bağlı sektörel dönüşüm kaybı ve gece/hafta sonu kapsama oranına dayanan konservatif bir ön tahmindir. Kesin ölçüm 14 günlük canlı pilot sonunda gerçek konuşma loglarınızla çıkarılır.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Rapor linki kopyalandı!</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Operis AI · İzmir, Türkiye · <a href="index.html">Ana Sayfa</a> · <a href="karsilastirma.html">Karşılaştırma</a> · <a href="tanitim.html">Tanıtım Videosu</a> · <a href="hub.html">Canlı Demolar</a></p>
+  </div>
+</footer>
+
+<script>
+const SECTORS = {
+  otel: {
+    name: 'Otel & Turizm',
+    demo: 'otel.html',
+    demoLabel: '61 Otellik Canlı Demoyu Gör',
+    tips: [
+      'Gece 22:00–08:00 arası gelen yabancı dil (EN/DE/RU/AR) oda sorularını 3 saniyede kendi fiyat listenizle yanıtlayıp doğrudan rezervasyona çevirin.',
+      'Booking/ETS komisyonu (%15–18) ödemeden sohbet içinde doğrudan fiyat avantajı sunup IBAN kapora dekontunu OCR ile anında doğrulayın.',
+      'Check-in öncesi KBS kimlik toplama ve oda içi QR siparişlerini otomatiğe bağlayarak resepsiyon yükünü %60+ azaltın.'
+    ]
+  },
+  klinik: {
+    name: 'Diş, Veteriner & Klinik',
+    demo: 'randevu.html',
+    demoLabel: 'Klinik Randevu AI Demosunu Gör',
+    tips: [
+      'Acil şikayetleri (ağrı, şişlik, kırık) otomatik #ACL triyaj etiketiyle öne alıp normal muayene taleplerini hekim takvimine doldurun.',
+      'Fiyat, sigorta, konum ve işlem süresi gibi günde onlarca kez tekrarlanan soruları 7/24 insan tonunda yanıtlayın.',
+      'Randevu öncesi otomatik WhatsApp hatırlatmasıyla gelmeme (no-show) oranını düşürün.'
+    ]
+  },
+  emlak: {
+    name: 'Gayrimenkul & Emlak',
+    demo: 'emlak.html',
+    demoLabel: 'Emlak AI Demosunu Gör',
+    tips: [
+      'İlan portallarından gece gelen mesajlara 3 saniyede yanıt verip bütçe, kredi uygunluğu ve konum ön elemesini tamamlayın.',
+      'Sadece ciddi alıcıları #EML danışman kartıyla ekibinize aktararak soğuk telefon trafiğini eleyin.',
+      'Portföyünüze yeni giren uygun ilanları bekleyen sıcak alıcılara otomatik eşleştirin.'
+    ]
+  },
+  eticaret: {
+    name: 'E-Ticaret & Mağaza',
+    demo: 'eticaret.html',
+    demoLabel: 'E-Ticaret AI Demosunu Gör',
+    tips: [
+      'Beden, stok, kumaş ve "kargom nerede?" sorularını Shopify/ikas/Ticimax entegrasyonuyla 7/24 anında çözün.',
+      'Sepette veya DM’de kararsız kalan müşteriye doğru ürün önerisiyle dönüşüm oranını artırın.',
+      'İade ve değişim taleplerini kurallarınıza göre otomatik kayıt altına alıp destek maliyetini düşürün.'
+    ]
+  },
+  restoran: {
+    name: 'Restoran & Kafe POS',
+    demo: 'bandirmapilavcisi.html',
+    demoLabel: 'Restoran & 80mm POS Demosunu Gör',
+    tips: [
+      'WhatsApp ve sesli mesajla gelen paket siparişlerini %0 pazaryeri komisyonuyla alıp doğrudan mutfaktaki 80mm termal yazıcıdan fiş çıkarın.',
+      'Kayıtlı adres hafızası sayesinde müdavim müşterilerin tek mesajla 15 saniyede tekrar sipariş vermesini sağlayın.',
+      'Masa rezervasyonu ve menü/alerjen sorularını yoğun saatlerde kasayı kilitlemeden yanıtlayın.'
+    ]
+  },
+  hizmet: {
+    name: 'Oto Servis, Spor, Eğitim & Hizmet',
+    demo: 'randevu.html',
+    demoLabel: '6 Sektör Randevu Demosunu Gör',
+    tips: [
+      'Müşteri telefona ulaşamadığında veya Instagram DM’den fiyat sorduğunda 3 saniyede paket bilgisi verip #RND randevu oluşturun.',
+      'Sesli Telefon AI + Tek Tıkla Devralma (Barge-in) ile meşgul saatlerde tek bir aramayı bile kaçırmayın.',
+      'Her sabah 09:00’da kaç talep geldiğini ve kaç randevu kapandığını tek WhatsApp özetinde görün.'
+    ]
+  }
+};
+
+const QUESTIONS = [
+  {
+    key: 'sector',
+    title: 'İşletmeniz hangi sektörde faaliyet gösteriyor?',
+    sub: 'Hesaplama ve 3 adımlı kurtarma planı sektörünüze göre özelleşir.',
+    options: [
+      { value: 'otel', label: 'Otel & Turizm', badge: 'Konaklama', desc: 'Butik otel, apart, villa, tesis' },
+      { value: 'klinik', label: 'Diş, Veteriner & Klinik', badge: 'Sağlık', desc: 'Diş, estetik, veteriner, güzellik' },
+      { value: 'emlak', label: 'Gayrimenkul & Emlak', badge: 'Portföy', desc: 'Emlak ofisi, proje satışı' },
+      { value: 'eticaret', label: 'E-Ticaret & Mağaza', badge: 'Online', desc: 'Shopify, ikas, Ticimax, Instagram' },
+      { value: 'restoran', label: 'Restoran & Kafe', badge: 'POS', desc: 'Paket servis, rezervasyon, şube' },
+      { value: 'hizmet', label: 'Oto Servis, Spor & Eğitim', badge: 'Randevu', desc: 'Servis, pilates, dil/sürücü kursu' }
+    ]
+  },
+  {
+    key: 'volume',
+    title: 'Günde ortalama kaç WhatsApp, Instagram DM veya telefon talebi alıyorsunuz?',
+    sub: 'Mesai içi ve mesai dışı toplam müşteri temasını düşünün.',
+    options: [
+      { value: 15, label: '10 – 25 talep / gün', badge: 'Başlangıç', desc: 'Aylık ~450 müşteri teması' },
+      { value: 45, label: '25 – 60 talep / gün', badge: 'Orta Hacim', desc: 'Aylık ~1.350 müşteri teması' },
+      { value: 95, label: '60 – 130 talep / gün', badge: 'Yüksek', desc: 'Aylık ~2.850 müşteri teması' },
+      { value: 180, label: '130+ talep / gün', badge: 'Yoğun', desc: 'Aylık 5.000+ müşteri teması' }
+    ]
+  },
+  {
+    key: 'speed',
+    title: 'Müşterilerinize ortalama ne kadar sürede ilk yanıtı verebiliyorsunuz?',
+    sub: 'Araştırmalara göre ilk 5 dakika içinde yanıtlanmayan taleplerde soğuma hızla artar.',
+    options: [
+      { value: 'fast', label: '5 dakikadan hızlı', badge: 'Çok Hızlı', desc: 'Genellikle anlık dönüş yapıyoruz' },
+      { value: 'med', label: '15 – 45 dakika', badge: 'Orta', desc: 'Yoğunlukta beklemeler oluyor' },
+      { value: 'slow', label: '1 – 4 saat', badge: 'Geç', desc: 'Müşteri çoğu zaman rakibe geçiyor' },
+      { value: 'veryslow', label: '4 saat+ veya ertesi gün', badge: 'Kritik', desc: 'Mesajlar birikiyor, telefonlar kaçıyor' }
+    ]
+  },
+  {
+    key: 'night',
+    title: 'Gece (19:00–09:00) ve hafta sonu gelen mesajlara ne oluyor?',
+    sub: 'Türkiye’de hizmet ve rezervasyon aramalarının büyük bölümü akşam saatlerinde gelir.',
+    options: [
+      { value: 'covered', label: '7/24 vardiya var', badge: 'Kapsamlı', desc: 'Gece ve hafta sonu canlı ekip bakıyor' },
+      { value: 'partial', label: 'Patron/ekip fırsat buldukça', badge: 'Kısmi', desc: 'Bazen dönülüyor, bazen sabaha kalıyor' },
+      { value: 'none', label: 'Sabah mesaiye kalıyor', badge: 'Kaçak Yüksek', desc: 'Akşam ve hafta sonu yanıt verilmiyor' },
+      { value: 'auto', label: 'Sadece "mesai dışıyız" mesajı', badge: 'Dönüşüm 0', desc: 'Otomatik karşılama var ama soru çözülmüyor' }
+    ]
+  },
+  {
+    key: 'ticket',
+    title: 'Bir müşterinin / satışın ortalama tutarı yaklaşık ne kadar?',
+    sub: 'Kaçan tek bir müşterinin işletmenize gerçek maliyetini hesaplayalım.',
+    options: [
+      { value: 650, label: '300 – 1.000 TL', badge: 'Hızlı Tüketim', desc: 'Restoran, küçük e-ticaret, tek seans' },
+      { value: 2500, label: '1.000 – 4.000 TL', badge: 'Orta Sepet', desc: 'Klinik muayene, bakım, butik ürün' },
+      { value: 9000, label: '4.000 – 15.000 TL', badge: 'Yüksek Değer', desc: 'Otel konaklama, paket tedavi, servis' },
+      { value: 28000, label: '15.000 TL ve üzeri', badge: 'Premium', desc: 'Uzun konaklama, estetik, emlak komisyonu' }
+    ]
+  }
+];
+
+const state = { step: 0, answers: {} };
+const $ = id => document.getElementById(id);
+
+function renderStep() {
+  const q = QUESTIONS[state.step];
+  const pct = Math.round(((state.step + 1) / QUESTIONS.length) * 100);
+  $('stepLabel').textContent = `ADIM ${state.step + 1} / ${QUESTIONS.length}`;
+  $('stepPct').textContent = `%${pct}`;
+  $('progressFill').style.width = `${pct}%`;
+  $('qTitle').textContent = q.title;
+  $('qSub').textContent = q.sub;
+  $('prevBtn').style.visibility = state.step > 0 ? 'visible' : 'hidden';
+
+  const grid = $('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-card' + (state.answers[q.key] === opt.value ? ' selected' : '');
+    btn.innerHTML = `
+      <div class="opt-head"><span>${opt.label}</span><span class="opt-badge">${opt.badge}</span></div>
+      <div class="opt-desc">${opt.desc}</div>
+    `;
+    btn.addEventListener('click', () => {
+      state.answers[q.key] = opt.value;
+      if (state.step < QUESTIONS.length - 1) {
+        state.step++;
+        renderStep();
+      } else {
+        showResult();
+      }
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function calculate(a) {
+  const speedLoss = { fast: 0.04, med: 0.11, slow: 0.20, veryslow: 0.30 }[a.speed] || 0.12;
+  const nightLoss = { covered: 0.02, partial: 0.08, auto: 0.12, none: 0.15 }[a.night] || 0.08;
+  const speedPen = { fast: 5, med: 22, slow: 38, veryslow: 50 }[a.speed] || 20;
+  const nightPen = { covered: 4, partial: 18, auto: 24, none: 32 }[a.night] || 18;
+  const volPen = a.volume >= 95 ? 10 : (a.volume >= 45 ? 6 : 3);
+
+  const score = Math.max(14, Math.min(94, 100 - speedPen - nightPen - volPen));
+  const monthlyInquiries = Number(a.volume) * 30;
+  // Konservatif sıcak alıcı oranı %22, kaçan oran = min(0.40, speedLoss + nightLoss)
+  const leakRate = Math.min(0.40, speedLoss + nightLoss);
+  const lostCustomers = Math.max(2, Math.round(monthlyInquiries * 0.22 * leakRate));
+  const monthlyLoss = lostCustomers * Number(a.ticket);
+  const yearlyLoss = monthlyLoss * 12;
+  // Her talep ortalama 3.5 dk, %75'i otomasyona devredilebilir
+  const savedHours = Math.max(12, Math.round((monthlyInquiries * 3.5 * 0.75) / 60));
+
+  let arch;
+  if (score < 45) {
+    arch = {
+      pill: 'KRİTİK GELİR KAÇAĞI',
+      pillClass: 'pill-high',
+      color: '#ef4444',
+      title: 'Sıcak Müşterileriniz Yanıt Beklerken Rakibe Gidiyor',
+      desc: 'Yüksek kaçak bölgesindesiniz. 7/24 anında yanıt ve otomatik ön eleme devreye alındığında sistem kendini ilk haftalarda amorti eder.'
+    };
+  } else if (score < 70) {
+    arch = {
+      pill: 'BÜYÜME DARBOĞAZI',
+      pillClass: 'pill-mid',
+      color: '#f59e0b',
+      title: 'Ekibiniz Tekrarlayan Sorulara Boğuluyor',
+      desc: 'Gündüz çaba var ancak yoğun saatler ve mesai dışı talepler ciddi gelir bırakıyor. Anahtar teslim AI ile hem satış artar hem ekip rahatlar.'
+    };
+  } else {
+    arch = {
+      pill: 'ÖLÇEKLENMEYE HAZIR',
+      pillClass: 'pill-good',
+      color: '#18b58d',
+      title: 'Temel Hızınız İyi — Şimdi 7/24 Otopilotla Kârı Büyütün',
+      desc: 'İyi bir disiplin kurmuşsunuz. Yapay zekâ asistanı ile personel maliyetini artırmadan 3 kat daha fazla talebi komisyonsuz kapatabilirsiniz.'
+    };
+  }
+
+  return { score, lostCustomers, monthlyLoss, yearlyLoss, savedHours, arch };
+}
+
+function fmtTL(n) {
+  return new Intl.NumberFormat('tr-TR').format(Math.round(n)) + ' TL';
+}
+
+function showResult(pushUrl = true) {
+  const a = state.answers;
+  const sec = SECTORS[a.sector] || SECTORS.otel;
+  const r = calculate(a);
+
+  $('quizFlow').style.display = 'none';
+  $('resultWrap').classList.add('active');
+
+  const ring = $('scoreRing');
+  ring.style.setProperty('--pct', r.score);
+  ring.style.setProperty('--ring-color', r.arch.color);
+  $('scoreNum').textContent = r.score;
+
+  const pill = $('archPill');
+  pill.textContent = r.arch.pill;
+  pill.className = 'archetype-pill ' + r.arch.pillClass;
+  $('archTitle').textContent = r.arch.title;
+  $('archDesc').textContent = r.arch.desc;
+  $('sectorBadge').textContent = sec.name.toUpperCase();
+
+  $('monthlyLoss').textContent = fmtTL(r.monthlyLoss);
+  $('lostLeadsNote').textContent = `Ayda yaklaşık ${r.lostCustomers} kaçan sıcak müşteri`;
+  $('yearlyLoss').textContent = fmtTL(r.yearlyLoss);
+  $('savedHours').textContent = `${r.savedHours} saat/ay`;
+
+  $('planHeading').textContent = `${sec.name} İçin 3 Hızlı Gelir Kurtarma Adımı`;
+  const ul = $('planList');
+  ul.innerHTML = '';
+  sec.tips.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="plan-num">0${i + 1}</span><span>${t}</span>`;
+    ul.appendChild(li);
+  });
+
+  const demoBtn = $('sectorDemoBtn');
+  demoBtn.href = sec.demo;
+  demoBtn.textContent = sec.demoLabel;
+
+  const params = new URLSearchParams({ s: a.sector, v: a.volume, sp: a.speed, n: a.night, t: a.ticket });
+  const shareUrl = `${location.origin}${location.pathname}?${params.toString()}`;
+  if (pushUrl && history.replaceState) {
+    history.replaceState(null, '', '?' + params.toString());
+  }
+
+  const pilotMsg = `Merhaba, Operis AI Gelir Kaçağı Testini çözdüm.\n• Sektör: ${sec.name}\n• AI Hazırlık Skoru: ${r.score}/100\n• Tahmini Aylık Kaçak: ${fmtTL(r.monthlyLoss)}\n14 günlük ücretsiz canlı pilot başlatmak istiyorum.`;
+  $('waPilotBtn').href = `https://wa.me/905464827930?text=${encodeURIComponent(pilotMsg)}`;
+
+  const shareMsg = `İşletmemizin AI Hazırlık Skoru ${r.score}/100 çıktı (tahmini aylık gelir kaçağı: ${fmtTL(r.monthlyLoss)}). Sen de 60 saniyede test et: ${shareUrl}`;
+  $('shareWaBtn').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+
+  $('copyLinkBtn').onclick = () => {
+    navigator.clipboard?.writeText(shareUrl).catch(() => {});
+    const t = $('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  };
+}
+
+$('prevBtn').addEventListener('click', () => {
+  if (state.step > 0) { state.step--; renderStep(); }
+});
+$('restartBtn').addEventListener('click', () => {
+  state.step = 0; state.answers = {};
+  if (history.replaceState) history.replaceState(null, '', location.pathname);
+  $('resultWrap').classList.remove('active');
+  $('quizFlow').style.display = 'block';
+  renderStep();
+});
+
+// URL parametrelerinden direkt rapor açma desteği (viral paylaşım linki)
+(function init() {
+  const p = new URLSearchParams(location.search);
+  if (p.has('s') && p.has('v') && p.has('sp') && p.has('n') && p.has('t')) {
+    state.answers = {
+      sector: SECTORS[p.get('s')] ? p.get('s') : 'otel',
+      volume: Number(p.get('v')) || 45,
+      speed: p.get('sp') || 'med',
+      night: p.get('n') || 'none',
+      ticket: Number(p.get('t')) || 2500
+    };
+    showResult(false);
+  } else {
+    renderStep();
+  }
+})();
+</script>
+</body>
+</html>

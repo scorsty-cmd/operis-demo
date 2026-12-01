@@ -11,6 +11,8 @@
 ## Canlı Sayfalar ve Demolar
 - [Ana Sayfa & Canlı Sohbet/Sesli AI Stüdyosu](https://operisai.com.tr/): 3D interaktif amblem, 5 sektörlü canlı WhatsApp simülatörü, tarayıcıdan canlı Sesli AI & Devralma (Barge-in) demosu ve ROI hesaplayıcı.
 - [Resmi Tanıtım & Kurulum Videosu (03:34)](https://operisai.com.tr/tanitim.html): 4 adımlı anahtar teslim kurulumu ve 10 canlı gelir/otopilot modülünü gerçek ekranlarla anlatan video sunumu ve bölüm rehberi.
+- [60 Saniyelik Gelir Kaçağı & AI Hazırlık Testi](https://operisai.com.tr/kayip-testi.html): 5 soruda işletmenin geç yanıt ve gece mesajlarından kaynaklı aylık tahmini gelir kaybını, AI Hazırlık Skorunu (0-100) ve sektöre özel 3 kurtarma adımını hesaplayan ücretsiz araç.
+- [Operis AI vs Kendin-Kur Botlar (2026 Karşılaştırma)](https://operisai.com.tr/karsilastirma.html): Operis AI anahtar teslim yerel otomasyon ile ManyChat, OrderInChat, Tidio gibi kendin-kur araçların 12 kriterlik şeffaf karşılaştırması.
 - [Otel & Turizm AI (10 Gelir Modülü · 61 Otel)](https://operisai.com.tr/otel.html): Booking fiyat kırıcı, kapora/dekont OCR, KBS ön check-in, oda içi QR + 80mm mutfak fişi, Google 5★ yorum kalkanı ve sabah 09:00 patron raporu.
 - [6 Sektör Randevu & Ön Eleme AI](https://operisai.com.tr/randevu.html): Diş kliniği, veteriner, estetik/güzellik, oto servis, spor/pilates ve eğitim kurumları için acil triyaj ve #RND CRM randevu asistanı.
 - [Gayrimenkul & Emlak AI](https://operisai.com.tr/emlak.html): 7/24 ilan yanıtı, bütçe/kredi ön elemesi ve #EML danışman CRM.
