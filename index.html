@@ -4134,11 +4134,59 @@ function sesliDemoAcVeKaydir() {
   let voiceHistory = [];
   let recognition = null;
   let wavePhase = 0;
-  let currentAudio = null;
   let currentBlobUrl = null;
   let audioCtx = null;
   let analyser = null;
   let freqData = null;
+  let warmFilter = null;
+  let softFilter = null;
+  let mediaSrcBound = false;
+
+  // Tek kalıcı Audio elemanı — kullanıcı tıklamasında unlock olur, async /tts yanıtlarında autoplay engeline ASLA takılmaz
+  const sharedAudio = new Audio();
+  sharedAudio.crossOrigin = "anonymous";
+  sharedAudio.playsInline = true;
+  sharedAudio.onplay = () => { aiSpeaking = true; };
+  sharedAudio.onended = () => { aiSpeaking = false; };
+  sharedAudio.onerror = () => { aiSpeaking = false; };
+
+  function ensureAudioGraph(applyWarmEQ) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (!mediaSrcBound) {
+        const src = audioCtx.createMediaElementSource(sharedAudio);
+        warmFilter = audioCtx.createBiquadFilter();
+        warmFilter.type = "peaking"; warmFilter.frequency.value = 210; warmFilter.Q.value = 1.2; warmFilter.gain.value = 0;
+        softFilter = audioCtx.createBiquadFilter();
+        softFilter.type = "peaking"; softFilter.frequency.value = 3400; softFilter.Q.value = 1.4; softFilter.gain.value = 0;
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        src.connect(warmFilter);
+        warmFilter.connect(softFilter);
+        softFilter.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        mediaSrcBound = true;
+      }
+      if (warmFilter && softFilter) {
+        warmFilter.gain.value = applyWarmEQ ? 2.8 : 0;
+        softFilter.gain.value = applyWarmEQ ? -2.0 : 0;
+      }
+    } catch (e) { analyser = null; }
+  }
+
+  function unlockAudioOnGesture() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      }
+    } catch (e) {}
+  }
 
   const consoleEl = document.getElementById("voiceConsole");
   const statusText = document.getElementById("voiceStatusText");
@@ -4179,51 +4227,25 @@ function sesliDemoAcVeKaydir() {
 
   function stopSpeaking() {
     aiSpeaking = false;
-    if (currentAudio) {
-      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
-      currentAudio = null;
-    }
+    try {
+      sharedAudio.pause();
+      sharedAudio.currentTime = 0;
+    } catch (e) {}
     if (currentBlobUrl) {
       try { URL.revokeObjectURL(currentBlobUrl); } catch (e) {}
       currentBlobUrl = null;
     }
   }
 
-  function playAudioSource(url, applyWarmEQ = false) {
+  function playAudioSource(url, applyWarmEQ = false, isBlob = false) {
     if (muted || handoffActive) return;
     stopSpeaking();
+    if (isBlob) currentBlobUrl = url;
     try {
-      const audio = new Audio(url);
-      if (!url.startsWith("blob:")) audio.crossOrigin = "anonymous";
-      currentAudio = audio;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const src = audioCtx.createMediaElementSource(audio);
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 128;
-          freqData = new Uint8Array(analyser.frequencyBinCount);
-          if (applyWarmEQ) {
-            const warm = audioCtx.createBiquadFilter();
-            warm.type = "peaking"; warm.frequency.value = 210; warm.Q.value = 1.2; warm.gain.value = 2.8;
-            const soft = audioCtx.createBiquadFilter();
-            soft.type = "peaking"; soft.frequency.value = 3400; soft.Q.value = 1.4; soft.gain.value = -2.0;
-            src.connect(warm);
-            warm.connect(soft);
-            soft.connect(analyser);
-          } else {
-            src.connect(analyser);
-          }
-          analyser.connect(audioCtx.destination);
-        }
-      } catch (e) { analyser = null; }
-
-      audio.onplay = () => { aiSpeaking = true; };
-      audio.onended = () => { aiSpeaking = false; currentAudio = null; };
-      audio.onerror = () => { aiSpeaking = false; currentAudio = null; };
-      const p = audio.play();
+      ensureAudioGraph(applyWarmEQ);
+      sharedAudio.src = url;
+      sharedAudio.load();
+      const p = sharedAudio.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => { aiSpeaking = false; });
       }
@@ -4234,7 +4256,7 @@ function sesliDemoAcVeKaydir() {
     if (muted || handoffActive || !text) return;
     try {
       const ctrl = new AbortController();
-      const tm = setTimeout(() => ctrl.abort(), 9000);
+      const tm = setTimeout(() => ctrl.abort(), 10000);
       const res = await fetch(TTS_PROXY_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -4246,13 +4268,12 @@ function sesliDemoAcVeKaydir() {
       const blob = await res.blob();
       if (!blob || blob.size < 200 || handoffActive) return;
       const blobUrl = URL.createObjectURL(blob);
-      currentBlobUrl = blobUrl;
-      playAudioSource(blobUrl, true);
+      playAudioSource(blobUrl, true, true);
     } catch (e) {}
   }
 
   function playNeuralClip(url) {
-    playAudioSource(url, false);
+    playAudioSource(url, false, false);
   }
 
   function renderChips() {
@@ -4479,6 +4500,7 @@ function sesliDemoAcVeKaydir() {
   };
 
   window.sesliMikrofonToggle = function() {
+    unlockAudioOnGesture();
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       captionEl.textContent = "Bu tarayıcı mikrofon ses tanımayı desteklemiyor. Hızlı senaryo butonlarını veya metin kutusunu kullanabilirsiniz.";
@@ -4507,6 +4529,7 @@ function sesliDemoAcVeKaydir() {
   };
 
   window.sesliMetinGonder = function() {
+    unlockAudioOnGesture();
     const inp = document.getElementById("voiceTextInput");
     if (!inp || !inp.value.trim()) return;
     if (!callActive) startCall(false);
