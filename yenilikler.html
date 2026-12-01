@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yenilikler & Sürüm Notları | Operis AI</title>
+<meta name="description" content="Operis AI ürün sürümleri, yeni sektörel yapay zeka modülleri, Sesli AI, Barge-in devralma ve altyapı güncellemeleri.">
+<link rel="canonical" href="https://operisai.com.tr/yenilikler.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gece: #08090C;
+  --gece-y: #0E0F14;
+  --gece-k: #14161D;
+  --kagit: #EDEAE3;
+  --kul: #C9CCD4;
+  --kul-s: #8A8E99;
+  --cizgi: rgba(201, 204, 212, 0.14);
+  --cizgi-strong: rgba(201, 204, 212, 0.24);
+  --accent: #18b58d;
+  --accent-deep: #0e8f5c;
+  --amber: #f59e0b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background-color: var(--gece);
+  background-image:
+    radial-gradient(circle at 80% 8%, rgba(24, 181, 141, 0.12), transparent 36%),
+    linear-gradient(rgba(237, 234, 227, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 234, 227, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  color: var(--kul);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8, 9, 12, 0.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cizgi);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--kagit);
+  font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 700;
+}
+.brand img { width: 28px; height: 28px; object-fit: contain; }
+.brand span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 10px; text-decoration: none;
+  font-size: 13px; font-weight: 600; transition: all 0.2s ease;
+}
+.btn-ghost { border: 1px solid var(--cizgi-strong); color: var(--kagit); background: rgba(255,255,255,0.03); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #04130e; }
+.btn-primary:hover { filter: brightness(1.08); }
+
+.hero { padding: 64px 0 36px; border-bottom: 1px solid var(--cizgi); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Inter Tight', sans-serif; font-size: clamp(32px, 4.5vw, 48px);
+  line-height: 1.1; letter-spacing: -0.03em; color: var(--kagit); margin-bottom: 14px;
+}
+.hero p { color: var(--kul-s); font-size: 15.5px; max-width: 660px; }
+
+.timeline { padding: 42px 0 84px; display: flex; flex-direction: column; gap: 22px; }
+.release-card {
+  background: var(--gece-y);
+  border: 1px solid var(--cizgi);
+  border-radius: 18px;
+  padding: 26px;
+  transition: border-color 0.2s ease;
+}
+.release-card:hover { border-color: var(--cizgi-strong); }
+.release-meta {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.r-date {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent);
+  background: rgba(24, 181, 141, 0.12); border: 1px solid rgba(24, 181, 141, 0.3);
+  padding: 4px 10px; border-radius: 999px;
+}
+.r-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--kul);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--cizgi);
+  padding: 4px 10px; border-radius: 999px;
+}
+.release-card h2 {
+  font-family: 'Inter Tight', sans-serif; font-size: 21px; color: var(--kagit);
+  margin-bottom: 10px; letter-spacing: -0.015em;
+}
+.release-card p { font-size: 14.5px; color: var(--kul); margin-bottom: 14px; }
+.release-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.8px; color: var(--kul-s); }
+.release-card ul strong { color: var(--kagit); }
+.release-links { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+.mini-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+  text-decoration: none; color: var(--kagit); border: 1px solid var(--cizgi-strong);
+  background: rgba(255,255,255,0.03);
+}
+.mini-link:hover { border-color: var(--accent); color: var(--accent); }
+
+footer {
+  border-top: 1px solid var(--cizgi); padding: 26px 0 42px;
+  font-size: 12.5px; color: var(--kul-s);
+}
+.foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.foot-row a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/operis_emblem_dark.png" alt="Operis AI">
+      operis<span>AI</span>
+    </a>
+    <div class="nav-right">
+      <a href="index.html" class="btn btn-ghost">← Ana Sayfa</a>
+      <a href="hub.html" class="btn btn-ghost">Demo Merkezi</a>
+      <a href="index.html#ucretsiz-pilot" class="btn btn-primary">14 Gün Ücretsiz Pilot →</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">● CANLI SÜRÜM NOTLARI · CHANGELOG</div>
+    <h1>Üründen gerçek sürümler<span style="color:var(--accent);">.</span></h1>
+    <p>Operis AI platformunda yayına aldığımız tüm sesli asistan, sektörel otomasyon, güvenlik ve altyapı güncellemelerini şeffaf olarak burada paylaşıyoruz.</p>
+  </section>
+
+  <section class="timeline">
+    <article class="release-card">
+      <div class="release-meta">
+        <span class="r-date">2026-12-01</span>
+        <span class="r-tag">SESLİ AI &amp; BARGE-IN</span>
+        <span class="r-tag">AI SEO</span>
+      </div>
+      <h2>Tarayıcıdan Canlı Sesli Asistan Demosu, Aramayı Devralma (Barge-in) &amp; AI SEO</h2>
+      <p>Ziyaretçiler artık doğrudan ana sayfadaki İnteraktif Stüdyo üzerinden 4 sektörde (Otel, Klinik, Emlak, Restoran) canlı sesli arama başlatıp mikrofonla konuşabiliyor ve arama ortasında tek tıkla AI'yı susturup kontrolü devralabiliyor.</p>
+      <ul>
+        <li><strong>Canlı Sesli Asistan &amp; Dalga Formu:</strong> Web Speech API (TR) + Cloudflare Edge AI Proxy + Türkçe sesli yanıt motoru entegre edildi.</li>
+        <li><strong>Canlı Aramayı Devralma (Human Handoff):</strong> "Aramayı Devral" butonuyla AI anında sessiz transkript moduna geçer, personel görüşmeye katılır ve işi bitince AI'ya geri bırakır.</li>
+        <li><strong>Kendin-Kur vs. Anahtar Teslim Karşılaştırması &amp; AI SEO:</strong> <code>llms.txt</code>, <code>robots.txt</code>, <code>sitemap.xml</code> ve JSON-LD yapısal veri katmanı yayına alındı.</li>
+      </ul>
+      <div class="release-links">
+        <a href="index.html#studyo" class="mini-link">Sesli AI'yı Şimdi Dene ↗</a>
+        <a href="llms.txt" class="mini-link">llms.txt İncele ↗</a>
+      </div>
+    </article>
+
+    <article class="release-card">
+      <div class="release-meta">
+        <span class="r-date">2026-11-28</span>
+        <span class="r-tag">6 SEKTÖR RANDEVU AI</span>
+        <span class="r-tag">TASARIM v4.5</span>
+      </div>
+      <h2>6 Sektörlü İnsan-Benzeri Randevu &amp; Acil Triyaj AI Demosu</h2>
+      <p>Diş kliniği, veteriner, estetik/güzellik, oto servis, spor/pilates ve eğitim kurumları için URL kişiselleştirmeli yeni canlı randevu stüdyosu yayına alındı.</p>
+      <ul>
+        <li><strong>Acil Triyaj &amp; #RND CRM:</strong> Acil durumlarda anında <code>#ACL</code> öncelik kartı, normal randevularda doğrulanmış <code>#RND</code> kaydı üretilir.</li>
+        <li><strong>Linear/Vercel Seviyesi Arayüz &amp; ⌘K Komut Paleti:</strong> Fare takipli spotlight kartlar, canlı telemetri rozetleri ve hızlı arama paleti eklendi.</li>
+      </ul>
+      <div class="release-links">
+        <a href="randevu.html" class="mini-link">Randevu AI Demosu ↗</a>
+      </div>
+    </article>
+
+    <article class="release-card">
+      <div class="release-meta">
+        <span class="r-date">2026-11-26</span>
+        <span class="r-tag">OTEL AI v3.0</span>
+        <span class="r-tag">CLOUDFLARE EDGE</span>
+      </div>
+      <h2>10 Gelir Modüllü Otel AI Sayfası &amp; Güvenli Bulut AI Proxy</h2>
+      <p>Otel &amp; Turizm dikeyi 61 canlı otel senaryosu ve 10 gelir/otopilot modülüyle bağımsız sayfaya taşındı; tüm canlı demolar sıfır gömülü anahtarla Cloudflare Workers Edge Proxy üzerine geçirildi.</p>
+      <ul>
+        <li><strong>10 Otel Modülü:</strong> Booking fiyat kırıcı, IBAN dekont OCR, terk edilen sohbet kurtarma, VIP upsell, Google 5★ kötü yorum kalkanı, KBS ön check-in, oda içi QR + 80mm mutfak fişi ve sabah 09:00 patron raporu.</li>
+        <li><strong>Zero-Key Edge Güvenliği:</strong> Origin korumalı <code>ai.operisai.com.tr</code> Workers katmanı ile 7/24 kesintisiz canlı LLM bağlantısı.</li>
+      </ul>
+      <div class="release-links">
+        <a href="otel.html" class="mini-link">Otel AI Sayfası ↗</a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-row">
+    <span>© 2026 Operis AI (operisai.com.tr) · İzmir, Türkiye</span>
+    <span>WhatsApp: <a href="https://wa.me/905464827930" target="_blank">0546 482 79 30</a> · <a href="mailto:info@operisai.com.tr">info@operisai.com.tr</a></span>
+  </div>
+</footer>
+</body>
+</html>

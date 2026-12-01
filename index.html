@@ -11,6 +11,42 @@
 <meta property="og:url" content="https://operisai.com.tr/">
 <link rel="canonical" href="https://operisai.com.tr/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Operis AI",
+  "url": "https://operisai.com.tr/",
+  "logo": "https://operisai.com.tr/assets/operis_emblem_dark.png",
+  "description": "İşletmeler için 7/24 çalışan anahtar teslim WhatsApp, Instagram DM, Web ve Sesli Yapay Zeka otomasyon sistemleri.",
+  "email": "info@operisai.com.tr",
+  "telephone": "+905464827930",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "İzmir",
+    "addressCountry": "TR"
+  },
+  "sameAs": [
+    "https://instagram.com/operis_ai"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Operis AI Otonom İşletme Asistanı",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, WhatsApp, Instagram, SIP Voice",
+  "url": "https://operisai.com.tr/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TRY",
+    "description": "14 gün ücretsiz pilot kurulum ve canlı demo."
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,13 +85,115 @@ body {
   font-family: var(--font-body);
   background-color: var(--gece);
   background-image:
-    radial-gradient(circle at 76% 12%, rgba(24, 181, 141, 0.11), transparent 36%),
-    radial-gradient(circle at 14% 2%, rgba(56, 189, 248, 0.05), transparent 30%);
+    radial-gradient(circle at 76% 12%, rgba(24, 181, 141, 0.13), transparent 36%),
+    radial-gradient(circle at 14% 2%, rgba(56, 189, 248, 0.06), transparent 32%),
+    linear-gradient(rgba(237, 234, 227, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 234, 227, 0.024) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
   color: var(--kul);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ===== LINEAR/VERCEL PREMIUM LAYER: SCROLL PROGRESS, SPOTLIGHT, FLOATING TELEMETRY, MARQUEE, CMD+K ===== */
+#scrollProgress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 2000;
+  background: linear-gradient(90deg, #0e8f5c, #18b58d, #5eead4);
+  box-shadow: 0 0 12px rgba(24, 181, 141, 0.75);
+  transition: width 0.08s linear;
+}
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, -200px) var(--my, -200px), rgba(24, 181, 141, 0.11), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.logo-stage { position: relative; }
+.float-chip {
+  position: absolute;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(14, 17, 24, 0.78);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(237, 234, 227, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  color: var(--kagit); white-space: nowrap; pointer-events: none;
+  animation: floatY 5.5s ease-in-out infinite;
+}
+.float-chip .fc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.float-chip.fc-1 { top: 24px; left: -6px; animation-delay: 0s; }
+.float-chip.fc-2 { bottom: 72px; right: -10px; animation-delay: 1.8s; border-color: rgba(24, 181, 141, 0.35); }
+.float-chip.fc-3 { top: 44px; right: -8px; animation-delay: 3.2s; }
+@keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+@media (max-width: 760px) { .float-chip { display: none; } }
+
+.tech-strip { overflow: hidden; }
+.tech-marquee-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.tech-marquee-track {
+  display: flex; align-items: center; gap: 38px; width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+.tech-marquee-track:hover { animation-play-state: paused; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.cmd-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--cizgi-strong);
+  color: var(--kul); border-radius: 999px; padding: 7px 12px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s var(--yay);
+}
+.cmd-btn:hover { border-color: var(--accent); color: var(--kagit-y); background: rgba(24,181,141,0.10); }
+.cmd-backdrop {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(4, 6, 10, 0.72); backdrop-filter: blur(8px);
+  display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
+}
+.cmd-backdrop.open { display: flex; }
+.cmd-dialog {
+  width: min(560px, calc(100vw - 28px));
+  background: #0F1219; border: 1px solid rgba(237,234,227,0.18);
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.68);
+}
+.cmd-input-wrap {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--cizgi);
+}
+.cmd-input-wrap input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--kagit-y); font-family: var(--font-body); font-size: 14.5px; font-weight: 500;
+}
+.cmd-input-wrap kbd {
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--kul-s);
+  border: 1px solid var(--cizgi-strong); border-radius: 6px; padding: 2px 6px;
+}
+.cmd-list { max-height: 340px; overflow-y: auto; padding: 8px; }
+.cmd-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 10px; text-decoration: none;
+  color: var(--kagit); font-size: 13.5px; font-weight: 600;
+  transition: background 0.15s; cursor: pointer;
+}
+.cmd-item:hover { background: rgba(24,181,141,0.14); color: #fff; }
+.cmd-item small { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
 
 ::selection { background: rgba(24, 181, 141, 0.35); color: var(--kagit-y); }
 
@@ -1143,9 +1281,331 @@ footer.corp-footer {
   .section-head h2 { font-size: 26px; }
   .apply-card { padding: 22px 18px; }
 }
+
+/* ===== CANLI SESLİ ASİSTAN & BARGE-IN (DEVRALMA) STÜDYOSU ===== */
+.voice-studio-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.voice-console {
+  background: linear-gradient(165deg, rgba(20, 22, 29, 0.96), rgba(11, 13, 18, 0.98));
+  border: 1px solid var(--cizgi-strong);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.voice-console.state-live {
+  border-color: rgba(24, 181, 141, 0.55);
+  box-shadow: 0 0 40px rgba(24, 181, 141, 0.12);
+}
+.voice-console.state-handoff {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.14);
+}
+.voice-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.voice-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--cizgi);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--kagit);
+}
+.voice-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kul-s);
+}
+.voice-console.state-live .voice-status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: vPulse 1.4s ease-in-out infinite;
+}
+.voice-console.state-handoff .voice-status-dot {
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+}
+@keyframes vPulse { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.45; transform:scale(1.35);} }
+.voice-timer {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--kul-s);
+  letter-spacing: 0.04em;
+}
+.voice-sector-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.voice-sec-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cizgi);
+  color: var(--kul);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--yay);
+}
+.voice-sec-btn:hover { border-color: var(--cizgi-strong); color: var(--kagit); }
+.voice-sec-btn.active {
+  background: rgba(24, 181, 141, 0.14);
+  border-color: var(--accent);
+  color: var(--kagit);
+}
+.voice-wave-box {
+  background: rgba(8, 9, 12, 0.72);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+#voiceWaveCanvas {
+  width: 100%;
+  height: 76px;
+  display: block;
+}
+.voice-live-caption {
+  font-size: 13px;
+  color: var(--kul);
+  text-align: center;
+  min-height: 22px;
+}
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.v-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--cizgi-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--kagit);
+  transition: all 0.2s var(--yay);
+}
+.v-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.v-btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  border-color: transparent;
+  color: #04130e;
+}
+.v-btn.primary.active-mic {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+}
+.v-btn.handoff {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.08);
+}
+.v-btn.handoff.active-handoff {
+  background: var(--amber);
+  color: #0b0d12;
+  border-color: transparent;
+}
+.voice-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.v-chip {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cizgi);
+  color: var(--kul);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.v-chip:hover { border-color: var(--accent); color: var(--kagit); background: rgba(24, 181, 141, 0.1); }
+.voice-transcript-card {
+  background: var(--gece-y);
+  border: 1px solid var(--cizgi);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 410px;
+}
+.voice-transcript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cizgi);
+  padding-bottom: 12px;
+}
+.voice-transcript-head h4 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--kagit);
+}
+.voice-log {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 255px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+.v-msg {
+  padding: 10px 13px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 92%;
+}
+.v-msg.ai {
+  background: rgba(24, 181, 141, 0.1);
+  border: 1px solid rgba(24, 181, 141, 0.25);
+  color: var(--kagit);
+  align-self: flex-start;
+}
+.v-msg.user {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--cizgi);
+  color: var(--kagit);
+  align-self: flex-end;
+}
+.v-msg.human {
+  background: rgba(245, 158, 11, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fef3c7;
+  align-self: flex-start;
+}
+.v-msg .v-who {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  opacity: 0.78;
+  margin-bottom: 3px;
+}
+.voice-input-row {
+  display: flex;
+  gap: 8px;
+}
+.voice-input-row input {
+  flex: 1;
+  background: rgba(8, 9, 12, 0.7);
+  border: 1px solid var(--cizgi-strong);
+  border-radius: 11px;
+  padding: 10px 13px;
+  color: var(--kagit);
+  font-size: 13px;
+  outline: none;
+}
+.voice-input-row input:focus { border-color: var(--accent); }
+.voice-crm-summary {
+  background: rgba(24, 181, 141, 0.07);
+  border: 1px dashed rgba(24, 181, 141, 0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--kul);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== KENDİN-KUR vs ANAHTAR TESLİM KARŞILAŞTIRMA BANDI ===== */
+.compare-strip {
+  margin-top: 34px;
+  margin-bottom: 34px;
+  background: var(--gece-y);
+  border: 1px solid var(--cizgi-strong);
+  border-radius: 20px;
+  padding: 26px;
+}
+.compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.compare-head h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  color: var(--kagit);
+  letter-spacing: -0.02em;
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.compare-table th, .compare-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.compare-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--kul-s);
+  text-transform: uppercase;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table td.operis-col {
+  color: var(--kagit);
+  font-weight: 600;
+  background: rgba(24, 181, 141, 0.05);
+}
+.compare-table th.operis-col {
+  color: var(--accent);
+  background: rgba(24, 181, 141, 0.08);
+  border-radius: 10px 10px 0 0;
+}
+@media (max-width: 900px) {
+  .voice-studio-grid { grid-template-columns: 1fr; }
+  .compare-strip { padding: 18px; overflow-x: auto; }
+  .compare-table { min-width: 560px; }
+}
 </style>
 </head>
 <body>
+
+<!-- SCROLL İLERLEME ÇUBUĞU -->
+<div id="scrollProgress" aria-hidden="true"></div>
 
 <!-- KOYU CAM NAVBAR -->
 <header class="navbar">
@@ -1160,11 +1620,14 @@ footer.corp-footer {
     <ul class="nav-links">
       <li><a href="#cozumler">Çözümler</a></li>
       <li><a href="#studyo">Canlı Stüdyo</a></li>
-      <li><a href="#paketler">Paketler</a></li>
       <li><a href="otel.html">Otel AI</a></li>
+      <li><a href="randevu.html">Randevu AI</a></li>
+      <li><a href="yenilikler.html">Yenilikler</a></li>
+      <li><a href="#paketler">Paketler</a></li>
     </ul>
 
     <div class="nav-actions">
+      <button type="button" class="cmd-btn" onclick="openCmdPalette()" title="Hızlı Komut Paleti (Ctrl+K)">⌘K</button>
       <a href="hub.html" class="btn-secondary">Demo Merkezi</a>
       <a href="#ucretsiz-pilot" class="btn-primary">Ücretsiz Pilot <span class="btn-arrow">→</span></a>
       <button type="button" class="mobile-toggle" onclick="document.getElementById('mobileDrawer').classList.toggle('open')" aria-label="Menü">☰</button>
@@ -1175,6 +1638,8 @@ footer.corp-footer {
     <a href="#studyo" onclick="this.parentElement.classList.remove('open')">Canlı Stüdyo &amp; ROI</a>
     <a href="#paketler" onclick="this.parentElement.classList.remove('open')">Paketler &amp; SSS</a>
     <a href="otel.html">Otel AI (10 Modül · 61 Otel) →</a>
+    <a href="randevu.html">Randevu AI (Diş · Veteriner · Estetik · 6 Sektör) →</a>
+    <a href="yenilikler.html">Yenilikler &amp; Sürüm Notları →</a>
     <a href="hub.html">Tüm Demo Merkezi →</a>
   </div>
 </header>
@@ -1195,12 +1660,13 @@ footer.corp-footer {
         </h1>
 
         <p class="hero-desc">
-          <b>Otel, emlak, e-ticaret, restoran ve dağıtım</b> işletmelerinin WhatsApp, Instagram DM, Web ve telefon hatlarında saniyeler içinde yanıt veren, komisyonsuz satış ve randevu kapatan yapay zeka sistemleri.
+          <b>Otel, emlak, e-ticaret, restoran, klinik ve hizmet</b> işletmelerinin WhatsApp, Instagram DM, Web ve telefon hatlarında insan gibi yanıt veren, komisyonsuz satış ve randevu kapatan yapay zeka sistemleri.
         </p>
 
         <div class="hero-cta-group">
           <a href="#ucretsiz-pilot" class="btn-primary">14 Gün Ücretsiz Pilot <span class="btn-arrow">→</span></a>
-          <a href="#studyo" class="btn-secondary">Canlı Demoyu Dene <span class="btn-arrow">→</span></a>
+          <button type="button" class="btn-secondary" onclick="sesliDemoAcVeKaydir()">🎙️ Sesli AI'yı Dene <span class="btn-arrow">→</span></button>
+          <a href="#studyo" class="btn-secondary">Sohbet Simülatörü</a>
         </div>
 
         <div class="hero-kpis">
@@ -1213,7 +1679,7 @@ footer.corp-footer {
             <span class="lbl">Komisyon</span>
           </div>
           <div class="kpi-item">
-            <span class="num">6 Dikey</span>
+            <span class="num">10+ Sektör</span>
             <span class="lbl">Sektörel AI</span>
           </div>
           <div class="kpi-item">
@@ -1223,9 +1689,12 @@ footer.corp-footer {
         </div>
       </div>
 
-      <!-- 3D ANİMASYONLU İNTERAKTİF OPERIS AI AMBLEMİ -->
+      <!-- 3D ANİMASYONLU İNTERAKTİF OPERIS AI AMBLEMİ + CANLI TELEMETRİ ROZETLERİ -->
       <div class="logo-stage" id="operis3dStage" title="Operis AI 3D İnteraktif Amblem — Fareyi gezdirin veya tıklayın">
         <div class="logo-stage-glow"></div>
+        <div class="float-chip fc-1"><span class="fc-dot"></span>0.8s · CANLI YANIT</div>
+        <div class="float-chip fc-2"><span class="fc-dot"></span>#RND-4821 · ONAYLANDI</div>
+        <div class="float-chip fc-3"><span class="fc-dot"></span>KVKK İZOLE · 10+ SEKTÖR</div>
         <canvas id="operis3dCanvas" width="450" height="450" aria-label="Operis AI 3D Animasyonlu Logo"></canvas>
         <div class="logo-stage-hint">3D OPERIS AMBLEMİ · GEZDİR &amp; TIKLA</div>
       </div>
@@ -1233,15 +1702,27 @@ footer.corp-footer {
   </div>
 </section>
 
-<!-- MİNİMALİST ENTEGRASYON ŞERİDİ -->
+<!-- AKICI KAYAN ENTEGRASYON ŞERİDİ (INFINITE MARQUEE) -->
 <div class="tech-strip">
-  <div class="container tech-strip-inner">
-    <span class="tech-item"><span class="tech-dot"></span>WhatsApp Cloud API</span>
-    <span class="tech-item"><span class="tech-dot"></span>Instagram DM</span>
-    <span class="tech-item"><span class="tech-dot"></span>Shopify · ikas · Ticimax</span>
-    <span class="tech-item"><span class="tech-dot"></span>Whisper &amp; SIP Voice AI</span>
-    <span class="tech-item"><span class="tech-dot"></span>80mm ESC/POS Mutfak Fişi</span>
-    <span class="tech-item"><span class="tech-dot"></span>KVKK İzolasyonu</span>
+  <div class="container tech-marquee-wrap">
+    <div class="tech-marquee-track">
+      <span class="tech-item"><span class="tech-dot"></span>WhatsApp Cloud API</span>
+      <span class="tech-item"><span class="tech-dot"></span>Instagram DM Otopilot</span>
+      <span class="tech-item"><span class="tech-dot"></span>Shopify · ikas · Ticimax</span>
+      <span class="tech-item"><span class="tech-dot"></span>Whisper &amp; SIP Voice AI</span>
+      <span class="tech-item"><span class="tech-dot"></span>Google Takvim &amp; CRM</span>
+      <span class="tech-item"><span class="tech-dot"></span>80mm ESC/POS Mutfak Fişi</span>
+      <span class="tech-item"><span class="tech-dot"></span>Cloudflare Edge AI</span>
+      <span class="tech-item"><span class="tech-dot"></span>KVKK İzolasyonu</span>
+      <span class="tech-item"><span class="tech-dot"></span>WhatsApp Cloud API</span>
+      <span class="tech-item"><span class="tech-dot"></span>Instagram DM Otopilot</span>
+      <span class="tech-item"><span class="tech-dot"></span>Shopify · ikas · Ticimax</span>
+      <span class="tech-item"><span class="tech-dot"></span>Whisper &amp; SIP Voice AI</span>
+      <span class="tech-item"><span class="tech-dot"></span>Google Takvim &amp; CRM</span>
+      <span class="tech-item"><span class="tech-dot"></span>80mm ESC/POS Mutfak Fişi</span>
+      <span class="tech-item"><span class="tech-dot"></span>Cloudflare Edge AI</span>
+      <span class="tech-item"><span class="tech-dot"></span>KVKK İzolasyonu</span>
+    </div>
   </div>
 </div>
 
@@ -1320,13 +1801,16 @@ footer.corp-footer {
 
     <div class="ws-tabs" role="tablist" aria-label="Stüdyo Sekmeleri">
       <button type="button" class="ws-tab-btn active" data-tab="demo" role="tab" aria-selected="true" onclick="studyoSekmeSec('demo', this)">
-        <span class="t-num">01</span> Canlı AI Simülatörü
+        <span class="t-num">01</span> Canlı Sohbet AI
+      </button>
+      <button type="button" class="ws-tab-btn" data-tab="sesli" role="tab" aria-selected="false" onclick="studyoSekmeSec('sesli', this)">
+        <span class="t-num">02</span> Sesli Asistan AI <span style="color:var(--accent); font-size:10px; margin-left:4px;">● CANLI</span>
       </button>
       <button type="button" class="ws-tab-btn" data-tab="roi" role="tab" aria-selected="false" onclick="studyoSekmeSec('roi', this)">
-        <span class="t-num">02</span> Kazanç (ROI) Hesaplayıcı
+        <span class="t-num">03</span> Kazanç (ROI) Hesaplayıcı
       </button>
       <button type="button" class="ws-tab-btn" data-tab="mimari" role="tab" aria-selected="false" onclick="studyoSekmeSec('mimari', this)">
-        <span class="t-num">03</span> AI Mimari &amp; 7/24 Modüller
+        <span class="t-num">04</span> AI Mimari &amp; 7/24 Modüller
       </button>
     </div>
 
@@ -1339,6 +1823,16 @@ footer.corp-footer {
           </p>
 
           <div class="sector-dir-list">
+            <div class="sector-dir-item">
+              <div class="sector-dir-info">
+                <h4>6 Sektör Randevu &amp; Ön Eleme AI <span style="color:var(--accent); font-family:var(--font-mono); font-size:11px;">· YENİ</span></h4>
+                <p>Diş kliniği, veteriner, estetik, oto servis, pilates ve eğitim için insan gibi AI + #RND CRM.</p>
+              </div>
+              <div class="sector-dir-actions">
+                <a href="randevu.html" class="mini-link">Canlı Aç ↗</a>
+              </div>
+            </div>
+
             <div class="sector-dir-item">
               <div class="sector-dir-info">
                 <h4>Otel &amp; Turizm AI <span style="color:var(--accent); font-family:var(--font-mono); font-size:11px;">· 10 MODÜL</span></h4>
@@ -1444,6 +1938,79 @@ footer.corp-footer {
     </div>
 
     <!-- SEKME 2: KAZANÇ (ROI) HESAPLAYICI -->
+    <!-- SEKME 2: CANLI SESLİ ASİSTAN AI & CANLI ARAMAYI DEVRALMA (BARGE-IN) -->
+    <div id="panel-sesli" class="ws-panel">
+      <div class="voice-studio-grid">
+        <div class="voice-console" id="voiceConsole">
+          <div>
+            <div class="voice-top-bar">
+              <div class="voice-status-pill" id="voiceStatusPill">
+                <span class="voice-status-dot"></span>
+                <span id="voiceStatusText">HAZIR · TARAYICIDAN CANLI ARAMA</span>
+              </div>
+              <div class="voice-timer" id="voiceTimer">00:00</div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div style="font-family:var(--font-mono); font-size:11px; color:var(--kul-s); margin-bottom:8px; letter-spacing:0.06em;">SEKTÖR SESLİ ASİSTAN PROFİLİ</div>
+              <div class="voice-sector-pills" id="voiceSectorPills">
+                <button type="button" class="voice-sec-btn active" data-vsec="otel" onclick="sesliSektorSec('otel', this)">🏨 Otel Resepsiyon</button>
+                <button type="button" class="voice-sec-btn" data-vsec="klinik" onclick="sesliSektorSec('klinik', this)">🦷 Diş &amp; Klinik</button>
+                <button type="button" class="voice-sec-btn" data-vsec="emlak" onclick="sesliSektorSec('emlak', this)">🏡 Gayrimenkul</button>
+                <button type="button" class="voice-sec-btn" data-vsec="restoran" onclick="sesliSektorSec('restoran', this)">🍽️ Restoran POS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-wave-box">
+            <canvas id="voiceWaveCanvas" width="520" height="76" aria-label="Canlı Ses Dalgası"></canvas>
+            <div class="voice-live-caption" id="voiceLiveCaption">
+              "Aramayı Başlat" butonuna basın, mikrofonla konuşun veya aşağıdaki hazır senaryolardan birini deneyin.
+            </div>
+          </div>
+
+          <div class="voice-controls">
+            <button type="button" class="v-btn primary" id="btnVoiceCall" onclick="sesliAramaToggle()">📞 Aramayı Başlat</button>
+            <button type="button" class="v-btn" id="btnVoiceMic" onclick="sesliMikrofonToggle()" title="Mikrofonla Türkçe konuş">🎙️ Konuş</button>
+            <button type="button" class="v-btn handoff" id="btnVoiceHandoff" onclick="sesliDevralToggle()" title="AI'yı anında susturup aramaya insan olarak katılın">👤 Aramayı Devral</button>
+            <button type="button" class="v-btn" id="btnVoiceMute" onclick="sesliHoparlorToggle()" title="Sesli yanıtı aç/kapat">🔊 Ses Açık</button>
+          </div>
+
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--kul-s); margin-bottom:8px; letter-spacing:0.06em;">MİKROFONSUZ HIZLI TEST SENARYOLARI</div>
+            <div class="voice-quick-prompts" id="voiceQuickPrompts"></div>
+          </div>
+        </div>
+
+        <div class="voice-transcript-card">
+          <div class="voice-transcript-head">
+            <div>
+              <h4>Canlı Arama Transkripti &amp; Devralma</h4>
+              <span style="font-size:12px; color:var(--kul-s);">AI konuşurken tek tıkla susturup devralabilirsiniz</span>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--accent);">SIP · WebRTC · TR/EN</span>
+          </div>
+
+          <div class="voice-log" id="voiceLog">
+            <div class="v-msg ai">
+              <span class="v-who">OPERIS SESLİ AI · HAZIR</span>
+              Merhaba! Ben Operis AI sesli resepsiyon asistanıyım. Aramayı başlattığınızda telefon hattınıza gelen müşterileri nasıl 7/24 karşıladığımı canlı duyabilirsiniz.
+            </div>
+          </div>
+
+          <div class="voice-crm-summary" id="voiceCrmSummary">
+            <span><strong>📲 Arama Sonrası Otomatik WhatsApp:</strong> Arama biter bitmez konum, fiyat veya randevu linki müşterinin WhatsApp'ına düşer.</span>
+            <a href="https://wa.me/905464827930?text=Merhaba%2C%20Operis%20AI%20Sesli%20Asistan%20demosunu%20denedim%2C%20i%C5%9Fletmem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" class="mini-link">WhatsApp Test ↗</a>
+          </div>
+
+          <div class="voice-input-row">
+            <input type="text" id="voiceTextInput" placeholder="Arayan müşteri gibi yazın (veya devralma modunda personel yanıtı yazın)..." onkeydown="if(event.key==='Enter') sesliMetinGonder()">
+            <button type="button" class="v-btn primary" onclick="sesliMetinGonder()" style="padding:10px 15px;">Gönder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="panel-roi" class="ws-panel">
       <div class="roi-box">
         <div class="roi-tabs">
@@ -1637,7 +2204,52 @@ footer.corp-footer {
       </div>
     </div>
 
+    <div class="compare-strip reveal-up">
+      <div class="compare-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;"><span class="nokta3" aria-hidden="true"><i></i><i></i><i></i></span> NEDEN OPERIS AI?</div>
+          <h3>Kendin-kur araçlar mı, <span class="h-muted">anahtar teslim Operis AI mı</span><span class="h-accent">?</span></h3>
+        </div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--accent);">SIFIR TEKNİK ZAHMET · 3–7 GÜNDE CANLI</span>
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kriter</th>
+            <th>Ucuz Kendin-Kur (Self-Serve) Araçlar</th>
+            <th class="operis-col">Operis AI (Anahtar Teslim)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kurulum &amp; Teknik Yük</strong></td>
+            <td style="color:var(--kul-s);">Twilio, Meta API, prompt, katalog ve kredi ayarlarını haftalarca kendiniz kurarsınız.</td>
+            <td class="operis-col">✓ Tüm kurulum, eğitim, test ve canlıya alma Operis AI tarafından anahtar teslim yapılır.</td>
+          </tr>
+          <tr>
+            <td><strong>Yerel &amp; Sektörel Derinlik</strong></td>
+            <td style="color:var(--kul-s);">Herkese aynı genel sohbet botu ve standart takvim.</td>
+            <td class="operis-col">✓ KBS ön check-in, 80mm mutfak fiş yazıcısı, Booking fiyat kırıcı, IBAN dekont OCR, #EML/#RND CRM.</td>
+          </tr>
+          <tr>
+            <td><strong>İnsan Devralma (Barge-in)</strong></td>
+            <td style="color:var(--kul-s);">Genellikle yalnızca yazılı sohbette temel devir.</td>
+            <td class="operis-col">✓ Hem WhatsApp sohbetinde hem canlı telefon aramasında tek tıkla AI'yı susturup devralma.</td>
+          </tr>
+          <tr>
+            <td><strong>Satış Komisyonu</strong></td>
+            <td style="color:var(--kul-s);">Kredi aşımı, ek kullanıcı ve sürpriz dolar bazlı faturalar.</td>
+            <td class="operis-col">✓ %0 satış komisyonu, 14 gün ücretsiz canlı pilot ve şeffaf yerel destek.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="faq-list reveal-up" id="sss">
+      <details class="faq-item">
+        <summary>Yapay zeka konuşurken veya telefondayken istediğimiz an devralabilir miyiz?</summary>
+        <p>Evet. Hem WhatsApp/Instagram sohbetlerinde hem de canlı sesli telefon aramalarında tek tıkla AI'yı susturup görüşmeyi personeliniz devralabilir; işiniz bittiğinde kontrolü tekrar AI'ya bırakabilirsiniz.</p>
+      </details>
       <details class="faq-item">
         <summary>Mevcut WhatsApp numaramız veya web sitemiz değişecek mi?</summary>
         <p>Hayır. Müşterilerinizin zaten bildiği WhatsApp hattınıza, Instagram hesabınıza ve mevcut sitenize doğrudan entegre oluruz.</p>
@@ -1758,7 +2370,9 @@ footer.corp-footer {
           <li><a href="#cozumler">Çözümler</a></li>
           <li><a href="#studyo">Canlı AI Stüdyo</a></li>
           <li><a href="#paketler">Paketler &amp; SSS</a></li>
+          <li><a href="yenilikler.html">Yenilikler (Sürüm Notları)</a></li>
           <li><a href="hub.html">Tüm Demo Merkezi</a></li>
+          <li><a href="llms.txt">AI Bilgi Dosyası (llms.txt)</a></li>
         </ul>
       </div>
 
@@ -3423,6 +4037,456 @@ function demoAcVeKaydir(sektorKey) {
   const el = document.getElementById("studyo");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+function sesliDemoAcVeKaydir() {
+  studyoSekmeSec("sesli");
+  const el = document.getElementById("studyo");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ===== CANLI SESLİ ASİSTAN AI & BARGE-IN (DEVRALMA) MOTORU ===== */
+(function initVoiceStudio() {
+  const PROFILES = {
+    otel: {
+      ad: "Operis Otel Resepsiyon AI",
+      greeting: "Merhaba, Alaçatı Butik Otel resepsiyonuna hoş geldiniz. Tarih, oda fiyatı veya direkt rezervasyon indirimi için nasıl yardımcı olabilirim?",
+      system: "Sen bir Türk butik otelinin 7/24 çalışan Operis Sesli Telefon Resepsiyon AI asistanısın. Telefon konuşması gibi çok kısa, akıcı ve sıcak Türkçe konuş (maksimum 2-3 cümle, emoji ve markdown kullanma). Deluxe oda 4.850 TL kahvaltı dahil; Booking fiyatı sorulursa %10 direkt indirim + 14:00 geç çıkış teklif et ve özetin WhatsApp'a gönderileceğini söyle.",
+      chips: [
+        "Bu hafta sonu 2 kişilik oda müsait mi?",
+        "Booking'de 5.400 TL gördüm, sizde ne kadar?",
+        "Gece 01:00'de giriş yapabilir miyiz?",
+        "Havalimanı transferiniz var mı?"
+      ],
+      fallback: {
+        booking: "Booking fiyatımızdan yüzde on daha avantajlı olarak gecelik dört bin üç yüz elli liraya kahvaltı dahil direkt rezervasyon açabilirim. Üstelik saat on dörde kadar ücretsiz geç çıkış da hediyemiz. Detay ve kapora linkini şimdi WhatsApp hattınıza gönderiyorum.",
+        gece: "Elbette, yirmi dört saat resepsiyon ve dijital ön check-in hizmetimizle gece birde hiç beklemeden odanıza geçebilirsiniz. Kimlik onay linkini telefonunuza WhatsApp üzerinden iletiyorum.",
+        transfer: "İzmir Adnan Menderes Havalimanı'ndan otelimize özel VIP araç transferimiz mevcut. Uçuş saatinizi paylaşırsanız şoförümüz sizi isminizle karşılıyor.",
+        def: "Bu hafta sonu bahçe manzaralı Deluxe odamız müsait, gecelik kahvaltı ve otopark dahil dört bin sekiz yüz elli lira. İsterseniz direkt yüzde on indirimli teklifimizi ve oda fotoğraflarını hemen WhatsApp'ınıza göndereyim."
+      }
+    },
+    klinik: {
+      ad: "Operis Klinik & Diş Randevu AI",
+      greeting: "Merhaba, DentOperis Ağız ve Diş Sağlığı Kliniği'ne hoş geldiniz. Randevu, muayene veya acil diş ağrısı için size nasıl yardımcı olabilirim?",
+      system: "Sen bir Türk diş ve estetik kliniğinin 7/24 çalışan Operis Sesli Telefon AI asistanısın. Telefon konuşması gibi çok kısa ve güven verici Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Yarın 11:30 ve 15:00 müsait; acil ağrı varsa aynı gün öncelikli acil slot aç. Randevu özetinin WhatsApp'tan iletileceğini belirt.",
+      chips: [
+        "Yarın için diş temizliği randevusu alabilir miyim?",
+        "Şiddetli diş ağrım var, bugün gelebilir miyim?",
+        "İmplant muayenesi ücretli mi?",
+        "Akşam kaça kadar açıksınız?"
+      ],
+      fallback: {
+        agri: "Çok geçmiş olsun, acil ağrı vakaları için bugün saat on altı otuzda öncelikli muayene yerimiz var. Adınızı ve soyadınızı alırsam hemen acil kaydınızı açıp konum bilgisini WhatsApp'tan göndereyim.",
+        implant: "İlk panoramik röntgen ve hekim değerlendirmesi sonrasında size net tedavi planı çıkarıyoruz. Yarın saat on bir otuz veya on beş sıfır sıfır için ücretsiz ön görüşme planlayabiliriz.",
+        def: "Yarın saat on bir otuz ve on beş sıfır sıfırda uzman hekimimiz müsait. Hangisi size uygunsa hemen randevunuzu oluşturup bir gün önce WhatsApp hatırlatması göndereyim."
+      }
+    },
+    emlak: {
+      ad: "Operis Gayrimenkul Danışman AI",
+      greeting: "Merhaba, Operis Gayrimenkul'e hoş geldiniz. Alsancak, Mavişehir ve Urla portföylerimiz hakkında bilgi veya yerinde gösterim randevusu için buradayım.",
+      system: "Sen bir İzmir emlak ofisinin 7/24 çalışan Operis Sesli Telefon AI danışmanısın. Kısa, profesyonel ve doğal Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Alsancak 3+1 deniz manzaralı 9.850.000 TL kat mülkiyetli ve krediye uygun. Müşterinin bütçe/kredi durumunu nazikçe sor ve ilan broşürünü WhatsApp'a ileteceğini söyle.",
+      chips: [
+        "Alsancak 3+1 daire hâlâ satılık mı?",
+        "Krediye uygun mu, tapusu kat mülkiyetli mi?",
+        "Cumartesi öğleden sonra evi görebilir miyiz?",
+        "Urla'da müstakil villa portföyünüz var mı?"
+      ],
+      fallback: {
+        kredi: "Evet, Alsancak üç artı bir dairemiz kat mülkiyetli ve konut kredisine tamamen uygun. Peşinat ve kredi planınızı paylaşırsanız danışmanımızla birlikte Cumartesi günü yerinde gösterim planlayalım.",
+        urla: "Urla'da dört artı bir havuzlu müstakil villamız on sekiz milyon dokuz yüz bin lira fiyatla portföyümüzde aktif. İsterseniz video turu ve konum bilgisini hemen WhatsApp'ınıza ileteyim.",
+        def: "Evet, Alsancak yüz kırk beş metrekare deniz manzaralı üç artı bir dairemiz dokuz milyon sekiz yüz elli bin lira fiyatla güncel. Cumartesi saat on dörtte yerinde gösterim için kaydınızı oluşturup PDF broşürü WhatsApp'tan atabilirim."
+      }
+    },
+    restoran: {
+      ad: "Operis Restoran & 80mm POS AI",
+      greeting: "Merhaba, Bandırma Pilavcısı sipariş hattına hoş geldiniz. Sıcak pilav çeşitlerimizden hemen siparişinizi alabilirim, ne arzu edersiniz?",
+      system: "Sen bir restoranın 7/24 çalışan Operis Sesli Sipariş AI asistanısın. Kısa, sıcak ve hızlı Türkçe konuş (max 2-3 cümle, emoji/markdown kullanma). Tavuklu Nohutlu Pilav 145 TL, Kavurmalı Pilav 230 TL, Yayık Ayran 35 TL. Onaylanınca siparişin doğrudan mutfaktaki 80mm fiş yazıcısına düştüğünü söyle.",
+      chips: [
+        "2 tavuklu pilav, 2 yayık ayran istiyorum",
+        "Kavurmalı pilav ne kadar, kaç dakikada gelir?",
+        "Kapıda kredi kartı geçiyor mu?",
+        "Siparişim mutfağa ne zaman düşüyor?"
+      ],
+      fallback: {
+        kavurma: "Kavurmalı pilavımız iki yüz otuz lira, sıcak paketle ortalama yirmi beş dakikada kapınızda oluyor. Yanına yayık ayran eklememi ister misiniz?",
+        kart: "Evet, kapıda nakit, temassız kredi kartı veya yemek kartıyla ödeme yapabilirsiniz. Adresinizi teyit ettiğiniz an fişiniz doğrudan mutfak yazıcımızdan çıkıyor.",
+        def: "Harika, iki tavuklu nohutlu pilav ve iki yayık ayran toplam üç yüz altmış lira tutuyor. Onayladığınız saniye siparişiniz mutfaktaki seksen milimetre termal yazıcıdan otomatik fiş olarak çıkacak."
+      }
+    }
+  };
+
+  let currentSec = "otel";
+  let callActive = false;
+  let handoffActive = false;
+  let muted = false;
+  let micListening = false;
+  let aiSpeaking = false;
+  let timerSec = 0;
+  let timerInt = null;
+  let voiceHistory = [];
+  let recognition = null;
+  let wavePhase = 0;
+
+  const consoleEl = document.getElementById("voiceConsole");
+  const statusText = document.getElementById("voiceStatusText");
+  const timerEl = document.getElementById("voiceTimer");
+  const captionEl = document.getElementById("voiceLiveCaption");
+  const logEl = document.getElementById("voiceLog");
+  const chipsEl = document.getElementById("voiceQuickPrompts");
+  const crmEl = document.getElementById("voiceCrmSummary");
+  const btnCall = document.getElementById("btnVoiceCall");
+  const btnMic = document.getElementById("btnVoiceMic");
+  const btnHandoff = document.getElementById("btnVoiceHandoff");
+  const btnMute = document.getElementById("btnVoiceMute");
+  const canvas = document.getElementById("voiceWaveCanvas");
+  if (!consoleEl || !canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  function renderChips() {
+    const p = PROFILES[currentSec];
+    chipsEl.innerHTML = p.chips.map(c => `<button type="button" class="v-chip">${c}</button>`).join("");
+    chipsEl.querySelectorAll(".v-chip").forEach(b => {
+      b.addEventListener("click", () => {
+        if (!callActive) startCall(false);
+        handleUserUtterance(b.textContent);
+      });
+    });
+  }
+
+  function addLog(who, text, cls) {
+    const d = document.createElement("div");
+    d.className = "v-msg " + cls;
+    d.innerHTML = `<span class="v-who">${who}</span>${escapeHtml(text)}`;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function speakText(text) {
+    if (muted || handoffActive || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "tr-TR";
+      u.rate = 1.04;
+      u.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const trVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("tr"));
+      if (trVoice) u.voice = trVoice;
+      u.onstart = () => { aiSpeaking = true; };
+      u.onend = () => { aiSpeaking = false; };
+      u.onerror = () => { aiSpeaking = false; };
+      window.speechSynthesis.speak(u);
+    } catch (e) { aiSpeaking = false; }
+  }
+
+  function stopSpeaking() {
+    aiSpeaking = false;
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function updateUI() {
+    consoleEl.classList.toggle("state-live", callActive && !handoffActive);
+    consoleEl.classList.toggle("state-handoff", callActive && handoffActive);
+    btnCall.textContent = callActive ? "🔴 Aramayı Bitir" : "📞 Aramayı Başlat";
+    btnCall.classList.toggle("active-mic", callActive);
+    btnHandoff.classList.toggle("active-handoff", handoffActive);
+    btnHandoff.textContent = handoffActive ? "🤖 AI'ya Geri Bırak" : "👤 Aramayı Devral";
+    btnMute.textContent = muted ? "🔇 Ses Kapalı" : "🔊 Ses Açık";
+    btnMic.textContent = micListening ? "⏹️ Dinleniyor..." : "🎙️ Konuş";
+    if (!callActive) {
+      statusText.textContent = "HAZIR · TARAYICIDAN CANLI ARAMA";
+    } else if (handoffActive) {
+      statusText.textContent = "İNSAN PERSONEL HATTA · AI SESSİZ DİNLEMEDE";
+    } else if (micListening) {
+      statusText.textContent = "MİKROFON AKTİF · SİZİ DİNLİYOR";
+    } else {
+      statusText.textContent = "CANLI HAT AÇIK · " + PROFILES[currentSec].ad.toUpperCase();
+    }
+  }
+
+  function startCall(withGreeting = true) {
+    callActive = true;
+    handoffActive = false;
+    timerSec = 0;
+    timerEl.textContent = "00:00";
+    if (timerInt) clearInterval(timerInt);
+    timerInt = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      timerEl.textContent = m + ":" + s;
+    }, 1000);
+    voiceHistory = [];
+    logEl.innerHTML = "";
+    const g = PROFILES[currentSec].greeting;
+    addLog("OPERIS SESLİ AI", g, "ai");
+    captionEl.textContent = g;
+    if (withGreeting) speakText(g);
+    updateUI();
+  }
+
+  function endCall() {
+    callActive = false;
+    handoffActive = false;
+    micListening = false;
+    stopSpeaking();
+    if (recognition) { try { recognition.stop(); } catch (e) {} }
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    captionEl.textContent = "Arama sonlandırıldı. Özet ve WhatsApp takip linki CRM'e kaydedildi.";
+    crmEl.innerHTML = `<span><strong>✅ Arama Özeti CRM'e İşlendi (${timerEl.textContent}):</strong> Müşteri talebi kaydedildi, WhatsApp özet mesajı tetiklendi.</span><a href="#ucretsiz-pilot" class="mini-link">İşletmeme Kur ↗</a>`;
+    updateUI();
+  }
+
+  function getLocalFallback(text) {
+    const t = text.toLocaleLowerCase("tr-TR");
+    const fb = PROFILES[currentSec].fallback;
+    if (currentSec === "otel") {
+      if (t.includes("booking") || t.includes("fiyat") || t.includes("ets")) return fb.booking;
+      if (t.includes("gece") || t.includes("giriş")) return fb.gece;
+      if (t.includes("transfer") || t.includes("havalimanı")) return fb.transfer;
+      return fb.def;
+    }
+    if (currentSec === "klinik") {
+      if (t.includes("ağrı") || t.includes("acil")) return fb.agri;
+      if (t.includes("implant") || t.includes("ücret")) return fb.implant;
+      return fb.def;
+    }
+    if (currentSec === "emlak") {
+      if (t.includes("kredi") || t.includes("tapu")) return fb.kredi;
+      if (t.includes("urla") || t.includes("villa")) return fb.urla;
+      return fb.def;
+    }
+    if (t.includes("kavurma") || t.includes("dakika")) return fb.kavurma;
+    if (t.includes("kart") || t.includes("ödeme")) return fb.kart;
+    return fb.def;
+  }
+
+  async function handleUserUtterance(text) {
+    const clean = (text || "").trim();
+    if (!clean) return;
+    if (handoffActive) {
+      addLog("PERSONEL (CANLI DEVRALMA)", clean, "human");
+      captionEl.textContent = "Personel hatta yanıt verdi (AI pasif dinlemede).";
+      return;
+    }
+    addLog("ARAYAN MÜŞTERİ", clean, "user");
+    voiceHistory.push({ role: "user", content: clean });
+    captionEl.textContent = "Operis AI yanıt hazırlıyor...";
+
+    let reply = null;
+    try {
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 6000);
+      const res = await fetch(AI_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ system: PROFILES[currentSec].system, messages: voiceHistory.slice(-6) }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tm);
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.reply) reply = String(d.reply).replace(/[*#`]/g, "").trim();
+      }
+    } catch (e) {}
+
+    if (!reply) reply = getLocalFallback(clean);
+    if (handoffActive) return; // Kullanıcı yanıt beklerken devraldıysa AI sussun
+    voiceHistory.push({ role: "assistant", content: reply });
+    addLog("OPERIS SESLİ AI", reply, "ai");
+    captionEl.textContent = reply;
+    speakText(reply);
+  }
+
+  window.sesliSektorSec = function(sec, btn) {
+    currentSec = sec;
+    document.querySelectorAll(".voice-sec-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderChips();
+    if (callActive) startCall(true);
+    else {
+      logEl.innerHTML = "";
+      addLog("OPERIS SESLİ AI · HAZIR", PROFILES[sec].greeting, "ai");
+      captionEl.textContent = PROFILES[sec].ad + " hazır. Aramayı başlatın veya senaryo seçin.";
+    }
+  };
+
+  window.sesliAramaToggle = function() {
+    if (callActive) endCall(); else startCall(true);
+  };
+
+  window.sesliDevralToggle = function() {
+    if (!callActive) startCall(false);
+    handoffActive = !handoffActive;
+    if (handoffActive) {
+      stopSpeaking();
+      addLog("SİSTEM · BARGE-IN", "Personel canlı aramaya katıldı. Yapay zeka susturuldu ve pasif transkript moduna geçti.", "human");
+      captionEl.textContent = "Kontrol sizde! Aşağıdaki kutudan personel olarak yanıt yazabilir veya AI'ya geri bırakabilirsiniz.";
+    } else {
+      addLog("SİSTEM · AI DEVAM", "Kontrol tekrar Operis Sesli AI'ya devredildi.", "ai");
+      captionEl.textContent = "Operis AI aramayı kaldığı yerden devraldı.";
+    }
+    updateUI();
+  };
+
+  window.sesliHoparlorToggle = function() {
+    muted = !muted;
+    if (muted) stopSpeaking();
+    updateUI();
+  };
+
+  window.sesliMikrofonToggle = function() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      captionEl.textContent = "Bu tarayıcı mikrofon ses tanımayı desteklemiyor. Hızlı senaryo butonlarını veya metin kutusunu kullanabilirsiniz.";
+      return;
+    }
+    if (!callActive) startCall(false);
+    if (micListening && recognition) {
+      try { recognition.stop(); } catch (e) {}
+      micListening = false;
+      updateUI();
+      return;
+    }
+    stopSpeaking();
+    recognition = new SR();
+    recognition.lang = "tr-TR";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = () => { micListening = true; captionEl.textContent = "Sizi dinliyorum, lütfen konuşun..."; updateUI(); };
+    recognition.onresult = (ev) => {
+      const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+      if (spoken) handleUserUtterance(spoken);
+    };
+    recognition.onerror = () => { micListening = false; captionEl.textContent = "Mikrofon izni alınamadı — aşağıdaki hazır senaryolardan test edebilirsiniz."; updateUI(); };
+    recognition.onend = () => { micListening = false; updateUI(); };
+    try { recognition.start(); } catch (e) { micListening = false; updateUI(); }
+  };
+
+  window.sesliMetinGonder = function() {
+    const inp = document.getElementById("voiceTextInput");
+    if (!inp || !inp.value.trim()) return;
+    if (!callActive) startCall(false);
+    const val = inp.value.trim();
+    inp.value = "";
+    handleUserUtterance(val);
+  };
+
+  function drawWave() {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const bars = 46;
+    const gap = w / bars;
+    wavePhase += (aiSpeaking || micListening) ? 0.16 : (callActive ? 0.05 : 0.02);
+    for (let i = 0; i < bars; i++) {
+      const distCenter = 1 - Math.abs((i - bars / 2) / (bars / 2));
+      const amp = handoffActive
+        ? (6 + Math.abs(Math.sin(wavePhase + i * 0.45)) * 18 * distCenter)
+        : (aiSpeaking || micListening)
+          ? (8 + Math.abs(Math.sin(wavePhase * 1.4 + i * 0.55) * Math.cos(wavePhase * 0.7 + i * 0.25)) * 54 * (0.35 + distCenter))
+          : callActive
+            ? (5 + Math.abs(Math.sin(wavePhase + i * 0.35)) * 14 * distCenter)
+            : (3 + Math.abs(Math.sin(wavePhase + i * 0.25)) * 6 * distCenter);
+      const x = i * gap + gap * 0.25;
+      const y = (h - amp) / 2;
+      ctx.fillStyle = handoffActive ? "rgba(245, 158, 11, 0.85)" : (micListening ? "rgba(56, 189, 248, 0.9)" : "rgba(24, 181, 141, 0.85)");
+      ctx.beginPath();
+      ctx.roundRect(x, y, Math.max(3, gap * 0.48), amp, 3);
+      ctx.fill();
+    }
+    requestAnimationFrame(drawWave);
+  }
+
+  renderChips();
+  updateUI();
+  drawWave();
+})();
+
+/* ===== LINEAR/RAYCAST CMD+K KOMUT PALETİ + SPOTLIGHT + SCROLL PROGRESS ===== */
+(function initPremiumUX() {
+  // 1) Scroll progress bar
+  const bar = document.getElementById("scrollProgress");
+  if (bar) {
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
+  }
+
+  // 2) Cursor radial spotlight on cards
+  const cards = document.querySelectorAll(".path-row, .sector-dir-item, .price-card, .bento-card");
+  cards.forEach(c => {
+    c.classList.add("spotlight-card");
+    c.addEventListener("pointermove", e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // 3) Cmd+K / Ctrl+K Command Palette
+  const items = [
+    { title: "🎙️ Canlı Sesli Asistan AI & Aramayı Devralma (Barge-in) Demosu", tag: "SESLİ AI", action: () => { sesliDemoAcVeKaydir(); } },
+    { title: "6 Sektör Randevu & Ön Eleme AI (Diş · Veteriner · Estetik · Oto · Pilates · Eğitim)", tag: "YENİ DEMO", href: "randevu.html" },
+    { title: "Otel & Turizm AI (10 Gelir Modülü · 61 Canlı Otel)", tag: "OTEL AI", href: "otel.html" },
+    { title: "Gayrimenkul & Emlak AI + Danışman CRM", tag: "EMLAK AI", href: "emlak.html" },
+    { title: "E-Ticaret & Mağaza AI (Shopify · ikas · Kargo · İade)", tag: "E-TİCARET", href: "eticaret.html" },
+    { title: "Restoran & 80mm Mutfak Fişi POS AI", tag: "RESTORAN", href: "bandirmapilavcisi.html" },
+    { title: "Yenilikler & Ürün Sürüm Notları (Changelog)", tag: "SÜRÜM", href: "yenilikler.html" },
+    { title: "Tüm Canlı Demo Merkezi (8 Simülatör)", tag: "HUB", href: "hub.html" },
+    { title: "Kazanç (ROI) Hesaplayıcıyı Aç", tag: "ARAÇ", action: () => { studyoSekmeSec("roi"); document.getElementById("studyo").scrollIntoView({ behavior: "smooth" }); } },
+    { title: "14 Gün Ücretsiz Pilot Başvurusu", tag: "PİLOT", href: "#ucretsiz-pilot" }
+  ];
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "cmdModal";
+  backdrop.className = "cmd-backdrop";
+  backdrop.innerHTML = `
+    <div class="cmd-dialog" role="dialog" aria-label="Hızlı Komut Paleti">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--accent)">⌘</span>
+        <input id="cmdSearch" type="text" placeholder="Sektör, demo veya araç ara (ör. veteriner, otel, ROI)..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>`;
+  document.body.appendChild(backdrop);
+
+  const search = backdrop.querySelector("#cmdSearch");
+  const listEl = backdrop.querySelector("#cmdList");
+
+  function renderCmd(q) {
+    const f = (q || "").toLocaleLowerCase("tr-TR").trim();
+    const filtered = items.filter(i => !f || (i.title + " " + i.tag).toLocaleLowerCase("tr-TR").includes(f));
+    listEl.innerHTML = filtered.map((i, idx) => `
+      <a class="cmd-item" data-idx="${idx}" href="${i.href || "#"}">
+        <span>${i.title}</span>
+        <small>${i.tag}</small>
+      </a>`).join("") || '<div style="padding:14px;color:var(--kul-s);font-size:13px">Eşleşen sonuç bulunamadı.</div>';
+    listEl.querySelectorAll(".cmd-item").forEach(a => {
+      a.addEventListener("click", (ev) => {
+        const item = filtered[Number(a.dataset.idx)];
+        closeCmdPalette();
+        if (item && item.action) { ev.preventDefault(); item.action(); }
+      });
+    });
+  }
+
+  window.openCmdPalette = function() {
+    backdrop.classList.add("open");
+    search.value = "";
+    renderCmd("");
+    setTimeout(() => search.focus(), 40);
+  };
+  window.closeCmdPalette = function() { backdrop.classList.remove("open"); };
+
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeCmdPalette(); });
+  search.addEventListener("input", () => renderCmd(search.value));
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); }
+    if (e.key === "Escape") closeCmdPalette();
+  });
+})();
 
 </script>
 </body>

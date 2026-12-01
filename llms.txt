@@ -1,0 +1,27 @@
+# Operis AI — İşletmeler İçin 7/24 Anahtar Teslim Yapay Zeka Otomasyonu
+
+> Operis AI (https://operisai.com.tr), İzmir merkezli bir kurumsal yapay zeka otomasyon stüdyosudur. Otel, gayrimenkul, e-ticaret, restoran, klinik ve hizmet işletmeleri için WhatsApp, Instagram DM, Web ve Sesli Telefon hatlarında 7/24 çalışan, %0 satış komisyonlu, anahtar teslim AI asistanları kurar.
+
+## Temel Farkımız (Neden Operis AI?)
+- **Anahtar Teslim Kurulum (Done-For-You):** Müşteriler Twilio, Meta API, prompt mühendisliği veya kredi yönetimiyle uğraşmaz. Sistem 3–7 gün içinde işletmenin gerçek verileriyle eğitilip canlıya alınır.
+- **Canlı İnsan Devralma (Human Handoff & Barge-in):** Hem WhatsApp/Instagram sohbetlerinde hem de canlı telefon aramalarında personel tek tıkla yapay zekâyı susturup görüşmeyi devralabilir, iş bitince AI'ya geri bırakabilir.
+- **Derin Yerel ve Sektörel Modüller:** Booking/ETS komisyon kırıcı, IBAN dekont OCR doğrulama, KBS kimlik ön check-in, 80mm ESC/POS termal mutfak fiş yazıcısı, emlak bütçe/kredi ön elemesi, Google 5★ kötü yorum kalkanı ve sabah 09:00 patron WhatsApp raporu.
+- **Sıfır Komisyon & 14 Gün Ücretsiz Pilot:** Satışlardan komisyon alınmaz. Tüm sektörler için 14 gün ücretsiz canlı pilot sunulur.
+
+## Canlı Sayfalar ve Demolar
+- [Ana Sayfa & Canlı Sohbet/Sesli AI Stüdyosu](https://operisai.com.tr/): 3D interaktif amblem, 5 sektörlü canlı WhatsApp simülatörü, tarayıcıdan canlı Sesli AI & Devralma (Barge-in) demosu ve ROI hesaplayıcı.
+- [Otel & Turizm AI (10 Gelir Modülü · 61 Otel)](https://operisai.com.tr/otel.html): Booking fiyat kırıcı, kapora/dekont OCR, KBS ön check-in, oda içi QR + 80mm mutfak fişi, Google 5★ yorum kalkanı ve sabah 09:00 patron raporu.
+- [6 Sektör Randevu & Ön Eleme AI](https://operisai.com.tr/randevu.html): Diş kliniği, veteriner, estetik/güzellik, oto servis, spor/pilates ve eğitim kurumları için acil triyaj ve #RND CRM randevu asistanı.
+- [Gayrimenkul & Emlak AI](https://operisai.com.tr/emlak.html): 7/24 ilan yanıtı, bütçe/kredi ön elemesi ve #EML danışman CRM.
+- [E-Ticaret & Mağaza AI](https://operisai.com.tr/eticaret.html): Shopify, ikas, Ticimax, WooCommerce uyumlu canlı kargo takibi, beden önerisi ve iade akışı.
+- [Restoran & 80mm POS AI](https://operisai.com.tr/bandirmapilavcisi.html): %0 komisyonlu yazılı/sesli sipariş ve kasadaki termal yazıcıdan otomatik fiş.
+- [Su Dağıtım & Bayi AI](https://operisai.com.tr/sudagitim.html): Kayıtlı adres hafızalı tek mesajda damacana siparişi.
+- [Tüm Demo Merkezi](https://operisai.com.tr/hub.html): Tüm canlı sektörel demoların merkezi.
+- [Yenilikler & Sürüm Notları](https://operisai.com.tr/yenilikler.html): Operis AI ürün geliştirme geçmişi.
+
+## İletişim
+- Web: https://operisai.com.tr/
+- E-posta: info@operisai.com.tr
+- WhatsApp & Telefon: +90 546 482 79 30
+- Instagram: https://instagram.com/operis_ai
+- Konum: İzmir, Türkiye
