@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operis AI Yönetim Paneli — Omnichannel Gelen Kutusu, Vision AI &amp; Canlı Devralma</title>
+<meta name="description" content="Operis AI Müşteri Yönetim Paneli: WhatsApp, Instagram DM, Web Chat ve Sesli Telefon AI görüşmelerinizi tek ekrandan izleyin, tek tıkla devralın, Vision AI dekont/ürün analizlerini ve gelir raporlarını yönetin.">
+<link rel="canonical" href="https://operisai.com.tr/panel.html">
+<meta property="og:title" content="Operis AI Yönetim Paneli — Canlı Etkileşimli Önizleme">
+<meta property="og:description" content="WhatsApp, Instagram DM, Web ve Sesli Telefon AI akışlarınızı tek panelden yönetin. Tek tıkla AI'yı duraklatıp konuşmayı devralın.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://operisai.com.tr/panel.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gece: #08090C;
+  --gece-y: #0E1016;
+  --gece-k: #141720;
+  --gece-hover: #1A1E2A;
+  --kagit: #EDEAE3;
+  --kul: #C9CCD4;
+  --kul-s: #8A8E99;
+  --cizgi: rgba(201, 204, 212, 0.13);
+  --cizgi-strong: rgba(201, 204, 212, 0.24);
+  --accent: #18b58d;
+  --accent-deep: #0e8f5c;
+  --amber: #f59e0b;
+  --red: #f87171;
+  --blue: #60a5fa;
+  --purple: #c084fc;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--gece);
+  color: var(--kul);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+
+/* TOP BAR */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(8, 9, 12, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cizgi);
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 14px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Inter Tight', sans-serif; font-size: 19px; font-weight: 700; color: var(--kagit);
+}
+.brand img { width: 26px; height: 26px; object-fit: contain; }
+.brand span { color: var(--accent); }
+.panel-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--accent); background: rgba(24,181,141,0.12);
+  border: 1px solid rgba(24,181,141,0.3); padding: 4px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.dot-live {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  border: 1px solid transparent; cursor: pointer; transition: all .18s ease;
+  font-family: inherit;
+}
+.btn-ghost { background: rgba(255,255,255,0.03); border-color: var(--cizgi-strong); color: var(--kagit); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #04130e; font-weight: 700; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: var(--amber); }
+.btn-warn:hover { background: rgba(245,158,11,0.22); }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+/* DEMO INFO STRIP */
+.demo-strip {
+  background: linear-gradient(90deg, rgba(24,181,141,0.1), rgba(14,16,22,0.95));
+  border-bottom: 1px solid var(--cizgi);
+  padding: 9px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--kul);
+}
+.demo-strip strong { color: var(--kagit); }
+
+/* WORKSPACE LAYOUT */
+.workspace {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: calc(100vh - 98px);
+}
+.sidebar {
+  background: var(--gece-y);
+  border-right: 1px solid var(--cizgi);
+  padding: 16px 12px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  min-width: 0; max-width: 100%;
+}
+.side-group-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .08em;
+  color: var(--kul-s); padding: 0 10px 8px;
+}
+.side-nav { display: flex; flex-direction: column; gap: 4px; }
+.side-btn {
+  width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+  color: var(--kul); padding: 10px 12px; border-radius: 11px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 13.5px; font-weight: 500; font-family: inherit; transition: all .15s ease;
+}
+.side-btn:hover { background: var(--gece-k); color: var(--kagit); }
+.side-btn.active {
+  background: rgba(24,181,141,0.12);
+  border-color: rgba(24,181,141,0.34);
+  color: var(--kagit); font-weight: 600;
+}
+.badge-cnt {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  background: rgba(255,255,255,0.07); color: var(--kul); padding: 2px 7px; border-radius: 999px;
+}
+.side-btn.active .badge-cnt { background: var(--accent); color: #04130e; font-weight: 700; }
+
+.side-health {
+  background: var(--gece-k); border: 1px solid var(--cizgi); border-radius: 14px; padding: 13px;
+  font-size: 12px;
+}
+.side-health h4 { font-size: 12.5px; color: var(--kagit); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.health-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--kul-s); }
+.health-row span:last-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+/* MAIN CONTENT */
+.main-area { padding: 18px 20px 32px; min-width: 0; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* KPI STRIP */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+}
+.kpi-card {
+  background: var(--gece-y); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px 16px;
+}
+.kpi-lbl { font-size: 12px; color: var(--kul-s); margin-bottom: 4px; }
+.kpi-val { font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 700; color: var(--kagit); }
+.kpi-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-top: 3px; }
+
+/* OMNICHANNEL INBOX */
+.inbox-shell {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr) 265px;
+  gap: 14px;
+  min-height: 590px;
+}
+.box {
+  background: var(--gece-y); border: 1px solid var(--cizgi); border-radius: 16px;
+  display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+}
+.box-head {
+  padding: 13px 14px; border-bottom: 1px solid var(--cizgi);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.box-title { font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 700; color: var(--kagit); }
+
+.filter-pills { display: flex; gap: 5px; padding: 10px 12px; border-bottom: 1px solid var(--cizgi); flex-wrap: wrap; }
+.fpill {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--cizgi); color: var(--kul-s);
+  padding: 4px 9px; border-radius: 999px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+}
+.fpill.active { background: rgba(24,181,141,0.16); border-color: rgba(24,181,141,0.45); color: var(--accent); font-weight: 600; }
+
+.conv-list { overflow-y: auto; flex: 1; }
+.conv-item {
+  padding: 12px 14px; border-bottom: 1px solid var(--cizgi); cursor: pointer;
+  transition: background .15s ease;
+}
+.conv-item:hover { background: var(--gece-k); }
+.conv-item.active { background: rgba(24,181,141,0.09); border-left: 3px solid var(--accent); }
+.conv-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+.conv-name { font-size: 13.5px; font-weight: 700; color: var(--kagit); }
+.conv-time { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--kul-s); }
+.conv-prev { font-size: 12.2px; color: var(--kul-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+.conv-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 6px;
+  border: 1px solid var(--cizgi); color: var(--kul);
+}
+.tag.wa { color: #4ade80; border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.08); }
+.tag.ig { color: #f472b6; border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.08); }
+.tag.voice { color: var(--blue); border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.08); }
+.tag.web { color: var(--purple); border-color: rgba(192,132,252,0.3); background: rgba(192,132,252,0.08); }
+.tag.alert { color: var(--red); border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.12); font-weight: 700; }
+.tag.vision { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+
+/* CHAT WINDOW */
+.chat-body {
+  flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;
+  background: radial-gradient(circle at 85% 15%, rgba(24,181,141,0.05), transparent 45%);
+}
+.msg {
+  max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 13.3px; line-height: 1.5;
+}
+.msg.user { align-self: flex-start; background: var(--gece-k); border: 1px solid var(--cizgi); color: var(--kagit); border-bottom-left-radius: 4px; }
+.msg.ai { align-self: flex-end; background: rgba(24,181,141,0.13); border: 1px solid rgba(24,181,141,0.32); color: var(--kagit); border-bottom-right-radius: 4px; }
+.msg.human { align-self: flex-end; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.38); color: var(--kagit); border-bottom-right-radius: 4px; }
+.msg.sys { align-self: center; max-width: 96%; background: rgba(255,255,255,0.03); border: 1px dashed var(--cizgi-strong); color: var(--kul-s); font-size: 12px; text-align: center; padding: 7px 12px; }
+.msg-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--kul-s); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; }
+.vision-card {
+  margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+  background: rgba(8,9,12,0.7); border: 1px solid rgba(245,158,11,0.35);
+  font-family: 'JetBrains Mono', monospace; font-size: 11.2px; color: var(--amber);
+}
+.chat-composer {
+  padding: 12px; border-top: 1px solid var(--cizgi); display: flex; gap: 8px; align-items: center;
+  background: var(--gece-k);
+}
+.chat-composer input {
+  flex: 1; background: var(--gece); border: 1px solid var(--cizgi-strong); border-radius: 10px;
+  padding: 10px 12px; color: var(--kagit); font-size: 13px; font-family: inherit;
+}
+.chat-composer input:focus { outline: none; border-color: var(--accent); }
+
+/* CRM SIDE PANEL */
+.crm-body { padding: 14px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex: 1; }
+.crm-block { background: var(--gece-k); border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px; }
+.crm-block h5 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--kul-s); margin-bottom: 8px; letter-spacing: .06em; }
+.crm-kv { display: flex; justify-content: space-between; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.crm-kv:last-child { border-bottom: none; }
+.crm-kv strong { color: var(--kagit); }
+.crm-actions { display: flex; flex-direction: column; gap: 7px; }
+
+/* SECONDARY VIEWS (KB, VISION, CAMPAIGNS, ANALYTICS) */
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.panel-card { background: var(--gece-y); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px; }
+.panel-card h3 { font-family: 'Inter Tight', sans-serif; font-size: 17px; color: var(--kagit); margin-bottom: 6px; }
+.panel-card p { font-size: 13.2px; color: var(--kul-s); margin-bottom: 14px; }
+
+.kb-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; background: var(--gece-k); border: 1px solid var(--cizgi);
+  border-radius: 11px; margin-bottom: 8px; font-size: 13px;
+}
+.kb-row strong { color: var(--kagit); display: block; }
+.kb-row span { font-size: 11.5px; color: var(--kul-s); }
+.kb-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.kb-form input {
+  flex: 1; min-width: 160px; background: var(--gece); border: 1px solid var(--cizgi-strong);
+  border-radius: 9px; padding: 9px 11px; color: var(--kagit); font-size: 13px; font-family: inherit;
+}
+
+.bar-row { margin-bottom: 12px; }
+.bar-head { display: flex; justify-content: space-between; font-size: 12.8px; margin-bottom: 5px; color: var(--kagit); }
+.bar-track { height: 9px; background: var(--gece-k); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); border-radius: 999px; }
+
+.wa-report {
+  background: #0b141a; border: 1px solid rgba(24,181,141,0.35); border-radius: 14px; padding: 15px;
+  font-size: 13px; color: #e9edef; line-height: 1.6;
+}
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 90;
+  background: var(--gece-k); border: 1px solid var(--accent); color: var(--kagit);
+  padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .22s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1120px) {
+  .inbox-shell { grid-template-columns: 250px minmax(0, 1fr); }
+  .crm-col { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--cizgi); padding: 12px; overflow: hidden; }
+  .side-nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; max-width: 100%; }
+  .side-btn { white-space: nowrap; width: auto; flex-shrink: 0; }
+  .side-health { display: none; }
+  .main-area { padding: 14px 12px 28px; }
+  .topbar { padding: 10px 12px; }
+  .panel-pill { font-size: 10px; padding: 3px 8px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inbox-shell { grid-template-columns: minmax(0, 1fr); }
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .chat-composer { flex-wrap: wrap; }
+  .chat-composer input { min-width: 0; width: 100%; }
+  .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/operis_emblem_dark.png" alt="Operis AI">
+      Operis <span>AI</span>
+    </a>
+    <span class="panel-pill"><span class="dot-live"></span> YÖNETİM PANELİ v1.0 · CANLI ÖNİZLEME</span>
+  </div>
+  <div class="top-actions">
+    <a class="btn btn-ghost hide-sm" href="index.html">← Ana Sayfa</a>
+    <a class="btn btn-ghost hide-sm" href="karsilastirma.html">Etkin.ai Karşılaştırma</a>
+    <a class="btn btn-primary" href="https://wa.me/905464827930?text=Merhaba%2C%20Operis%20AI%20Y%C3%B6netim%20Paneli%20canl%C4%B1%20%C3%B6nizlemesini%20inceledim.%20%C4%B0%C5%9Fletmem%20i%C3%A7in%2014%20g%C3%BCn%20%C3%BCcretsiz%20pilot%20ba%C5%9Flatmak%20istiyorum." target="_blank" rel="noopener">İşletmem İçin Panel Kur (14 Gün Pilot) →</a>
+  </div>
+</header>
+
+<div class="demo-strip">
+  <div><strong>İnteraktif Patron &amp; Ekip Paneli:</strong> Konuşmalara tıklayın, <strong>“👤 Konuşmayı Devral”</strong> ile AI’yı duraklatıp yanıt yazın veya Bilgi Bankası / Vision AI sekmelerini deneyin.</div>
+  <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent);">WhatsApp Cloud API · Instagram DM · Sesli Hat · Web Chat</div>
+</div>
+
+<div class="workspace">
+  <aside class="sidebar">
+    <div>
+      <div class="side-group-title">KOMUTA MERKEZİ</div>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="side-btn active" data-view="inbox"><span>💬 Gelen Kutusu</span><span class="badge-cnt" id="inboxBadge">5</span></button>
+        <button type="button" class="side-btn" data-view="vision"><span>📸 Vision AI &amp; Dekont</span><span class="badge-cnt">3</span></button>
+        <button type="button" class="side-btn" data-view="kb"><span>🧠 Bilgi Bankası</span><span class="badge-cnt" id="kbBadge">4</span></button>
+        <button type="button" class="side-btn" data-view="campaigns"><span>📣 Sepet &amp; Takip</span><span class="badge-cnt">2</span></button>
+        <button type="button" class="side-btn" data-view="analytics"><span>📊 Gelir &amp; Rapor</span><span class="badge-cnt">09:00</span></button>
+      </nav>
+    </div>
+
+    <div class="side-health">
+      <h4><span class="dot-live"></span> Bağlı Kanallar</h4>
+      <div class="health-row"><span>WhatsApp Cloud API</span><span>AKTİF</span></div>
+      <div class="health-row"><span>Instagram DM</span><span>AKTİF</span></div>
+      <div class="health-row"><span>Sesli Telefon AI</span><span>AKTİF</span></div>
+      <div class="health-row"><span>Vision AI OCR</span><span>AKTİF</span></div>
+      <div class="health-row"><span>Web Chat Widget</span><span>AKTİF</span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Bugünkü AI Kurtarılan Ciro</div>
+        <div class="kpi-val" id="kpiRevenue">₺48.650</div>
+        <div class="kpi-sub">↑ %0 komisyon · 9 kapalı işlem</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">AI Otonom Çözüm Oranı</div>
+        <div class="kpi-val">%88,4</div>
+        <div class="kpi-sub">142 sohbet · 16 uzman devri</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Ortalama İlk Yanıt</div>
+        <div class="kpi-val">2,1 sn</div>
+        <div class="kpi-sub">7/24 kesintisiz (gece dahil)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Vision AI Doğrulama</div>
+        <div class="kpi-val">14 Görsel</div>
+        <div class="kpi-sub">Dekont OCR + ürün/hasar analizi</div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: OMNICHANNEL INBOX -->
+    <section class="view active" id="view-inbox">
+      <div class="inbox-shell">
+        <div class="box">
+          <div class="box-head">
+            <span class="box-title">Tüm Kanallar</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent);">CANLI AKIŞ</span>
+          </div>
+          <div class="filter-pills" id="channelFilters">
+            <button type="button" class="fpill active" data-filter="all">Tümü (5)</button>
+            <button type="button" class="fpill" data-filter="wa">WhatsApp</button>
+            <button type="button" class="fpill" data-filter="ig">Instagram</button>
+            <button type="button" class="fpill" data-filter="voice">Sesli AI</button>
+            <button type="button" class="fpill" data-filter="web">Web</button>
+          </div>
+          <div class="conv-list" id="convList"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <div>
+              <div class="box-title" id="chatTitle">Selin Kaya</div>
+              <div style="font-size:11.5px; color:var(--kul-s);" id="chatSub">WhatsApp · Otel Rezervasyon · AI Aktif</div>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-warn btn-sm" id="takeoverBtn" onclick="toggleTakeover()">👤 Konuşmayı Devral</button>
+            </div>
+          </div>
+          <div class="chat-body" id="chatBody"></div>
+          <form class="chat-composer" onsubmit="sendAgentMsg(event)">
+            <input id="agentInput" type="text" placeholder="Personel olarak yanıt yazın (yazdığınızda AI otomatik duraklar)...">
+            <button type="submit" class="btn btn-primary btn-sm">Gönder →</button>
+          </form>
+        </div>
+
+        <div class="box crm-col">
+          <div class="box-head">
+            <span class="box-title">Müşteri CRM Kartı</span>
+          </div>
+          <div class="crm-body" id="crmBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: VISION AI -->
+    <section class="view" id="view-vision">
+      <div class="card-grid">
+        <div class="panel-card">
+          <h3>🧾 IBAN Dekont OCR Doğrulaması</h3>
+          <p>Müşterinin WhatsApp’tan gönderdiği banka dekontunu saniyeler içinde okur; tutar, IBAN son 4 hane ve alıcı adını doğrulayıp ön rezervasyonu kilitler.</p>
+          <div class="kb-row">
+            <div><strong>Selin Kaya · Otel Kapora Dekontu</strong><span>Garanti BBVA · ₺14.400,00 · Alıcı eşleşti (%99,4 güven)</span></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Dekont onaylandı ve misafire WhatsApp onay fişi iletildi.')">✓ Onayla</button>
+          </div>
+          <div class="kb-row">
+            <div><strong>Mert Demir · Havale/EFT İndirimli Sipariş</strong><span>İş Bankası · ₺2.150,00 · %5 havale indirimi uygulandı</span></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Sipariş kargo barkod kuyruğuna aktarıldı.')">✓ Kargola</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3>📸 Ürün, Beden &amp; Hasar Fotoğraf Analizi</h3>
+          <p>Müşteri katalog aramak yerine fotoğraf atar; Vision AI stoktaki en yakın ürünü, bedeni veya servis ön işlem kalemini eşleştirir.</p>
+          <div class="kb-row">
+            <div><strong>Instagram DM · Bej Keten Gömlek Fotoğrafı</strong><span>Stok eşleşmesi: SKU-4092 · M ve L beden mevcut · Fiyat: ₺1.290</span></div>
+            <span class="tag vision">OTONOM SATIŞ</span>
+          </div>
+          <div class="kb-row">
+            <div><strong>Web Chat · Ön Tampon Çizik Fotoğrafı</strong><span>Oto Servis Ön Analiz: Lokal boya + pasta cila tahmini · Randevu #RND-482</span></div>
+            <span class="tag web">USTA ONAYINDA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KNOWLEDGE BASE -->
+    <section class="view" id="view-kb">
+      <div class="panel-card">
+        <h3>🧠 Sıfır Halüsinasyon Bilgi Bankası &amp; Fiyat Kilidi</h3>
+        <p>AI yalnızca burada onayladığınız fiyat, stok ve kurallarla konuşur. Yeni bir kural veya fiyat eklediğinizde tüm kanallara (WhatsApp, IG, Web, Sesli Hat) anında yansır.</p>
+        <div id="kbList"></div>
+        <form class="kb-form" onsubmit="addKbItem(event)">
+          <input id="kbTitle" type="text" placeholder="Örn: Hafta Sonu Havale İndirimi" required>
+          <input id="kbVal" type="text" placeholder="Örn: Havale/EFT ödemelerinde %5 ek indirim uygula" required>
+          <button type="submit" class="btn btn-primary btn-sm">+ Kuralı Canlıya Al</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CAMPAIGNS -->
+    <section class="view" id="view-campaigns">
+      <div class="card-grid">
+        <div class="panel-card">
+          <h3>🔄 Terk Edilen Sohbet &amp; Sepet Geri Kazanımı</h3>
+          <p>Fiyat sorup 2 saat yanıt vermeyen sıcak müşterilere resmi WhatsApp şablonuyla nazik hatırlatma gönderir.</p>
+          <div class="kb-row">
+            <div><strong>Otel · Fiyat Sorup Bekleyen 14 Misafir</strong><span>Özel %8 direkt rezervasyon hatırlatması hazır</span></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showToast('14 sıcak misafire WhatsApp takip hatırlatması kuyruğa alındı.')">Tetikle →</button>
+          </div>
+          <div class="kb-row">
+            <div><strong>E-Ticaret · Sepette Kalan 27 Müşteri</strong><span>Ücretsiz kargo + havale indirimi hatırlatması</span></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showToast('27 terk edilmiş sepet için geri kazanım akışı başlatıldı.')">Tetikle →</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3>⭐ Google 5★ Yorum Kalkanı</h3>
+          <p>Hizmet sonrası müşteriye memnuniyet sorar: 5 yıldız olanı Google Yorum linkine, şikayeti olanı doğrudan patronun WhatsApp hattına yönlendirir.</p>
+          <div class="kb-row">
+            <div><strong>Son 7 Gün Korunan Olumsuz Yorum</strong><span>4 şikayet Google’a düşmeden yöneticiye aktarıldı</span></div>
+            <span class="tag wa">AKTİF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ANALYTICS -->
+    <section class="view" id="view-analytics">
+      <div class="card-grid">
+        <div class="panel-card">
+          <h3>📈 Kanal Bazlı Kapanan Gelir Dağılımı</h3>
+          <p>Son 30 günde Operis AI üzerinden %0 komisyonla kapanan işlemlerin kanallara göre dağılımı.</p>
+          <div class="bar-row"><div class="bar-head"><span>WhatsApp Business AI</span><span>₺184.200 (%58)</span></div><div class="bar-track"><div class="bar-fill" style="width:58%;"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>Instagram DM Satış AI</span><span>₺72.400 (%23)</span></div><div class="bar-track"><div class="bar-fill" style="width:23%;"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>Sesli Telefon AI + Barge-in</span><span>₺41.800 (%13)</span></div><div class="bar-track"><div class="bar-fill" style="width:13%;"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>Web Chat</span><span>₺19.100 (%6)</span></div><div class="bar-track"><div class="bar-fill" style="width:6%;"></div></div></div>
+        </div>
+        <div class="panel-card">
+          <h3>☀️ Sabah 09:00 Patron WhatsApp Özeti</h3>
+          <p>Panel açmaya vaktiniz yoksa her sabah 09:00’da özet doğrudan WhatsApp’ınıza düşer.</p>
+          <div class="wa-report">
+            <strong>🤖 Operis AI · Günlük Patron Özeti (09:00)</strong><br>
+            • Dün toplam <strong>142 talep</strong> karşılandı (ort. 2,1 sn).<br>
+            • Gece 22:00–08:00 arası <strong>38 mesaj</strong> kaçmadan yanıtlandı.<br>
+            • Vision AI ile <strong>5 IBAN dekontu</strong> doğrulandı.<br>
+            • <strong>9 kesin satış / randevu</strong> (%0 komisyon): <strong>₺48.650</strong><br>
+            • Acil insan onayı bekleyen: <strong>1 kayıt (#ACL-104)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CONVERSATIONS = [
+  {
+    id: "c1",
+    name: "Selin Kaya",
+    sector: "Otel · Direkt Rezervasyon",
+    channel: "wa",
+    channelLabel: "WhatsApp",
+    time: "23:42",
+    value: "₺14.400",
+    code: "#OTL-892",
+    status: "Kapora Doğrulandı",
+    aiActive: true,
+    tags: [{ text: "WhatsApp", cls: "wa" }, { text: "Vision OCR", cls: "vision" }],
+    preview: "Dekontu gönderdim, ön rezervasyon tamam mı?",
+    messages: [
+      { role: "user", time: "23:36", text: "Merhaba, 18-21 Haziran 2 yetişkin deniz manzaralı oda fiyatı nedir? Booking’de 16.200 TL görünüyor." },
+      { role: "ai", time: "23:36", text: "Merhaba Selin Hanım! 18–21 Haziran (3 gece) Deniz Manzaralı Deluxe odamız müsait. Doğrudan WhatsApp’tan rezervasyonda %0 komisyon avantajıyla toplam 14.400 TL (kahvaltı dahil). Odayı sizin için hemen kilitleyeyim mi?" },
+      { role: "user", time: "23:41", text: "Harika, kaporayı IBAN’a attım. Dekont görselini paylaşıyorum.", vision: "🧾 VISION AI OCR: Garanti BBVA · Tutar: ₺14.400,00 · Alıcı: EŞLEŞTİ (%99,4 güven)" },
+      { role: "ai", time: "23:42", text: "Ödemeniz doğrulandı Selin Hanım! #OTL-892 numaralı rezervasyonunuz kesinleşti. Check-in öncesi hızlı KBS linkinizi de buraya bıraktım." }
+    ]
+  },
+  {
+    id: "c2",
+    name: "Mert Demir",
+    sector: "E-Ticaret · Vision Satış",
+    channel: "ig",
+    channelLabel: "Instagram DM",
+    time: "22:18",
+    value: "₺2.150",
+    code: "#ETC-341",
+    status: "Havale ile Kapandı",
+    aiActive: true,
+    tags: [{ text: "Instagram DM", cls: "ig" }, { text: "Vision AI", cls: "vision" }],
+    preview: "Bu fotoğrafını attığım gömleğin M bedeni var mı?",
+    messages: [
+      { role: "user", time: "22:14", text: "Selam, story’de gördüğüm şu bej keten gömleğin M bedeni kaldı mı? Fiyatı biraz yüksek geldi.", vision: "📸 VISION AI EŞLEŞME: Bej Oversize Keten Gömlek (SKU-4092) · Stok: M (6 adet), L (4 adet)" },
+      { role: "ai", time: "22:14", text: "Merhaba Mert Bey! Gönderdiğiniz Bej Oversize Keten Gömlek’te M beden stokta mevcut. Havale/EFT ile alımda %5 indirim ve aynı gün ücretsiz kargo tanımlayabiliyorum (2.150 TL). İndirimli sipariş linkini paylaşayım mı?" },
+      { role: "user", time: "22:18", text: "Süper, IBAN’ı atın hemen geçeyim." }
+    ]
+  },
+  {
+    id: "c3",
+    name: "Ayşe Yılmaz",
+    sector: "Diş Kliniği · Acil Triyaj",
+    channel: "wa",
+    channelLabel: "WhatsApp",
+    time: "21:55",
+    value: "Acil Randevu",
+    code: "#ACL-104",
+    status: "Hekime Eskale Edildi",
+    aiActive: false,
+    tags: [{ text: "WhatsApp", cls: "wa" }, { text: "#ACL ACİL", cls: "alert" }],
+    preview: "Şiddetli zonklama ve yüzümde şişlik başladı...",
+    messages: [
+      { role: "user", time: "21:53", text: "İyi akşamlar, azı dişimde çok şiddetli zonklama ve yanağımda şişlik başladı. Gece açık mısınız?" },
+      { role: "ai", time: "21:53", text: "Çok geçmiş olsun Ayşe Hanım. Şişlik ve şiddetli ağrı durumunu #ACL-104 acil öncelik olarak işaretledim. Nöbetçi hekimimize anında bildirim gönderdim; şu an görüşmeyi kliniğimizin yetkilisine devrediyorum." },
+      { role: "sys", text: "⚡ Akıllı Eskalasyon: Tıbbi aciliyet tespit edildi · AI duraklatıldı, klinik yetkilisi devraldı." }
+    ]
+  },
+  {
+    id: "c4",
+    name: "Hans Weber",
+    sector: "Sesli Telefon AI (Almanca)",
+    channel: "voice",
+    channelLabel: "Sesli Hat AI",
+    time: "02:15",
+    value: "€680",
+    code: "#SES-209",
+    status: "WA Takibi Gönderildi",
+    aiActive: true,
+    tags: [{ text: "Sesli AI", cls: "voice" }],
+    preview: "Guten Abend, haben Sie im Juli noch Suiten frei?",
+    messages: [
+      { role: "sys", text: "🎙️ Gelen Telefon Araması (02:15 · 01:42 dk · Almanca Nöral Sesli AI)" },
+      { role: "user", time: "02:15", text: "Guten Abend, haben Sie vom 10. bis 14. Juli noch eine Suite mit Meerblick frei?" },
+      { role: "ai", time: "02:15", text: "Guten Abend Herr Weber! Ja, unsere Meerblick-Suite ist verfügbar (€680 inkl. Frühstück). Ich sende Ihnen sofort die Fotos und den direkten Reservierungslink per WhatsApp." }
+    ]
+  },
+  {
+    id: "c5",
+    name: "Burak Arslan",
+    sector: "Oto Servis · Hasar Analizi",
+    channel: "web",
+    channelLabel: "Web Chat",
+    time: "19:30",
+    value: "₺8.500",
+    code: "#RND-482",
+    status: "Randevu Alındı",
+    aiActive: true,
+    tags: [{ text: "Web Chat", cls: "web" }, { text: "Vision AI", cls: "vision" }],
+    preview: "Ön tampondaki çizik için yarın 11:00 uygun mu?",
+    messages: [
+      { role: "user", time: "19:28", text: "Merhaba, aracımın ön tamponunda sürtme var, fotoğrafını yükledim. Tahmini işlem ve yarın için saat alabilir miyim?", vision: "📸 VISION AI HASAR ÖN ANALİZ: Sağ ön tampon yüzeysel sürtme · Önerilen: Lokal boya + pasta cila (1 gün)" },
+      { role: "ai", time: "19:28", text: "Fotoğrafı inceledim Burak Bey. Sağ ön tampon için lokal boya + pasta cila işlemi ortalama 1 iş günü sürüyor (kesin fiyat usta kontrolü sonrası netleşir). Yarın 11:00 için #RND-482 randevunuzu oluşturayım mı?" },
+      { role: "user", time: "19:30", text: "Evet, yarın 11:00’de geliyorum." }
+    ]
+  }
+];
+
+const KB_ITEMS = [
+  { title: "Otel · Booking Fiyat Kırıcı Kuralı", val: "Booking/ETS fiyatı sorulursa %10 direkt WhatsApp indirimi sun ve %0 komisyon vurgula." },
+  { title: "E-Ticaret · Havale/EFT İndirimi", val: "Fiyat itirazı gelirse Havale/EFT’de %5 ek indirim + aynı gün ücretsiz kargo teklif et." },
+  { title: "Klinik · Acil Triyaj Eskalasyonu", val: "Şiddetli ağrı, kanama veya şişlik ifadelerinde tıbbi yorum yapma, #ACL açıp hekime devret." },
+  { title: "Fiyat & Stok Sıfır Halüsinasyon Kilidi", val: "Listede olmayan hiçbir ürün, oda veya indirim oranı için tahminde bulunma." }
+];
+
+let activeId = "c1";
+let activeFilter = "all";
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function renderConvList() {
+  const list = document.getElementById("convList");
+  const filtered = activeFilter === "all" ? CONVERSATIONS : CONVERSATIONS.filter(c => c.channel === activeFilter);
+  list.innerHTML = filtered.map(c => `
+    <div class="conv-item ${c.id === activeId ? "active" : ""}" onclick="selectConv('${c.id}')">
+      <div class="conv-top">
+        <span class="conv-name">${c.name}</span>
+        <span class="conv-time">${c.time}</span>
+      </div>
+      <div class="conv-prev">${c.preview}</div>
+      <div class="conv-tags">
+        ${c.tags.map(t => `<span class="tag ${t.cls}">${t.text}</span>`).join("")}
+        <span class="tag">${c.aiActive ? "🤖 AI" : "👤 Ekip"}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderChat() {
+  const c = CONVERSATIONS.find(x => x.id === activeId);
+  if (!c) return;
+  document.getElementById("chatTitle").textContent = `${c.name} · ${c.code}`;
+  document.getElementById("chatSub").textContent = `${c.channelLabel} · ${c.sector} · ${c.aiActive ? "🤖 AI Otonom Aktif" : "👤 Personel Devraldı (AI Duraklatıldı)"}`;
+
+  const btn = document.getElementById("takeoverBtn");
+  if (c.aiActive) {
+    btn.textContent = "👤 Konuşmayı Devral";
+    btn.className = "btn btn-warn btn-sm";
+  } else {
+    btn.textContent = "🤖 AI’ya Geri Bırak";
+    btn.className = "btn btn-primary btn-sm";
+  }
+
+  const body = document.getElementById("chatBody");
+  body.innerHTML = c.messages.map(m => {
+    if (m.role === "sys") return `<div class="msg sys">${m.text}</div>`;
+    const who = m.role === "user" ? c.name : (m.role === "ai" ? "🤖 Operis AI" : "👤 Personel (Siz)");
+    return `
+      <div class="msg ${m.role}">
+        <div class="msg-meta"><span>${who}</span><span>${m.time}</span></div>
+        <div>${m.text}</div>
+        ${m.vision ? `<div class="vision-card">${m.vision}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+  body.scrollTop = body.scrollHeight;
+
+  document.getElementById("crmBody").innerHTML = `
+    <div class="crm-block">
+      <h5>İŞLEM ÖZETİ</h5>
+      <div class="crm-kv"><span>Kayıt Kodu</span><strong>${c.code}</strong></div>
+      <div class="crm-kv"><span>Kanal</span><strong>${c.channelLabel}</strong></div>
+      <div class="crm-kv"><span>Tahmini Değer</span><strong style="color:var(--accent)">${c.value}</strong></div>
+      <div class="crm-kv"><span>Durum</span><strong>${c.status}</strong></div>
+      <div class="crm-kv"><span>Kontrol</span><strong>${c.aiActive ? "🤖 AI Otonom" : "👤 Personel"}</strong></div>
+    </div>
+    <div class="crm-block">
+      <h5>HIZLI AKSİYONLAR</h5>
+      <div class="crm-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="quickAction('Ödeme / randevu onaylandı ve müşteriye özet gönderildi.')">✓ Onayla &amp; Kilitle</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="quickAction('Müşteri kartı CRM ve WhatsApp Patron Hattı’na iletildi.')">↗ Uzmana / Patrona İlet</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="quickAction('Google 5★ memnuniyet akışı kuyruğa eklendi.')">⭐ 5★ Yorum Akışı Başlat</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectConv(id) {
+  activeId = id;
+  renderConvList();
+  renderChat();
+}
+
+function toggleTakeover() {
+  const c = CONVERSATIONS.find(x => x.id === activeId);
+  if (!c) return;
+  c.aiActive = !c.aiActive;
+  c.messages.push({
+    role: "sys",
+    text: c.aiActive
+      ? "🤖 Yapay Zekâ tekrar devreye alındı. Yeni müşteri mesajları otomatik yanıtlanacak."
+      : "👤 Personel konuşmayı devraldı. Yapay Zekâ bu sohbette otomatik olarak duraklatıldı."
+  });
+  renderConvList();
+  renderChat();
+  showToast(c.aiActive ? "Konuşma AI’ya devredildi." : "AI duraklatıldı — artık personel olarak yazabilirsiniz.");
+}
+
+function sendAgentMsg(e) {
+  e.preventDefault();
+  const inp = document.getElementById("agentInput");
+  const val = inp.value.trim();
+  if (!val) return;
+  const c = CONVERSATIONS.find(x => x.id === activeId);
+  if (c.aiActive) {
+    c.aiActive = false;
+    c.messages.push({ role: "sys", text: "👤 Personel mesaj gönderdi — AI otomatik duraklatıldı." });
+  }
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  c.messages.push({ role: "human", time: `${hh}:${mm}`, text: val });
+  c.preview = val;
+  inp.value = "";
+  renderConvList();
+  renderChat();
+}
+
+function quickAction(msg) {
+  showToast(msg);
+}
+
+function renderKb() {
+  document.getElementById("kbList").innerHTML = KB_ITEMS.map((k, idx) => `
+    <div class="kb-row">
+      <div><strong>${k.title}</strong><span>${k.val}</span></div>
+      <span class="tag wa">CANLI #${idx + 1}</span>
+    </div>
+  `).join("");
+  document.getElementById("kbBadge").textContent = String(KB_ITEMS.length);
+}
+
+function addKbItem(e) {
+  e.preventDefault();
+  const t = document.getElementById("kbTitle");
+  const v = document.getElementById("kbVal");
+  if (!t.value.trim() || !v.value.trim()) return;
+  KB_ITEMS.unshift({ title: t.value.trim(), val: v.value.trim() });
+  t.value = "";
+  v.value = "";
+  renderKb();
+  showToast("Yeni kural tüm kanallara (WhatsApp, IG, Web, Sesli Hat) anında senkronize edildi.");
+}
+
+document.querySelectorAll("#sideNav .side-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sideNav .side-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.getAttribute("data-view");
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + target).classList.add("active");
+  });
+});
+
+document.querySelectorAll("#channelFilters .fpill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll("#channelFilters .fpill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeFilter = pill.getAttribute("data-filter");
+    renderConvList();
+  });
+});
+
+renderConvList();
+renderChat();
+renderKb();
+</script>
+</body>
+</html>

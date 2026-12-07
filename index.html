@@ -1600,6 +1600,68 @@ footer.corp-footer {
   .compare-strip { padding: 18px; overflow-x: auto; }
   .compare-table { min-width: 560px; }
 }
+/* SEKTÖREL VAKA / VISION AI ETKİ KARTLARI & PANEL VİTRİNİ */
+.vaka-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.vaka-card {
+  background: var(--gece-y, #0E0F14);
+  border: 1px solid var(--cizgi);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color .22s ease, transform .22s ease;
+}
+.vaka-card:hover { border-color: rgba(24, 181, 141, 0.45); transform: translateY(-2px); }
+.vaka-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.vaka-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--accent);
+  background: rgba(24, 181, 141, 0.11);
+  border: 1px solid rgba(24, 181, 141, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.vaka-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--kul-s, #8A8E99);
+}
+.vaka-card h3 { font-family: 'Inter Tight', sans-serif; font-size: 20px; color: var(--kagit, #EDEAE3); line-height: 1.25; }
+.vaka-flow { display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--kul, #C9CCD4); }
+.vaka-row { display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: start; }
+.vaka-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--kul-s, #8A8E99); padding-top: 2px; }
+.vaka-lbl.ok { color: var(--accent); font-weight: 700; }
+.vaka-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cizgi);
+}
+.vaka-m strong { display: block; font-family: 'Inter Tight', sans-serif; font-size: 19px; color: var(--kagit, #EDEAE3); }
+.vaka-m span { font-size: 11.5px; color: var(--kul-s, #8A8E99); }
+.panel-banner {
+  margin-top: 24px;
+  background: linear-gradient(135deg, rgba(24, 181, 141, 0.13), rgba(14, 15, 20, 0.92));
+  border: 1px solid rgba(24, 181, 141, 0.38);
+  border-radius: 22px;
+  padding: 26px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.panel-banner h3 { font-family: 'Inter Tight', sans-serif; font-size: clamp(20px, 2.5vw, 26px); color: var(--kagit, #EDEAE3); margin-bottom: 6px; }
+.panel-banner p { font-size: 14.2px; color: var(--kul, #C9CCD4); max-width: 620px; margin: 0; }
+@media (max-width: 860px) {
+  .vaka-grid { grid-template-columns: 1fr; }
+  .panel-banner { padding: 20px; }
+}
 </style>
 </head>
 <body>
@@ -1620,11 +1682,11 @@ footer.corp-footer {
     <ul class="nav-links">
       <li><a href="#cozumler">Çözümler</a></li>
       <li><a href="#studyo">Canlı Stüdyo</a></li>
-      <li><a href="tanitim.html" style="color:var(--accent); font-weight:600;">▶ Tanıtım Videosu</a></li>
+      <li><a href="panel.html" style="color:var(--accent); font-weight:600;">Yönetim Paneli</a></li>
+      <li><a href="tanitim.html">▶ Tanıtım</a></li>
       <li><a href="otel.html">Otel AI</a></li>
       <li><a href="randevu.html">Randevu AI</a></li>
       <li><a href="kayip-testi.html">Gelir Testi</a></li>
-      <li><a href="yenilikler.html">Yenilikler</a></li>
       <li><a href="#paketler">Paketler</a></li>
     </ul>
 
@@ -1639,7 +1701,8 @@ footer.corp-footer {
     <a href="#cozumler" onclick="this.parentElement.classList.remove('open')">Çözümler</a>
     <a href="#studyo" onclick="this.parentElement.classList.remove('open')">Canlı Stüdyo &amp; ROI</a>
     <a href="#paketler" onclick="this.parentElement.classList.remove('open')">Paketler &amp; SSS</a>
-    <a href="tanitim.html" style="color:var(--accent);">▶ Tanıtım Videosu (03:34 · Canlı Sunum) →</a>
+    <a href="panel.html" style="color:var(--accent);">◫ Canlı Müşteri Yönetim Paneli (Omnichannel) →</a>
+    <a href="tanitim.html">▶ Tanıtım Videosu (03:34 · Canlı Sunum) →</a>
     <a href="otel.html">Otel AI (10 Modül · 61 Otel) →</a>
     <a href="randevu.html">Randevu AI (Diş · Veteriner · Estetik · 6 Sektör) →</a>
     <a href="kayip-testi.html">60 Saniyelik Gelir Kaçağı Testi →</a>
@@ -2155,6 +2218,103 @@ footer.corp-footer {
   </div>
 </section>
 
+<!-- SEKTÖREL OPERASYON SENARYOLARI, VISION AI & YÖNETİM PANELİ -->
+<section class="dark-section" id="vaka-etki">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div class="eyebrow"><span class="nokta3" aria-hidden="true"><i></i><i></i><i></i></span> VISION AI · SATIŞ KAPATMA · AKILLI ESKALASYON</div>
+      <h2>Sadece soru yanıtlamaz, <span class="h-muted">kasayı kapatır</span><span class="h-accent">.</span></h2>
+      <p>Fotoğraf ve dekont analizi (Vision AI), fiyat itirazı yönetimi, havale/EFT kapora takibi ve uzman gerektiren anlarda tek tıkla insan ekibe devir akışları.</p>
+    </div>
+
+    <div class="vaka-grid reveal-up">
+      <article class="vaka-card">
+        <div class="vaka-top">
+          <span class="vaka-badge">OTEL &amp; TURİZM</span>
+          <span class="vaka-tech">Vision OCR · Booking Kırıcı</span>
+        </div>
+        <h3>Gece Gelen Oda Sorularını %0 Komisyonla Direkt Rezervasyona Çevirme</h3>
+        <div class="vaka-flow">
+          <div class="vaka-row"><span class="vaka-lbl">PROBLEM</span><span>Mesai dışı WhatsApp ve telefon talepleri sabaha kaldığı için misafir Booking/ETS’den %18 komisyonla rezervasyon yapıyor.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl">AI AKIŞI</span><span>4+ dilde anlık fiyat &amp; oda fotoğrafı sunar, direkt rezervasyon indirimiyle fiyat itirazını karşılar, atılan IBAN dekontunu Vision AI ile okuyup ön rezervasyonu kilitler.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl ok">SONUÇ</span><span>%0 komisyonlu direkt satış, sabah 09:00’da patronun WhatsApp’ında hazır kâr özeti.</span></div>
+        </div>
+        <div class="vaka-metrics">
+          <div class="vaka-m"><strong>&lt; 3 sn</strong><span>İlk yanıt süresi</span></div>
+          <div class="vaka-m"><strong>%0</strong><span>Satış komisyonu</span></div>
+          <div class="vaka-m"><strong>4+ Dil</strong><span>TR·EN·DE·RU·AR</span></div>
+        </div>
+      </article>
+
+      <article class="vaka-card">
+        <div class="vaka-top">
+          <span class="vaka-badge">E-TİCARET &amp; MAĞAZA</span>
+          <span class="vaka-tech">Vision AI · Havale/Sepet Kurtarma</span>
+        </div>
+        <h3>Fotoğraftan Ürün/Beden Eşleştirme &amp; Fiyat İtirazında Otonom Satış</h3>
+        <div class="vaka-flow">
+          <div class="vaka-row"><span class="vaka-lbl">PROBLEM</span><span>Instagram DM ve WhatsApp’tan günde yüzlerce “bunun M bedeni var mı / kargom nerede” sorusu ekibi kilitliyor, sepetler yarım kalıyor.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl">AI AKIŞI</span><span>Müşterinin gönderdiği ürün fotoğrafını analiz edip stoktaki doğru modeli önerir; havale/EFT indirimi sunar, dekontu doğrular ve kargo/iade sürecini Shopify/ikas/Ticimax’tan anlık çeker.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl ok">SONUÇ</span><span>Tekrarlayan destek yükünde sert düşüş ve mesai dışı kesintisiz sipariş kapatma.</span></div>
+        </div>
+        <div class="vaka-metrics">
+          <div class="vaka-m"><strong>7/24</strong><span>DM &amp; WA satış</span></div>
+          <div class="vaka-m"><strong>Vision AI</strong><span>Görsel eşleştirme</span></div>
+          <div class="vaka-m"><strong>Anlık</strong><span>Kargo &amp; stok senkron</span></div>
+        </div>
+      </article>
+
+      <article class="vaka-card">
+        <div class="vaka-top">
+          <span class="vaka-badge">KLİNİK &amp; SAĞLIK</span>
+          <span class="vaka-tech">Acil Triyaj · Akıllı Eskalasyon</span>
+        </div>
+        <h3>Diş, Estetik &amp; Veteriner Kliniklerinde Ön Eleme ve Uzman Devri</h3>
+        <div class="vaka-flow">
+          <div class="vaka-row"><span class="vaka-lbl">PROBLEM</span><span>Hekim ve sekreterya gün boyu aynı fiyat/adres sorularına yetişmeye çalışırken acil hastalar ve gece yazan yüksek biletli tedaviler kaçıyor.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl">AI AKIŞI</span><span>Standart işlem ve randevu akışını otonom yönetir; acil ağrı/travma (#ACL) veya hekim görüşü gereken tıbbi sorularda konuşmayı anında doğru uzmana devreder.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl ok">SONUÇ</span><span>Sıfır kaçan hasta talebi, düzenli #RND randevu kartları ve sıfır tıbbi halüsinasyon riski.</span></div>
+        </div>
+        <div class="vaka-metrics">
+          <div class="vaka-m"><strong>#ACL</strong><span>Anında acil bayrak</span></div>
+          <div class="vaka-m"><strong>1 Tık</strong><span>Hekime devir</span></div>
+          <div class="vaka-m"><strong>%100</strong><span>Onaylı bilgi kilidi</span></div>
+        </div>
+      </article>
+
+      <article class="vaka-card">
+        <div class="vaka-top">
+          <span class="vaka-badge">EMLAK · OTO SERVİS · BAYİ</span>
+          <span class="vaka-tech">Fotoğraf Ön Analiz · CRM Eleme</span>
+        </div>
+        <h3>Bütçe/Kredi Ön Elemesi &amp; Hasar/Parça Fotoğrafıyla Hızlı Teklif</h3>
+        <div class="vaka-flow">
+          <div class="vaka-row"><span class="vaka-lbl">PROBLEM</span><span>Emlak danışmanları veya oto servis ustaları alıcı niyeti netleşmemiş aramalara saatlerini harcarken sıcak müşteriler beklemekten vazgeçiyor.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl">AI AKIŞI</span><span>Emlakta bütçe, kredi uygunluğu ve bölgeyi süzüp #EML sıcak kartı açar; oto serviste müşterinin attığı araç/hasar fotoğrafıyla ön bilgi toplayıp randevuyu kilitler.</span></div>
+          <div class="vaka-row"><span class="vaka-lbl ok">SONUÇ</span><span>Ekibiniz sadece satın almaya hazır sıcak müşterilerle görüşür.</span></div>
+        </div>
+        <div class="vaka-metrics">
+          <div class="vaka-m"><strong>#EML</strong><span>Sıcak alıcı kartı</span></div>
+          <div class="vaka-m"><strong>Ses + WA</strong><span>Hibrit karşılama</span></div>
+          <div class="vaka-m"><strong>3–7 Gün</strong><span>Anahtar teslim</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="panel-banner reveal-up">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;"><span class="nokta3" aria-hidden="true"><i></i><i></i><i></i></span> YENİ · OPERIS AI YÖNETİM PANELİ</div>
+        <h3>Tüm Kanalları Kendi Yönetim Panelinizden İzleyin &amp; Tek Tıkla Devralın</h3>
+        <p>WhatsApp, Instagram DM, Web Chat ve Sesli Telefon akışlarınızı tek gelen kutusunda görün; AI’yı tek tıkla duraklatıp konuşmaya girin, fiyat/PDF bilgi bankanızı güncelleyin ve günlük kurtarılan ciroyu anlık takip edin.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="panel.html" class="btn-primary">Canlı Yönetim Panelini İncele <span class="btn-arrow">→</span></a>
+        <a href="karsilastirma.html" class="btn-secondary">Etkin.ai &amp; Rakiplerle Karşılaştır</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PAKETLER & SIKÇA SORULAN SORULAR -->
 <section class="dark-section" id="paketler">
   <div class="container">
@@ -2374,6 +2534,7 @@ footer.corp-footer {
         <ul>
           <li><a href="#cozumler">Çözümler</a></li>
           <li><a href="#studyo">Canlı AI Stüdyo</a></li>
+          <li><a href="panel.html">◫ Yönetim Paneli (Canlı)</a></li>
           <li><a href="tanitim.html">▶ Tanıtım Videosu</a></li>
           <li><a href="#paketler">Paketler &amp; SSS</a></li>
           <li><a href="kayip-testi.html">60 Sn Gelir Kaçağı Testi</a></li>
@@ -4613,6 +4774,7 @@ function sesliDemoAcVeKaydir() {
 
   // 3) Cmd+K / Ctrl+K Command Palette
   const items = [
+    { title: "◫ Operis AI Müşteri Yönetim Paneli (Omnichannel Inbox · Canlı)", tag: "PANEL", href: "panel.html" },
     { title: "▶ Operis AI Resmi Tanıtım & Kurulum Videosu (03:34)", tag: "VİDEO", href: "tanitim.html" },
     { title: "🎙️ Canlı Sesli Asistan AI & Aramayı Devralma (Barge-in) Demosu", tag: "SESLİ AI", action: () => { sesliDemoAcVeKaydir(); } },
     { title: "6 Sektör Randevu & Ön Eleme AI (Diş · Veteriner · Estetik · Oto · Pilates · Eğitim)", tag: "YENİ DEMO", href: "randevu.html" },
