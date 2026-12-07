@@ -83,13 +83,12 @@ html { scroll-behavior: smooth; background: var(--gece); }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--gece);
+  background-color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 80% 8%, rgba(14, 143, 92, 0.085), transparent 38%),
-    radial-gradient(circle at 12% 4%, rgba(56, 189, 248, 0.07), transparent 34%),
-    linear-gradient(rgba(15, 23, 42, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(circle at 82% 6%, rgba(14, 143, 92, 0.035), transparent 34%),
+    linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
   color: var(--kul);
   line-height: 1.6;
   overflow-x: hidden;
@@ -1667,18 +1666,89 @@ footer.corp-footer {
 }
 /* LIGHT CORPORATE OVERRIDES & ANIMATED SAAS GRAPHICS */
 .nav-links { gap: 16px !important; }
-.nav-links a { font-size: 13.5px !important; white-space: nowrap !important; }
-.tech-marquee-band, .tech-marquee-wrap, section:has(> .tech-marquee-wrap) {
+.nav-links a { font-size: 13.5px !important; white-space: nowrap !important; color: #334155 !important; }
+.nav-links a:hover { color: #0B1220 !important; }
+.logo-stage-glow {
+  background: radial-gradient(circle, rgba(14, 143, 92, 0.08) 0%, rgba(11, 18, 32, 0.03) 45%, transparent 70%) !important;
+  opacity: 0.9 !important;
+}
+.tech-strip {
   background: #F8FAFC !important;
   border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
-.tech-marquee-track, .tech-marquee-track span, .tech-marquee-item { color: #334155 !important; font-weight: 600 !important; }
+.tech-marquee-band, .tech-marquee-wrap { background: transparent !important; border: none !important; }
+.tech-marquee-track, .tech-marquee-track span, .tech-item { color: #334155 !important; font-weight: 600 !important; }
 .logo-stage-hint {
   background: #FFFFFF !important;
   color: #334155 !important;
   border: 1px solid rgba(15, 23, 42, 0.14) !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+}
+.vaka-media {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #0B1220;
+}
+.vaka-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .45s var(--yay);
+}
+.vaka-card:hover .vaka-media img { transform: scale(1.04); }
+.vaka-media-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: #0B1220;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 6px 16px rgba(11, 18, 32, 0.16);
+}
+.panel-banner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+  width: 100%;
+}
+.panel-mockup {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #08090C;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+.panel-mockup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #141720;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #94A3B8;
+}
+.panel-mockup-bar i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #475569; }
+.panel-mockup-bar i:nth-child(1) { background: #ef4444; }
+.panel-mockup-bar i:nth-child(2) { background: #f59e0b; }
+.panel-mockup-bar i:nth-child(3) { background: #10b981; }
+.panel-mockup img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) {
+  .panel-banner-grid { grid-template-columns: 1fr; }
 }
 .btn-primary { color: #FFFFFF !important; box-shadow: 0 8px 22px rgba(14, 143, 92, 0.24); }
 .btn-secondary { background: #FFFFFF; color: #0B1220; border-color: rgba(15, 23, 42, 0.16); }
@@ -2419,6 +2489,10 @@ footer.corp-footer {
 
     <div class="vaka-grid reveal-up">
       <article class="vaka-card">
+        <div class="vaka-media">
+          <img src="assets/otel_hero.jpg" alt="Otel &amp; Turizm Yapay Zeka Resepsiyonu" loading="lazy">
+          <span class="vaka-media-tag">● CANLI · %0 KOMİSYON DİREKT REZERVASYON</span>
+        </div>
         <div class="vaka-top">
           <span class="vaka-badge">OTEL &amp; TURİZM</span>
           <span class="vaka-tech">Vision OCR · Booking Kırıcı</span>
@@ -2442,6 +2516,10 @@ footer.corp-footer {
       </article>
 
       <article class="vaka-card">
+        <div class="vaka-media">
+          <img src="assets/eticaret_hero.jpg" alt="E-Ticaret Vision AI ve WhatsApp Satış Otomasyonu" loading="lazy">
+          <span class="vaka-media-tag">● VISION AI · FOTOĞRAFTAN ÜRÜN EŞLEŞTİRME</span>
+        </div>
         <div class="vaka-top">
           <span class="vaka-badge">E-TİCARET &amp; MAĞAZA</span>
           <span class="vaka-tech">Vision AI · Havale/Sepet Kurtarma</span>
@@ -2465,6 +2543,10 @@ footer.corp-footer {
       </article>
 
       <article class="vaka-card">
+        <div class="vaka-media">
+          <img src="assets/kurumsal_ai_hero.jpg" alt="Klinik &amp; Sağlık Acil Triyaj ve Randevu AI" loading="lazy">
+          <span class="vaka-media-tag">● #ACL ACİL TRİYAJ · TEK TIK HEKİME DEVİR</span>
+        </div>
         <div class="vaka-top">
           <span class="vaka-badge">KLİNİK &amp; SAĞLIK</span>
           <span class="vaka-tech">Acil Triyaj · Akıllı Eskalasyon</span>
@@ -2487,6 +2569,10 @@ footer.corp-footer {
       </article>
 
       <article class="vaka-card">
+        <div class="vaka-media">
+          <img src="assets/emlak_hero.jpg" alt="Gayrimenkul &amp; Oto Servis Ön Eleme AI" loading="lazy">
+          <span class="vaka-media-tag">● #EML BÜTÇE ELEME · SESLİ + WA HİBRİT</span>
+        </div>
         <div class="vaka-top">
           <span class="vaka-badge">EMLAK · OTO SERVİS · BAYİ</span>
           <span class="vaka-tech">Fotoğraf Ön Analiz · CRM Eleme</span>
@@ -2510,14 +2596,20 @@ footer.corp-footer {
     </div>
 
     <div class="panel-banner reveal-up">
-      <div>
-        <div class="eyebrow" style="margin-bottom:10px;"><span class="nokta3" aria-hidden="true"><i></i><i></i><i></i></span> YENİ · OPERIS AI YÖNETİM PANELİ</div>
-        <h3>Tüm Kanalları Kendi Yönetim Panelinizden İzleyin &amp; Tek Tıkla Devralın</h3>
-        <p>WhatsApp, Instagram DM, Web Chat ve Sesli Telefon akışlarınızı tek gelen kutusunda görün; AI’yı tek tıkla duraklatıp konuşmaya girin, fiyat/PDF bilgi bankanızı güncelleyin ve günlük kurtarılan ciroyu anlık takip edin.</p>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="panel.html" class="btn-primary">Canlı Yönetim Panelini İncele <span class="btn-arrow">→</span></a>
-        <a href="karsilastirma.html" class="btn-secondary">Etkin.ai &amp; Rakiplerle Karşılaştır</a>
+      <div class="panel-banner-grid">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px; color:#5EEAD4; border-color:rgba(94,234,212,0.3); background:rgba(16,185,129,0.12);"><span class="nokta3" aria-hidden="true"><i></i><i></i><i></i></span> YENİ · OPERIS AI YÖNETİM PANELİ</div>
+          <h3>Tüm Kanalları Kendi Yönetim Panelinizden İzleyin &amp; Tek Tıkla Devralın</h3>
+          <p style="margin-bottom:18px;">WhatsApp, Instagram DM, Web Chat ve Sesli Telefon akışlarınızı tek gelen kutusunda görün; AI’yı tek tıkla duraklatıp konuşmaya girin, fiyat/PDF bilgi bankanızı güncelleyin ve günlük kurtarılan ciroyu anlık takip edin.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="panel.html" class="btn-primary">Canlı Yönetim Panelini İncele <span class="btn-arrow">→</span></a>
+            <a href="karsilastirma.html" class="btn-secondary">Etkin.ai &amp; Rakiplerle Karşılaştır</a>
+          </div>
+        </div>
+        <a href="panel.html" class="panel-mockup" title="Operis AI Canlı Yönetim Panelini Aç">
+          <div class="panel-mockup-bar"><i></i><i></i><i></i><span style="margin-left:8px;">panel.operisai.com.tr · Omnichannel Komuta Merkezi</span></div>
+          <img src="assets/panel_preview.jpg" alt="Operis AI Müşteri Yönetim Paneli Canlı Arayüzü" loading="lazy">
+        </a>
       </div>
     </div>
   </div>
@@ -2720,7 +2812,7 @@ footer.corp-footer {
     <div class="footer-grid">
       <div class="footer-col">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-          <img src="assets/operis_emblem_dark.png" alt="Operis AI" style="width:30px; height:30px; object-fit:contain;">
+          <img src="assets/operis_emblem_light.png" alt="Operis AI" style="width:30px; height:30px; object-fit:contain;">
           <span style="font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--kagit-y);">operis<span style="color:var(--accent);">AI</span></span>
         </div>
         <p style="line-height:1.65;">İzmir merkezli kurumsal yapay zeka otomasyon stüdyosu. İşletmeler için 7/24 çalışan otonom satış, sipariş ve randevu sistemleri.</p>
@@ -4326,22 +4418,22 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fotoKapat();
       const depthAlpha = Math.max(0.18, Math.min(1, (q.z + 1.15) * 0.56));
 
       if (q.type === 0) {
-        // Open Torus Ring: deep corporate navy shadow -> crisp slate-indigo highlight on white
-        const rad = (1.15 + q.ndotl * 2.15) * q.persp;
-        const rC = Math.round(11 + q.ndotl * 38);
-        const gC = Math.round(18 + q.ndotl * 64);
-        const bC = Math.round(36 + q.ndotl * 112);
-        ctx.fillStyle = `rgba(${rC},${gC},${bC},${(0.32 + q.ndotl * 0.64) * depthAlpha})`;
+        // Open Torus Ring: crisp carbon-obsidian (#090D16 -> #273449) matching official Operis AI light logo
+        const rad = (1.25 + q.ndotl * 2.15) * q.persp;
+        const rC = Math.round(9 + q.ndotl * 30);
+        const gC = Math.round(14 + q.ndotl * 38);
+        const bC = Math.round(24 + q.ndotl * 48);
+        ctx.fillStyle = `rgba(${rC},${gC},${bC},${(0.45 + q.ndotl * 0.52) * depthAlpha})`;
         ctx.beginPath();
         ctx.arc(q.sx, q.sy, rad, 0, Math.PI * 2);
         ctx.fill();
       } else if (q.type === 1) {
-        // Rich Emerald Sphere on white background
-        const rad = (1.2 + q.ndotl * 2.2) * q.persp;
-        const rC = Math.round(6 + q.ndotl * 26);
-        const gC = Math.round(115 + q.ndotl * 72);
-        const bC = Math.round(78 + q.ndotl * 56);
-        ctx.fillStyle = `rgba(${rC},${gC},${bC},${(0.42 + q.ndotl * 0.56) * depthAlpha})`;
+        // Vibrant Corporate Emerald Sphere (#047857 -> #10B981)
+        const rad = (1.3 + q.ndotl * 2.2) * q.persp;
+        const rC = Math.round(4 + q.ndotl * 14);
+        const gC = Math.round(120 + q.ndotl * 72);
+        const bC = Math.round(82 + q.ndotl * 52);
+        ctx.fillStyle = `rgba(${rC},${gC},${bC},${(0.55 + q.ndotl * 0.45) * depthAlpha})`;
         ctx.beginPath();
         ctx.arc(q.sx, q.sy, rad, 0, Math.PI * 2);
         ctx.fill();
