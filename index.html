@@ -1750,7 +1750,67 @@ footer.corp-footer {
 @media (max-width: 900px) {
   .panel-banner-grid { grid-template-columns: 1fr; }
 }
-.btn-primary { color: #FFFFFF !important; box-shadow: 0 8px 22px rgba(14, 143, 92, 0.24); }
+/* PREMIUM SAAS MOTION EFFECTS: HERO STAGGER, SHIMMER CTA, 3D TILT, SMOOTH REVEAL */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.hero-section .eyebrow { animation: heroRise .55s var(--yay) .04s both; }
+.hero-section h1 { animation: heroRise .65s var(--yay) .12s both; }
+.hero-section .hero-lead, .hero-section p { animation: heroRise .65s var(--yay) .20s both; }
+.hero-section .hero-actions, .hero-section .hero-btns { animation: heroRise .65s var(--yay) .28s both; }
+.hero-section .hero-metrics, .hero-section .hero-stats { animation: heroRise .65s var(--yay) .36s both; }
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(14, 143, 92, 0.26);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-24deg);
+  animation: btnShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btnShimmer {
+  0%, 62% { left: -65%; opacity: 0; }
+  72% { opacity: 1; }
+  100% { left: 135%; opacity: 0; }
+}
+.vaka-card, .price-card, .panel-mockup {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .28s var(--yay), box-shadow .28s var(--yay), border-color .28s var(--yay);
+}
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(3px);
+  transition: opacity .65s var(--yay), transform .65s var(--yay), filter .65s var(--yay);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.float-chip {
+  transition: transform .35s var(--yay), box-shadow .25s ease;
+}
+.float-chip:hover {
+  box-shadow: 0 14px 32px rgba(14, 143, 92, 0.18);
+  border-color: rgba(14, 143, 92, 0.38);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .eyebrow, .hero-section h1, .hero-section p, .btn-primary::after { animation: none !important; }
+  .reveal-up { opacity: 1; transform: none; filter: none; }
+}
 .btn-secondary { background: #FFFFFF; color: #0B1220; border-color: rgba(15, 23, 42, 0.16); }
 .btn-secondary:hover { background: #F8FAFC; border-color: var(--accent); color: var(--accent); }
 .mobile-drawer { background: rgba(255, 255, 255, 0.98) !important; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12); }
@@ -4179,11 +4239,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fotoKapat();
 
   // 1) Operis Open Torus Arc (~282 deg) leaving upper-right opening for the emerald sphere
   const R = 0.65;
-  const rTube = 0.145;
+  const rTube = 0.155;
   const startA = -0.10;
   const endA = 4.92;
-  const arcSteps = 54;
-  const tubeSteps = 14;
+  const arcSteps = 74;
+  const tubeSteps = 18;
 
   for (let i = 0; i <= arcSteps; i++) {
     const u = startA + (endA - startA) * (i / arcSteps);
@@ -4231,8 +4291,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fotoKapat();
   });
 
   // 2) Glowing Emerald Fibonacci Sphere in the upper-right opening
-  const orbCx = 0.49, orbCy = -0.47, orbCz = 0.04, orbR = 0.215;
-  const orbCount = 260;
+  const orbCx = 0.49, orbCy = -0.47, orbCz = 0.04, orbR = 0.22;
+  const orbCount = 340;
   for (let i = 0; i < orbCount; i++) {
     const y0 = 1 - (i / (orbCount - 1)) * 2;
     const rad = Math.sqrt(Math.max(0, 1 - y0 * y0));
@@ -4413,50 +4473,71 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fotoKapat();
     // Painter's depth sort (back to front)
     proj.sort((a, b) => a.z - b.z);
 
+    // Subtle physical floating drop shadow beneath the 3D emblem for solid 3D weight
+    const shScale = 1 + Math.sin(t * 1.4) * 0.04;
+    const shGrad = ctx.createRadialGradient(cx, cy + scale * 1.03, 4, cx, cy + scale * 1.03, scale * 0.72 * shScale);
+    shGrad.addColorStop(0, "rgba(11, 18, 32, 0.16)");
+    shGrad.addColorStop(0.55, "rgba(11, 18, 32, 0.06)");
+    shGrad.addColorStop(1, "rgba(11, 18, 32, 0)");
+    ctx.save();
+    ctx.translate(cx, cy + scale * 1.03);
+    ctx.scale(1, 0.24);
+    ctx.beginPath();
+    ctx.arc(0, 0, scale * 0.72 * shScale, 0, Math.PI * 2);
+    ctx.fillStyle = shGrad;
+    ctx.fill();
+    ctx.restore();
+
     for (let i = 0; i < count; i++) {
       const q = proj[i];
-      const depthAlpha = Math.max(0.18, Math.min(1, (q.z + 1.15) * 0.56));
+      const depthAlpha = Math.max(0.68, Math.min(1, (q.z + 1.35) * 0.68));
 
       if (q.type === 0) {
-        // Open Torus Ring: crisp carbon-obsidian (#090D16 -> #273449) matching official Operis AI light logo
-        const rad = (1.25 + q.ndotl * 2.15) * q.persp;
-        const rC = Math.round(9 + q.ndotl * 30);
-        const gC = Math.round(14 + q.ndotl * 38);
-        const bC = Math.round(24 + q.ndotl * 48);
-        ctx.fillStyle = `rgba(${rC},${gC},${bC},${(0.45 + q.ndotl * 0.52) * depthAlpha})`;
+        // Solid, high-contrast Carbon-Obsidian Torus Ring (#090D16 -> #263348)
+        const rad = (2.15 + q.ndotl * 2.45) * q.persp;
+        const rC = Math.round(9 + q.ndotl * 29);
+        const gC = Math.round(13 + q.ndotl * 38);
+        const bC = Math.round(22 + q.ndotl * 50);
+        const alpha = Math.min(1, (0.86 + q.ndotl * 0.14) * depthAlpha);
+        ctx.fillStyle = `rgba(${rC},${gC},${bC},${alpha})`;
         ctx.beginPath();
         ctx.arc(q.sx, q.sy, rad, 0, Math.PI * 2);
         ctx.fill();
       } else if (q.type === 1) {
-        // Vibrant Corporate Emerald Sphere (#047857 -> #10B981)
-        const rad = (1.3 + q.ndotl * 2.2) * q.persp;
+        // Solid, rich Corporate Emerald Sphere (#047857 -> #10B981)
+        const rad = (2.25 + q.ndotl * 2.55) * q.persp;
         const rC = Math.round(4 + q.ndotl * 14);
-        const gC = Math.round(120 + q.ndotl * 72);
-        const bC = Math.round(82 + q.ndotl * 52);
-        ctx.fillStyle = `rgba(${rC},${gC},${bC},${(0.55 + q.ndotl * 0.45) * depthAlpha})`;
+        const gC = Math.round(118 + q.ndotl * 74);
+        const bC = Math.round(80 + q.ndotl * 52);
+        const alpha = Math.min(1, (0.90 + q.ndotl * 0.10) * depthAlpha);
+        ctx.fillStyle = `rgba(${rC},${gC},${bC},${alpha})`;
         ctx.beginPath();
         ctx.arc(q.sx, q.sy, rad, 0, Math.PI * 2);
         ctx.fill();
       } else if (q.type === 2) {
-        // Dotted Orbital Ring
-        const rad = 1.25 * q.persp;
-        ctx.fillStyle = `rgba(24,181,141,${0.14 + depthAlpha * 0.36})`;
+        // Crisp Dotted Orbital Ring
+        const rad = 1.65 * q.persp;
+        ctx.fillStyle = `rgba(14,143,92,${0.32 + depthAlpha * 0.48})`;
         ctx.beginPath();
         ctx.arc(q.sx, q.sy, rad, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Glowing Emerald Satellite
-        const halo = ctx.createRadialGradient(q.sx, q.sy, 1, q.sx, q.sy, 18 * q.persp);
-        halo.addColorStop(0, "rgba(167,243,208,0.95)");
-        halo.addColorStop(0.35, "rgba(24,181,141,0.55)");
-        halo.addColorStop(1, "rgba(24,181,141,0)");
+        // Crisp Glowing Emerald Satellite on White
+        const halo = ctx.createRadialGradient(q.sx, q.sy, 1, q.sx, q.sy, 16 * q.persp);
+        halo.addColorStop(0, "rgba(14,143,92,0.95)");
+        halo.addColorStop(0.42, "rgba(16,185,129,0.42)");
+        halo.addColorStop(1, "rgba(16,185,129,0)");
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(q.sx, q.sy, 18 * q.persp, 0, Math.PI * 2);
+        ctx.arc(q.sx, q.sy, 16 * q.persp, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#ecfdf5";
+        ctx.fillStyle = "#047857";
         ctx.beginPath();
-        ctx.arc(q.sx, q.sy, 3.6 * q.persp, 0, Math.PI * 2);
+        ctx.arc(q.sx, q.sy, 4.2 * q.persp, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#A7F3D0";
+        ctx.beginPath();
+        ctx.arc(q.sx - 1, q.sy - 1, 1.5 * q.persp, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -5062,7 +5143,7 @@ function sesliDemoAcVeKaydir() {
   }
 
   // 2) Cursor radial spotlight on cards
-  const cards = document.querySelectorAll(".path-row, .sector-dir-item, .price-card, .bento-card");
+  const cards = document.querySelectorAll(".path-row, .sector-dir-item, .price-card, .bento-card, .vaka-card");
   cards.forEach(c => {
     c.classList.add("spotlight-card");
     c.addEventListener("pointermove", e => {
@@ -5071,6 +5152,38 @@ function sesliDemoAcVeKaydir() {
       c.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
+
+  // 2b) Subtle 3D Tilt on Vaka, Price & Panel Mockup cards + Hero Chip Parallax
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.innerWidth > 900) {
+    document.querySelectorAll(".vaka-card, .price-card, .panel-mockup").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(950px) rotateX(${(-py * 4.2).toFixed(2)}deg) rotateY(${(px * 4.2).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    const heroSec = document.getElementById("giris");
+    const chips = heroSec ? Array.from(heroSec.querySelectorAll(".float-chip")) : [];
+    if (heroSec && chips.length) {
+      heroSec.addEventListener("pointermove", e => {
+        const r = heroSec.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        chips.forEach((ch, idx) => {
+          const depth = (idx + 1) * 9;
+          ch.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
+        });
+      });
+      heroSec.addEventListener("pointerleave", () => {
+        chips.forEach(ch => { ch.style.transform = ""; });
+      });
+    }
+  }
 
   // 3) Cmd+K / Ctrl+K Command Palette
   const items = [
