@@ -1939,6 +1939,108 @@ footer.corp-footer {
   .flow-grid { grid-template-columns: 1fr; gap: 14px; }
   .beam-svg { display: none; }
 }
+/* 2026 PRODUCT-FIRST MOTION: KINETIC HEADLINE, LIVE AGENT CONSOLE, STAGGER CASCADE & TACTILE PHYSICS */
+.kinetic-wrap {
+  display: inline-block;
+  position: relative;
+  vertical-align: bottom;
+  overflow: hidden;
+  padding-right: 4px;
+}
+.kinetic-word {
+  display: inline-block;
+  color: #0E8F5C;
+  transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1), opacity .28s ease, filter .28s ease;
+}
+.kinetic-word.is-out {
+  transform: translateY(-105%);
+  opacity: 0;
+  filter: blur(4px);
+}
+.kinetic-word.is-pre {
+  transform: translateY(105%);
+  opacity: 0;
+  filter: blur(4px);
+  transition: none !important;
+}
+
+.hero-agent-dock {
+  margin-top: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 40px -20px rgba(15, 23, 42, 0.14);
+}
+.ha-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 12px; border-bottom: 1px solid rgba(15, 23, 42, 0.07); margin-bottom: 14px;
+}
+.ha-live {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #0E8F5C;
+}
+.ha-live i {
+  width: 7px; height: 7px; border-radius: 50%; background: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); animation: haPulse 1.8s infinite;
+}
+@keyframes haPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.ha-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.ha-tab {
+  background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.09); color: #475569;
+  padding: 5px 11px; border-radius: 999px; font-size: 11.8px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all .18s var(--yay);
+}
+.ha-tab:hover { border-color: rgba(14, 143, 92, 0.35); color: #0B1220; }
+.ha-tab.active { background: rgba(14, 143, 92, 0.11); border-color: rgba(14, 143, 92, 0.38); color: #0E8F5C; }
+
+.ha-body {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 16px; align-items: center;
+}
+.ha-prompt {
+  background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px; padding: 13px 15px;
+}
+.ha-prompt-meta {
+  font-family: var(--font-mono); font-size: 10.5px; color: #64748B; margin-bottom: 5px;
+  display: flex; justify-content: space-between;
+}
+.ha-prompt-text { font-size: 13.5px; font-weight: 600; color: #0B1220; line-height: 1.45; }
+
+.ha-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.ha-step {
+  background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;
+  padding: 10px 11px; font-family: var(--font-mono); font-size: 10.8px; color: #64748B;
+  opacity: 0.42; transform: translateY(4px);
+  transition: all .32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ha-step.done {
+  opacity: 1; transform: translateY(0);
+  background: #ECFDF5; border-color: rgba(16, 185, 129, 0.35); color: #065F46; font-weight: 600;
+}
+.ha-step.human {
+  opacity: 1; transform: translateY(0);
+  background: #FFFBEB; border-color: rgba(217, 119, 6, 0.42); color: #92400E; font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+}
+.ha-step strong { display: block; font-size: 11.2px; margin-bottom: 2px; color: inherit; }
+
+/* TACTILE PHYSICS & STAGGER CASCADE */
+.btn-primary:active, .btn-secondary:active { transform: scale(0.97) !important; }
+.vaka-card:hover .scan-beam { animation-duration: 1.2s; }
+.vaka-card:hover .wave-bars i { animation-duration: 0.55s; }
+.vaka-grid .vaka-card:nth-child(2), .pricing-grid .price-card:nth-child(2) { transition-delay: 80ms; }
+.vaka-grid .vaka-card:nth-child(3), .pricing-grid .price-card:nth-child(3) { transition-delay: 150ms; }
+.vaka-grid .vaka-card:nth-child(4) { transition-delay: 220ms; }
+@media (max-width: 960px) {
+  .ha-body { grid-template-columns: 1fr; }
+  .ha-steps { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -2001,7 +2103,7 @@ footer.corp-footer {
         </div>
 
         <h1 class="hero-title">
-          <span class="hero-line-muted">İşletmeniz için</span>
+          <span class="hero-line-muted"><span class="kinetic-wrap"><span class="kinetic-word" id="kineticSector">İşletmeniz</span></span> için</span>
           7/24 otonom AI<span class="h-accent">.</span>
         </h1>
 
@@ -2043,6 +2145,25 @@ footer.corp-footer {
         <div class="float-chip fc-3"><span class="fc-dot"></span>KVKK İZOLE · 10+ SEKTÖR</div>
         <canvas id="operis3dCanvas" width="450" height="450" aria-label="Operis AI 3D Animasyonlu Logo"></canvas>
         <div class="logo-stage-hint">3D OPERIS AMBLEMİ · GEZDİR &amp; TIKLA</div>
+      </div>
+    </div>
+
+    <!-- 2026 PRODUCT-FIRST CANLI DÜŞÜNEN AI & İNSAN DEVRALMA KONSOLU -->
+    <div class="hero-agent-dock" id="heroAgentDock">
+      <div class="ha-top">
+        <span class="ha-live"><i></i> CANLI AI İŞLEM AKIŞI · SIFIR HALÜSİNASYON &amp; İNSAN DEVRALMA</span>
+        <div class="ha-tabs" id="haTabs">
+          <button type="button" class="ha-tab active" data-sc="0">🏨 Otel · Vision OCR</button>
+          <button type="button" class="ha-tab" data-sc="1">🦷 Klinik · İnsan Devralma</button>
+          <button type="button" class="ha-tab" data-sc="2">🛍️ E-Ticaret · Vision Satış</button>
+        </div>
+      </div>
+      <div class="ha-body">
+        <div class="ha-prompt">
+          <div class="ha-prompt-meta"><span id="haChannel">WhatsApp · 23:41</span><span id="haLatency" style="color:#0E8F5C; font-weight:700;">1,8 sn</span></div>
+          <div class="ha-prompt-text" id="haPromptText">“18–21 Haziran deniz manzaralı oda müsait mi? Booking’de 16.200 TL görünüyor.”</div>
+        </div>
+        <div class="ha-steps" id="haSteps"></div>
       </div>
     </div>
   </div>
@@ -5184,6 +5305,105 @@ function sesliDemoAcVeKaydir() {
       heroSec.addEventListener("pointerleave", () => {
         chips.forEach(ch => { ch.style.transform = ""; });
       });
+    }
+  }
+
+  // 2c) Kinetik Sektör Başlığı & Canlı Düşünen AI / Human-in-the-Loop Konsolu
+  const kineticEl = document.getElementById("kineticSector");
+  const reducedMotionUX = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (kineticEl && !reducedMotionUX) {
+    const words = ["İşletmeniz", "Oteliniz", "Kliniğiniz", "Mağazanız", "Emlak Ofisiniz", "Restoranınız"];
+    let wi = 0;
+    setInterval(() => {
+      wi = (wi + 1) % words.length;
+      kineticEl.classList.add("is-out");
+      setTimeout(() => {
+        kineticEl.textContent = words[wi];
+        kineticEl.classList.remove("is-out");
+        kineticEl.classList.add("is-pre");
+        void kineticEl.offsetWidth;
+        kineticEl.classList.remove("is-pre");
+      }, 300);
+    }, 2800);
+  }
+
+  const HA_SCENARIOS = [
+    {
+      channel: "WhatsApp · Gece 23:41",
+      latency: "1,8 sn · Otonom",
+      prompt: "“18–21 Haziran deniz manzaralı oda müsait mi? Booking’de 16.200 TL görünüyor.”",
+      steps: [
+        { k: "1 · VERİ KİLİDİ", t: "Fiyat & müsaitlik doğrulandı · %10 direkt indirim", cls: "done" },
+        { k: "2 · VISION OCR", t: "IBAN kapora dekontu okundu: ₺14.400 (%99,4)", cls: "done" },
+        { k: "3 · KASA KAPANDI", t: "✓ #OTL-892 kilitlendi · %0 komisyon", cls: "done" }
+      ]
+    },
+    {
+      channel: "WhatsApp · Gece 01:14",
+      latency: "1 Tık Barge-in",
+      prompt: "“Azı dişimde çok şiddetli zonklama ve yanağımda şişlik başladı, gece açık mısınız?”",
+      steps: [
+        { k: "1 · ACİL TRİYAJ", t: "⚡ #ACL-104 acil semptom tespit edildi", cls: "done" },
+        { k: "2 · GÜVENLİK SINIRI", t: "⏸ AI tıbbi yorum yapmadan otomatik durakladı", cls: "done" },
+        { k: "3 · İNSAN DEVRALDI", t: "👤 Nöbetçi hekim tek tıkla konuşmaya girdi", cls: "human" }
+      ]
+    },
+    {
+      channel: "Instagram DM · 22:18",
+      latency: "2,1 sn · Vision AI",
+      prompt: "“Story’deki bu bej keten gömleğin M bedeni var mı? Fiyatı biraz yüksek geldi.”",
+      steps: [
+        { k: "1 · VISION EŞLEŞME", t: "📸 SKU-4092 tanındı · M beden stokta (6 adet)", cls: "done" },
+        { k: "2 · İTİRAZ YÖNETİMİ", t: "🏷️ %5 havale indirimi + ücretsiz kargo sunuldu", cls: "done" },
+        { k: "3 · SİPARİŞ TAMAM", t: "✓ ₺2.150 havale onaylandı · kargo sıraya alındı", cls: "done" }
+      ]
+    }
+  ];
+
+  const haStepsEl = document.getElementById("haSteps");
+  const haTabs = document.querySelectorAll("#haTabs .ha-tab");
+  if (haStepsEl && haTabs.length) {
+    let curSc = 0;
+    let stepTimers = [];
+    let autoScTimer = null;
+
+    function runScenario(idx) {
+      curSc = idx;
+      stepTimers.forEach(clearTimeout);
+      stepTimers = [];
+      haTabs.forEach((b, i) => b.classList.toggle("active", i === idx));
+      const sc = HA_SCENARIOS[idx];
+      document.getElementById("haChannel").textContent = sc.channel;
+      document.getElementById("haLatency").textContent = sc.latency;
+      document.getElementById("haPromptText").textContent = sc.prompt;
+      haStepsEl.innerHTML = sc.steps.map((s, i) => `
+        <div class="ha-step" id="haStep-${i}">
+          <strong>${s.k}</strong>
+          <span>${s.t}</span>
+        </div>
+      `).join("");
+
+      sc.steps.forEach((s, i) => {
+        const tm = setTimeout(() => {
+          const el = document.getElementById("haStep-" + i);
+          if (el) el.classList.add(s.cls);
+        }, reducedMotionUX ? 0 : (180 + i * 680));
+        stepTimers.push(tm);
+      });
+    }
+
+    haTabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        clearInterval(autoScTimer);
+        runScenario(idx);
+      });
+    });
+
+    runScenario(0);
+    if (!reducedMotionUX) {
+      autoScTimer = setInterval(() => {
+        if (!document.hidden) runScenario((curSc + 1) % HA_SCENARIOS.length);
+      }, 5400);
     }
   }
 
