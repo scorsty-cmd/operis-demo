@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operis AI — Müşteri &amp; Operasyon Yönetim Paneli</title>
+<meta name="description" content="Operis AI canlı müşteri yönetim paneli: gerçek WhatsApp mesajlarını izleyin, tek tıkla AI'yı duraklatıp yanıt gönderin, bilgi bankasını yönetin.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --ink: #0B1220;
+  --muted: #64748B;
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --accent: #0E8F5C;
+  --accent-bright: #10B981;
+  --amber: #D97706;
+  --red: #DC2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font-family: inherit; }
+
+/* LOGIN SCREEN */
+.login-wrap {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(14,143,92,0.08), transparent 40%),
+    linear-gradient(rgba(15,23,42,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,23,42,0.025) 1px, transparent 1px),
+    #FFFFFF;
+  background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+}
+.login-card {
+  width: 100%; max-width: 420px;
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 24px; padding: 30px;
+  box-shadow: 0 24px 60px -24px rgba(11, 18, 32, 0.16);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+  font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink);
+}
+.brand img { width: 28px; height: 28px; object-fit: contain; }
+.brand span { color: var(--accent); }
+.login-card h1 { font-family: 'Inter Tight', sans-serif; font-size: 24px; margin: 16px 0 6px; }
+.login-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 12.2px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+.field input, .field textarea, .field select {
+  width: 100%; padding: 11px 13px; border-radius: 11px;
+  border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--ink); font-size: 13.5px;
+}
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,143,92,0.12); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 15px; border-radius: 11px; font-size: 13.2px; font-weight: 600;
+  border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--ink);
+  cursor: pointer; text-decoration: none; transition: all .16s ease;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: linear-gradient(135deg, #10B981, #0E8F5C); color: #FFFFFF !important; border-color: transparent; font-weight: 700; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-warn { background: rgba(217,119,6,0.12); border-color: rgba(217,119,6,0.38); color: var(--amber); }
+.btn-danger { background: rgba(220,38,38,0.09); border-color: rgba(220,38,38,0.3); color: var(--red); }
+.btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+.err-box {
+  background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.28); color: var(--red);
+  padding: 9px 12px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px; display: none;
+}
+
+/* APP SHELL */
+.app-shell { display: none; min-height: 100vh; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.top-left, .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.live-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.8px; font-weight: 700;
+  color: var(--accent); background: rgba(14,143,92,0.10); border: 1px solid rgba(14,143,92,0.24);
+  padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+}
+.live-pill i { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+
+.workspace {
+  flex: 1; display: grid; grid-template-columns: 225px minmax(0, 1fr);
+}
+.sidebar {
+  background: #FFFFFF; border-right: 1px solid var(--border); padding: 16px 12px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.nav-btn {
+  width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+  padding: 10px 12px; border-radius: 11px; cursor: pointer; font-size: 13.3px; font-weight: 600;
+  color: #334155; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
+}
+.nav-btn:hover { background: var(--bg); color: var(--ink); }
+.nav-btn.active { background: rgba(14,143,92,0.10); border-color: rgba(14,143,92,0.3); color: var(--accent); }
+.cnt { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: var(--surface-2); padding: 2px 7px; border-radius: 999px; }
+
+.main { padding: 18px 20px 30px; min-width: 0; }
+.view { display: none; }
+.view.active { display: block; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+}
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi strong { display: block; font-family: 'Inter Tight', sans-serif; font-size: 24px; margin-top: 2px; }
+
+/* INBOX */
+.inbox-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; min-height: 560px; }
+.card {
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+  display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+}
+.card-head {
+  padding: 13px 15px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.card-title { font-family: 'Inter Tight', sans-serif; font-size: 15.5px; font-weight: 700; }
+
+.conv-list { overflow-y: auto; flex: 1; }
+.conv-item {
+  padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.conv-item:hover { background: var(--bg); }
+.conv-item.active { background: rgba(14,143,92,0.07); border-left: 3px solid var(--accent); }
+.conv-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+.conv-name { font-size: 13.5px; font-weight: 700; }
+.conv-prev { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 6px;
+  background: var(--surface-2); color: #334155; display: inline-block; margin-top: 5px;
+}
+.tag.ai { background: rgba(14,143,92,0.12); color: var(--accent); font-weight: 700; }
+.tag.paused { background: rgba(217,119,6,0.14); color: var(--amber); font-weight: 700; }
+
+.chat-msgs {
+  flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+  background: #F8FAFC; max-height: 460px;
+}
+.msg { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 13.3px; line-height: 1.5; white-space: pre-wrap; }
+.msg.user { align-self: flex-start; background: #FFFFFF; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.msg.ai { align-self: flex-end; background: rgba(14,143,92,0.11); border: 1px solid rgba(14,143,92,0.28); border-bottom-right-radius: 4px; }
+.msg.human { align-self: flex-end; background: rgba(217,119,6,0.12); border: 1px solid rgba(217,119,6,0.34); border-bottom-right-radius: 4px; }
+.msg.system { align-self: center; max-width: 96%; background: #FFFFFF; border: 1px dashed var(--border-strong); color: var(--muted); font-size: 11.8px; text-align: center; }
+.msg-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+.composer {
+  padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; background: #FFFFFF;
+}
+.composer input {
+  flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); font-size: 13.2px;
+}
+
+.pad { padding: 18px; }
+.row-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+}
+.row-item strong { display: block; font-size: 13.5px; }
+.row-item span { font-size: 12.2px; color: var(--muted); }
+
+.toast {
+  position: fixed; bottom: 18px; right: 18px; z-index: 100;
+  background: #0B1220; color: #FFFFFF; padding: 11px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 600; box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 860px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; overflow-x: auto; padding: 10px; }
+  .sidebar > div:first-child { display: flex; gap: 6px; }
+  .nav-btn { white-space: nowrap; width: auto; margin: 0; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inbox-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <a class="brand" href="index.html">
+      <img src="assets/operis_emblem_light.png" alt="Operis AI">
+      operis<span>AI</span>
+    </a>
+    <h1>Müşteri Yönetim Paneli</h1>
+    <p>Canlı WhatsApp sohbetlerinizi izleyin, tek tıkla konuşmayı devralın ve yapay zekâ bilgi bankanızı yönetin.</p>
+    <div class="err-box" id="loginErr"></div>
+    <form onsubmit="handleLogin(event)">
+      <div class="field">
+        <label>Kurumsal E-Posta</label>
+        <input id="loginEmail" type="email" placeholder="ornek@isletmeniz.com" required>
+      </div>
+      <div class="field">
+        <label>Şifre</label>
+        <input id="loginPass" type="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;" id="loginBtn">Panele Giriş Yap →</button>
+    </form>
+    <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+      <a href="panel.html" style="color:var(--accent); font-weight:600; text-decoration:none;">Önizleme Panelini Gör</a>
+      <a href="index.html" style="color:var(--muted); text-decoration:none;">← Ana Sayfa</a>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE APP SHELL -->
+<div class="app-shell" id="appShell">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="brand" href="index.html">
+        <img src="assets/operis_emblem_light.png" alt="Operis AI">
+        operis<span>AI</span>
+      </a>
+      <span class="live-pill"><i></i> CANLI BULUT PANEL (D1 + META API)</span>
+      <select id="tenantSwitcher" style="display:none; padding:6px 10px; border-radius:9px; border:1px solid var(--border-strong); font-size:12.5px; font-weight:600;" onchange="switchTenant(this.value)"></select>
+    </div>
+    <div class="top-right">
+      <span id="userBadge" style="font-size:12.5px; color:var(--muted); font-weight:600;"></span>
+      <button type="button" class="btn btn-sm" onclick="refreshAll()">↻ Yenile</button>
+      <button type="button" class="btn btn-sm btn-danger" onclick="logout()">Çıkış</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div>
+        <button type="button" class="nav-btn active" data-view="inbox" onclick="showView('inbox', this)"><span>💬 Gelen Kutusu</span><span class="cnt" id="cntConv">0</span></button>
+        <button type="button" class="nav-btn" data-view="kb" onclick="showView('kb', this)"><span>🧠 Bilgi Bankası</span><span class="cnt" id="cntKb">0</span></button>
+        <button type="button" class="nav-btn" data-view="settings" onclick="showView('settings', this)"><span>⚙️ AI &amp; Hat Ayarı</span></button>
+        <button type="button" class="nav-btn" id="adminNavBtn" style="display:none;" data-view="admin" onclick="showView('admin', this)"><span>🏢 Müşteriler (Admin)</span></button>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); padding:6px;">
+        <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">Otomatik Senkron</div>
+        Yeni WhatsApp mesajları her 6 saniyede bir canlı yenilenir.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="kpi-grid">
+        <div class="kpi"><span>Toplam Sohbet</span><strong id="kpiConv">0</strong></div>
+        <div class="kpi"><span>Toplam Mesaj</span><strong id="kpiMsg">0</strong></div>
+        <div class="kpi"><span>Personel Devralan</span><strong id="kpiPaused">0</strong></div>
+        <div class="kpi"><span>Aktif Bilgi Kuralı</span><strong id="kpiKb">0</strong></div>
+      </div>
+
+      <!-- VIEW 1: LIVE INBOX -->
+      <section class="view active" id="view-inbox">
+        <div class="inbox-grid">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">WhatsApp Sohbetleri</span>
+              <button type="button" class="btn btn-sm" onclick="simulateIncoming()">+ Test Mesajı</button>
+            </div>
+            <div class="conv-list" id="convList">
+              <div class="pad" style="font-size:13px; color:var(--muted);">Sohbetler yükleniyor...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="chatHeaderTitle">Bir sohbet seçin</div>
+                <div style="font-size:11.8px; color:var(--muted);" id="chatHeaderSub">Müşteriden gelen WhatsApp mesajları burada canlı görünür.</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-warn" id="toggleAiBtn" style="display:none;" onclick="toggleConversationAI()">👤 Konuşmayı Devral</button>
+            </div>
+            <div class="chat-msgs" id="chatMsgs">
+              <div class="msg system">Soldan bir sohbet seçin veya “+ Test Mesajı” ile canlı AI akışını hemen test edin.</div>
+            </div>
+            <form class="composer" onsubmit="sendHumanMessage(event)">
+              <input id="humanInput" type="text" placeholder="Müşteriye doğrudan WhatsApp yanıtı yazın (AI otomatik duraklar)...">
+              <button type="submit" class="btn btn-primary btn-sm">WhatsApp’tan Gönder →</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KNOWLEDGE BASE -->
+      <section class="view" id="view-kb">
+        <div class="card pad">
+          <h2 style="font-family:'Inter Tight',sans-serif; font-size:19px; margin-bottom:6px;">🧠 Canlı Bilgi Bankası &amp; Fiyat Kilidi</h2>
+          <p style="font-size:13.2px; color:var(--muted); margin-bottom:16px;">Buraya eklediğiniz her fiyat, kampanya veya kural <strong>aynı saniyede</strong> WhatsApp AI asistanınızın hafızasına girer.</p>
+          <form onsubmit="addKb(event)" style="display:grid; grid-template-columns:1fr 2fr auto; gap:8px; margin-bottom:16px;">
+            <input id="kbTitle" type="text" placeholder="Kural / Ürün Başlığı" style="padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong);" required>
+            <input id="kbContent" type="text" placeholder="Onaylı bilgi, fiyat veya talimat..." style="padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong);" required>
+            <button type="submit" class="btn btn-primary">+ Canlıya Ekle</button>
+          </form>
+          <div id="kbList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="card pad" style="max-width:720px;">
+          <h2 style="font-family:'Inter Tight',sans-serif; font-size:19px; margin-bottom:6px;">⚙️ İşletme &amp; Yapay Zekâ Ayarları</h2>
+          <p style="font-size:13.2px; color:var(--muted); margin-bottom:16px;">AI asistanınızın konuşma tonunu, aktiflik durumunu ve bağlı Meta WhatsApp Phone Number ID’sini buradan yönetebilirsiniz.</p>
+          <form onsubmit="saveSettings(event)">
+            <div class="field"><label>İşletme Adı</label><input id="setName" type="text"></div>
+            <div class="field"><label>Meta WhatsApp Phone Number ID</label><input id="setPhoneId" type="text" placeholder="Örn: 1421412394397535"></div>
+            <div class="field"><label>Ana AI Sistem Talimatı (Rol &amp; Ton)</label><textarea id="setPrompt" rows="4"></textarea></div>
+            <div class="field" style="display:flex; align-items:center; gap:9px;">
+              <input id="setAiEnabled" type="checkbox" style="width:auto;">
+              <label for="setAiEnabled" style="margin:0;">İşletme geneli 7/24 AI otomatik yanıtlama aktif</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Ayarları Kaydet →</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SUPER ADMIN TENANTS -->
+      <section class="view" id="view-admin">
+        <div class="card pad" style="margin-bottom:16px;">
+          <h2 style="font-family:'Inter Tight',sans-serif; font-size:19px; margin-bottom:6px;">🏢 Yeni Müşteri İşletmesi Oluştur (Süper Admin)</h2>
+          <p style="font-size:13.2px; color:var(--muted); margin-bottom:14px;">Anlaştığınız her yeni müşteriye buradan saniyeler içinde kendi izole panel hesabını açabilirsiniz.</p>
+          <form onsubmit="createTenant(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+            <input id="newTName" placeholder="İşletme Adı *" required style="padding:10px; border-radius:10px; border:1px solid var(--border-strong);">
+            <input id="newTEmail" type="email" placeholder="Müşteri E-Posta *" required style="padding:10px; border-radius:10px; border:1px solid var(--border-strong);">
+            <input id="newTPass" type="text" placeholder="Şifre (min 6 karakter) *" required style="padding:10px; border-radius:10px; border:1px solid var(--border-strong);">
+            <select id="newTSector" style="padding:10px; border-radius:10px; border:1px solid var(--border-strong);">
+              <option value="otel">Otel &amp; Turizm</option>
+              <option value="dis">Diş / Klinik</option>
+              <option value="eticaret">E-Ticaret</option>
+              <option value="emlak">Gayrimenkul</option>
+              <option value="restoran">Restoran</option>
+              <option value="veteriner">Veteriner</option>
+              <option value="genel">Diğer / Genel</option>
+            </select>
+            <input id="newTPhoneId" placeholder="Meta Phone ID (opsiyonel)" style="padding:10px; border-radius:10px; border:1px solid var(--border-strong);">
+            <button type="submit" class="btn btn-primary">+ Müşteri Aç</button>
+          </form>
+        </div>
+        <div class="card pad">
+          <h3 style="font-family:'Inter Tight',sans-serif; font-size:16px; margin-bottom:12px;">Kayıtlı Müşteri İşletmeleri</h3>
+          <div id="adminTenantList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = "https://ai.operisai.com.tr";
+let authToken = localStorage.getItem("operis_panel_token") || "";
+let currentUser = null;
+let selectedTenantId = "";
+let conversations = [];
+let activeConvId = null;
+let activeConv = null;
+let pollTimer = null;
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+async function api(path, opts = {}) {
+  const sep = path.includes("?") ? "&" : "?";
+  const url = API_BASE + path + (selectedTenantId && !path.startsWith("/api/login") && !path.startsWith("/api/admin") ? `${sep}tenant_id=${encodeURIComponent(selectedTenantId)}` : "");
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  if (authToken) headers["Authorization"] = "Bearer " + authToken;
+  const res = await fetch(url, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const errBox = document.getElementById("loginErr");
+  errBox.style.display = "none";
+  const btn = document.getElementById("loginBtn");
+  btn.textContent = "Giriş yapılıyor...";
+  try {
+    const data = await api("/api/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPass").value
+      })
+    });
+    authToken = data.token;
+    localStorage.setItem("operis_panel_token", authToken);
+    await bootApp();
+  } catch (err) {
+    errBox.textContent = err.message || "Giriş başarısız";
+    errBox.style.display = "block";
+  } finally {
+    btn.textContent = "Panele Giriş Yap →";
+  }
+}
+
+function logout() {
+  localStorage.removeItem("operis_panel_token");
+  authToken = "";
+  selectedTenantId = "";
+  clearInterval(pollTimer);
+  document.getElementById("appShell").style.display = "none";
+  document.getElementById("loginView").style.display = "flex";
+}
+
+async function bootApp() {
+  try {
+    const me = await api("/api/me");
+    currentUser = me.user;
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("appShell").style.display = "flex";
+    document.getElementById("userBadge").textContent = `${me.tenant.name} (${me.user.email})`;
+
+    if (currentUser.role === "admin") {
+      document.getElementById("adminNavBtn").style.display = "flex";
+      await loadAdminTenants();
+    }
+    applyMeData(me);
+    await refreshAll();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      if (!document.hidden && authToken) refreshInboxSilent();
+    }, 6000);
+  } catch (err) {
+    logout();
+  }
+}
+
+function applyMeData(me) {
+  document.getElementById("kpiConv").textContent = me.stats.conversations;
+  document.getElementById("kpiMsg").textContent = me.stats.messages;
+  document.getElementById("kpiPaused").textContent = me.stats.paused;
+  document.getElementById("kpiKb").textContent = me.stats.kb;
+  document.getElementById("cntConv").textContent = me.stats.conversations;
+  document.getElementById("cntKb").textContent = me.stats.kb;
+  document.getElementById("setName").value = me.tenant.name || "";
+  document.getElementById("setPhoneId").value = me.tenant.whatsapp_phone_id || "";
+  document.getElementById("setPrompt").value = me.tenant.system_prompt || "";
+  document.getElementById("setAiEnabled").checked = me.tenant.ai_enabled === 1;
+}
+
+async function refreshAll() {
+  const me = await api("/api/me");
+  applyMeData(me);
+  await loadConversations();
+  await loadKb();
+  if (activeConvId) await openConversation(activeConvId, true);
+}
+
+async function refreshInboxSilent() {
+  try {
+    await loadConversations();
+    if (activeConvId) await openConversation(activeConvId, true);
+  } catch {}
+}
+
+async function loadConversations() {
+  const data = await api("/api/conversations");
+  conversations = data.conversations || [];
+  const el = document.getElementById("convList");
+  if (!conversations.length) {
+    el.innerHTML = `<div class="pad" style="font-size:13px; color:var(--muted);">Henüz kayıtlı sohbet yok. WhatsApp hattınıza mesaj geldiğinde anında burada belirir veya üstten “+ Test Mesajı” ile deneyebilirsiniz.</div>`;
+    return;
+  }
+  el.innerHTML = conversations.map(c => `
+    <div class="conv-item ${c.id === activeConvId ? "active" : ""}" onclick="openConversation('${c.id.replace(/'/g, "\\'")}')">
+      <div class="conv-row">
+        <span class="conv-name">${escapeHtml(c.customer_name || c.customer_phone)}</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted);">${(c.updated_at || "").slice(11, 16)}</span>
+      </div>
+      <div class="conv-prev">${escapeHtml(c.last_message || "")}</div>
+      <div>
+        <span class="tag ${c.ai_paused ? "paused" : "ai"}">${c.ai_paused ? "👤 Personel Devraldı" : "🤖 AI Aktif"}</span>
+        ${c.tag ? `<span class="tag">${escapeHtml(c.tag)}</span>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+async function openConversation(convId, silent = false) {
+  activeConvId = convId;
+  const data = await api(`/api/conversations/${encodeURIComponent(convId)}/messages`);
+  activeConv = data.conversation;
+  document.getElementById("chatHeaderTitle").textContent = `${activeConv.customer_name || activeConv.customer_phone} (${activeConv.customer_phone})`;
+  document.getElementById("chatHeaderSub").textContent = activeConv.ai_paused
+    ? "👤 Personel Devraldı — AI bu sohbette duraklatıldı"
+    : "🤖 Operis AI Aktif — Yeni mesajlara 7/24 otomatik yanıt veriyor";
+  const btn = document.getElementById("toggleAiBtn");
+  btn.style.display = "inline-flex";
+  btn.textContent = activeConv.ai_paused ? "🤖 AI’ya Geri Bırak" : "👤 Konuşmayı Devral";
+  btn.className = activeConv.ai_paused ? "btn btn-sm btn-primary" : "btn btn-sm btn-warn";
+
+  const box = document.getElementById("chatMsgs");
+  box.innerHTML = (data.messages || []).map(m => {
+    if (m.role === "system") return `<div class="msg system">${escapeHtml(m.content)}</div>`;
+    const who = m.role === "user" ? (activeConv.customer_name || "Müşteri") : (m.role === "ai" ? "🤖 Operis AI" : "👤 Personel");
+    return `<div class="msg ${m.role}"><div class="msg-meta">${escapeHtml(who)} · ${(m.created_at || "").slice(11, 16)}</div>${escapeHtml(m.content)}</div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+  if (!silent) loadConversations();
+}
+
+async function toggleConversationAI() {
+  if (!activeConvId) return;
+  const res = await api(`/api/conversations/${encodeURIComponent(activeConvId)}/toggle-ai`, { method: "POST" });
+  toast(res.ai_paused ? "AI duraklatıldı — konuşmayı devraldınız." : "Konuşma tekrar AI’ya devredildi.");
+  await refreshAll();
+}
+
+async function sendHumanMessage(e) {
+  e.preventDefault();
+  if (!activeConvId) return toast("Önce soldan bir sohbet seçin.");
+  const inp = document.getElementById("humanInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  const res = await api(`/api/conversations/${encodeURIComponent(activeConvId)}/send`, {
+    method: "POST",
+    body: JSON.stringify({ text })
+  });
+  toast(res.wa && res.wa.ok ? "Mesaj WhatsApp’tan gönderildi (AI duraklatıldı)." : "Mesaj kaydedildi (AI duraklatıldı).");
+  await refreshAll();
+}
+
+async function simulateIncoming() {
+  toast("Örnek müşteri mesajı gönderiliyor ve AI yanıtlıyor...");
+  const res = await api("/api/simulate-incoming", {
+    method: "POST",
+    body: JSON.stringify({
+      phone: "905551234567",
+      name: "Demo Müşteri (Canlı Test)",
+      text: "Merhaba, güncel fiyatlarınız ve müsaitlik hakkında bilgi alabilir miyim?"
+    })
+  });
+  await refreshAll();
+  if (res.conversation_id) await openConversation(res.conversation_id);
+  toast(res.ai_reply ? "Canlı AI yanıtı oluşturuldu!" : "Mesaj kaydedildi (AI duraklatılmış durumda).");
+}
+
+async function loadKb() {
+  const data = await api("/api/kb");
+  const el = document.getElementById("kbList");
+  const items = data.items || [];
+  if (!items.length) {
+    el.innerHTML = `<div style="font-size:13px; color:var(--muted);">Henüz bilgi bankası kuralı eklenmemiş.</div>`;
+    return;
+  }
+  el.innerHTML = items.map(k => `
+    <div class="row-item">
+      <div><strong>${escapeHtml(k.title)}</strong><span>${escapeHtml(k.content)}</span></div>
+      <button type="button" class="btn btn-sm btn-danger" onclick="deleteKb(${k.id})">Sil</button>
+    </div>
+  `).join("");
+}
+
+async function addKb(e) {
+  e.preventDefault();
+  await api("/api/kb", {
+    method: "POST",
+    body: JSON.stringify({
+      title: document.getElementById("kbTitle").value.trim(),
+      content: document.getElementById("kbContent").value.trim()
+    })
+  });
+  document.getElementById("kbTitle").value = "";
+  document.getElementById("kbContent").value = "";
+  toast("Yeni bilgi kuralı WhatsApp AI hafızasına canlı eklendi!");
+  await refreshAll();
+}
+
+async function deleteKb(id) {
+  await api(`/api/kb/${id}`, { method: "DELETE" });
+  toast("Kural silindi.");
+  await refreshAll();
+}
+
+async function saveSettings(e) {
+  e.preventDefault();
+  await api("/api/settings", {
+    method: "POST",
+    body: JSON.stringify({
+      name: document.getElementById("setName").value.trim(),
+      whatsapp_phone_id: document.getElementById("setPhoneId").value.trim(),
+      system_prompt: document.getElementById("setPrompt").value.trim(),
+      ai_enabled: document.getElementById("setAiEnabled").checked
+    })
+  });
+  toast("İşletme ve AI ayarları kaydedildi!");
+  await refreshAll();
+}
+
+async function loadAdminTenants() {
+  const data = await api("/api/admin/tenants");
+  const tenants = data.tenants || [];
+  const sw = document.getElementById("tenantSwitcher");
+  sw.style.display = "inline-block";
+  sw.innerHTML = tenants.map(t => `<option value="${t.id}" ${t.id === (selectedTenantId || currentUser.tenant_id) ? "selected" : ""}>🏢 ${escapeHtml(t.name)}</option>`).join("");
+
+  document.getElementById("adminTenantList").innerHTML = tenants.map(t => `
+    <div class="row-item">
+      <div>
+        <strong>${escapeHtml(t.name)} <span class="tag">${escapeHtml(t.sector)}</span></strong>
+        <span>${escapeHtml(t.owner_email)} · Phone ID: ${escapeHtml(t.whatsapp_phone_id || "Varsayılan")}</span>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="switchTenant('${t.id}')">Bu Müşteriyi İzle →</button>
+    </div>
+  `).join("");
+}
+
+async function createTenant(e) {
+  e.preventDefault();
+  try {
+    await api("/api/admin/tenants", {
+      method: "POST",
+      body: JSON.stringify({
+        name: document.getElementById("newTName").value.trim(),
+        email: document.getElementById("newTEmail").value.trim(),
+        password: document.getElementById("newTPass").value.trim(),
+        sector: document.getElementById("newTSector").value,
+        whatsapp_phone_id: document.getElementById("newTPhoneId").value.trim()
+      })
+    });
+    e.target.reset();
+    toast("Yeni müşteri paneli oluşturuldu!");
+    await loadAdminTenants();
+  } catch (err) {
+    toast("Hata: " + err.message);
+  }
+}
+
+async function switchTenant(tid) {
+  selectedTenantId = tid;
+  activeConvId = null;
+  document.getElementById("chatMsgs").innerHTML = `<div class="msg system">Müşteri değiştirildi. Soldan bir sohbet seçin.</div>`;
+  document.getElementById("toggleAiBtn").style.display = "none";
+  await refreshAll();
+  toast("Seçili işletme paneline geçildi.");
+}
+
+function showView(id, btn) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + id).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+}
+
+if (authToken) bootApp();
+</script>
+</body>
+</html>
