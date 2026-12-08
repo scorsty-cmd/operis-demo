@@ -16,272 +16,339 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --gece: #08090C;
-  --gece-y: #0E1016;
-  --gece-k: #141720;
-  --gece-hover: #1A1E2A;
-  --kagit: #EDEAE3;
-  --kul: #C9CCD4;
-  --kul-s: #8A8E99;
-  --cizgi: rgba(201, 204, 212, 0.13);
-  --cizgi-strong: rgba(201, 204, 212, 0.24);
-  --accent: #18b58d;
-  --accent-deep: #0e8f5c;
-  --amber: #f59e0b;
-  --red: #f87171;
-  --blue: #60a5fa;
-  --purple: #c084fc;
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAFC;
+  --ink: #0B1220;
+  --body: #334155;
+  --muted: #64748B;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --accent: #0E8F5C;
+  --accent-bright: #10B981;
+  --accent-soft: rgba(14, 143, 92, 0.09);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.10);
+  --red: #DC2626;
+  --red-soft: rgba(220, 38, 38, 0.09);
+  --blue: #2563EB;
+  --blue-soft: rgba(37, 99, 235, 0.09);
+  --purple: #7C3AED;
+  --purple-soft: rgba(124, 58, 237, 0.09);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -10px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 38px -18px rgba(15, 23, 42, 0.11);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  background: var(--gece);
-  color: var(--kul);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 86% 4%, rgba(16, 185, 129, 0.07), transparent 34%),
+    radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.045), transparent 32%);
+  color: var(--body);
   line-height: 1.5;
   overflow-x: hidden;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+button, input { font-family: inherit; }
 
 /* TOP BAR */
 .topbar {
   position: sticky; top: 0; z-index: 60;
-  background: rgba(8, 9, 12, 0.92);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--cizgi);
-  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 22px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.brand-wrap { display: flex; align-items: center; gap: 14px; }
+.brand-wrap { display: flex; align-items: center; gap: 12px; }
 .brand {
   display: inline-flex; align-items: center; gap: 9px;
-  font-family: 'Inter Tight', sans-serif; font-size: 19px; font-weight: 700; color: var(--kagit);
+  font-family: 'Inter Tight', sans-serif; font-size: 19px; font-weight: 800; color: var(--ink);
+  letter-spacing: -0.02em;
 }
-.brand img { width: 26px; height: 26px; object-fit: contain; }
+.brand img { width: 27px; height: 27px; object-fit: contain; }
 .brand span { color: var(--accent); }
 .panel-pill {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  color: var(--accent); background: rgba(24,181,141,0.12);
-  border: 1px solid rgba(24,181,141,0.3); padding: 4px 10px; border-radius: 999px;
-  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.8px; font-weight: 600;
+  color: var(--accent); background: var(--accent-soft);
+  border: 1px solid rgba(14, 143, 92, 0.22); padding: 4px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 7px;
 }
 .dot-live {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent-bright);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: livePulse 2s infinite;
 }
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
 .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-  border: 1px solid transparent; cursor: pointer; transition: all .18s ease;
-  font-family: inherit;
+  border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--ink);
+  cursor: pointer; transition: all .2s var(--ease);
 }
-.btn-ghost { background: rgba(255,255,255,0.03); border-color: var(--cizgi-strong); color: var(--kagit); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #04130e; font-weight: 700; }
-.btn-primary:hover { filter: brightness(1.08); }
-.btn-warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: var(--amber); }
-.btn-warn:hover { background: rgba(245,158,11,0.22); }
-.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
-
-/* DEMO INFO STRIP */
-.demo-strip {
-  background: linear-gradient(90deg, rgba(24,181,141,0.1), rgba(14,16,22,0.95));
-  border-bottom: 1px solid var(--cizgi);
-  padding: 9px 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  font-size: 12.5px; color: var(--kul);
+.btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(14,143,92,0.22); }
+.btn-primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #10B981, #0E8F5C);
+  color: #FFFFFF !important; border-color: transparent; font-weight: 700;
+  box-shadow: 0 8px 20px -6px rgba(14, 143, 92, 0.38);
 }
-.demo-strip strong { color: var(--kagit); }
+.btn-primary::after {
+  content: ""; position: absolute; top: -50%; left: -65%; width: 45%; height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  transform: skewX(-24deg); animation: shimmer 4.5s ease-in-out infinite; pointer-events: none;
+}
+@keyframes shimmer {
+  0%, 65% { left: -65%; opacity: 0; }
+  75% { opacity: 1; }
+  100% { left: 135%; opacity: 0; }
+}
+.btn-primary:hover { filter: brightness(1.05); color: #FFFFFF !important; }
+.btn-warn { background: var(--amber-soft); border-color: rgba(217,119,6,0.34); color: var(--amber); }
+.btn-warn:hover { background: rgba(217,119,6,0.16); border-color: var(--amber); color: var(--amber); }
+.btn-sm { padding: 6px 12px; font-size: 12.2px; border-radius: 9px; }
 
 /* WORKSPACE LAYOUT */
 .workspace {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  min-height: calc(100vh - 98px);
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: calc(100vh - 61px);
 }
 .sidebar {
-  background: var(--gece-y);
-  border-right: 1px solid var(--cizgi);
-  padding: 16px 12px;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  background: #FFFFFF;
+  border-right: 1px solid var(--border);
+  padding: 18px 14px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
   min-width: 0; max-width: 100%;
 }
 .side-group-title {
   font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .08em;
-  color: var(--kul-s); padding: 0 10px 8px;
+  color: var(--muted); padding: 0 10px 8px;
 }
 .side-nav { display: flex; flex-direction: column; gap: 4px; }
 .side-btn {
   width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
-  color: var(--kul); padding: 10px 12px; border-radius: 11px; cursor: pointer;
+  color: var(--body); padding: 10px 12px; border-radius: 12px; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 13.5px; font-weight: 500; font-family: inherit; transition: all .15s ease;
+  font-size: 13.4px; font-weight: 600; transition: all .18s var(--ease);
 }
-.side-btn:hover { background: var(--gece-k); color: var(--kagit); }
+.side-btn:hover { background: var(--bg); color: var(--ink); }
 .side-btn.active {
-  background: rgba(24,181,141,0.12);
-  border-color: rgba(24,181,141,0.34);
-  color: var(--kagit); font-weight: 600;
+  background: var(--accent-soft);
+  border-color: rgba(14, 143, 92, 0.24);
+  color: var(--accent);
 }
 .badge-cnt {
   font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  background: rgba(255,255,255,0.07); color: var(--kul); padding: 2px 7px; border-radius: 999px;
+  background: #F1F5F9; color: var(--muted); padding: 2px 8px; border-radius: 999px;
 }
-.side-btn.active .badge-cnt { background: var(--accent); color: #04130e; font-weight: 700; }
+.side-btn.active .badge-cnt { background: var(--accent); color: #FFFFFF; font-weight: 700; }
 
 .side-health {
-  background: var(--gece-k); border: 1px solid var(--cizgi); border-radius: 14px; padding: 13px;
+  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
   font-size: 12px;
 }
-.side-health h4 { font-size: 12.5px; color: var(--kagit); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
-.health-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--kul-s); }
-.health-row span:last-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.side-health h4 { font-size: 12.5px; color: var(--ink); margin-bottom: 9px; display: flex; align-items: center; gap: 7px; }
+.health-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+.health-row span:last-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 10.8px; font-weight: 700; }
 
 /* MAIN CONTENT */
-.main-area { padding: 18px 20px 32px; min-width: 0; }
-.view { display: none; }
+.main-area { padding: 20px 24px 36px; min-width: 0; }
+.view { display: none; animation: viewIn .32s var(--ease); }
 .view.active { display: block; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* KPI STRIP */
 .kpi-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px;
 }
 .kpi-card {
-  background: var(--gece-y); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px 16px;
+  position: relative; overflow: hidden;
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px;
+  box-shadow: var(--shadow-sm); transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s ease;
 }
-.kpi-lbl { font-size: 12px; color: var(--kul-s); margin-bottom: 4px; }
-.kpi-val { font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 700; color: var(--kagit); }
-.kpi-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-top: 3px; }
+.kpi-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent-bright), transparent); opacity: 0; transition: opacity .22s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(14, 143, 92, 0.25); }
+.kpi-card:hover::before { opacity: 1; }
+.kpi-lbl { font-size: 12.2px; color: var(--muted); font-weight: 500; margin-bottom: 5px; }
+.kpi-val { font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.kpi-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-top: 4px; font-weight: 600; }
 
 /* OMNICHANNEL INBOX */
 .inbox-shell {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr) 265px;
-  gap: 14px;
+  grid-template-columns: 300px minmax(0, 1fr) 275px;
+  gap: 16px;
   min-height: 590px;
 }
 .box {
-  background: var(--gece-y); border: 1px solid var(--cizgi); border-radius: 16px;
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: var(--shadow-sm);
   display: flex; flex-direction: column; overflow: hidden; min-width: 0;
 }
 .box-head {
-  padding: 13px 14px; border-bottom: 1px solid var(--cizgi);
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: #FFFFFF;
 }
-.box-title { font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 700; color: var(--kagit); }
+.box-title { font-family: 'Inter Tight', sans-serif; font-size: 15.5px; font-weight: 700; color: var(--ink); }
 
-.filter-pills { display: flex; gap: 5px; padding: 10px 12px; border-bottom: 1px solid var(--cizgi); flex-wrap: wrap; }
-.fpill {
-  background: rgba(255,255,255,0.03); border: 1px solid var(--cizgi); color: var(--kul-s);
-  padding: 4px 9px; border-radius: 999px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+.search-wrap { padding: 10px 12px 0; }
+.search-input {
+  width: 100%; padding: 8px 11px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface-soft);
+  font-size: 12.5px; color: var(--ink); outline: none; transition: border-color .18s ease, background .18s ease;
 }
-.fpill.active { background: rgba(24,181,141,0.16); border-color: rgba(24,181,141,0.45); color: var(--accent); font-weight: 600; }
+.search-input:focus { border-color: var(--accent); background: #FFFFFF; }
+
+.filter-pills { display: flex; gap: 5px; padding: 10px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.fpill {
+  background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
+  padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all .15s ease;
+}
+.fpill:hover { border-color: var(--border-strong); color: var(--ink); }
+.fpill.active { background: var(--accent-soft); border-color: rgba(14,143,92,0.34); color: var(--accent); }
 
 .conv-list { overflow-y: auto; flex: 1; }
 .conv-item {
-  padding: 12px 14px; border-bottom: 1px solid var(--cizgi); cursor: pointer;
-  transition: background .15s ease;
+  padding: 13px 15px; border-bottom: 1px solid var(--border); cursor: pointer;
+  transition: background .16s ease;
 }
-.conv-item:hover { background: var(--gece-k); }
-.conv-item.active { background: rgba(24,181,141,0.09); border-left: 3px solid var(--accent); }
-.conv-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-.conv-name { font-size: 13.5px; font-weight: 700; color: var(--kagit); }
-.conv-time { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--kul-s); }
-.conv-prev { font-size: 12.2px; color: var(--kul-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+.conv-item:hover { background: var(--surface-soft); }
+.conv-item.active { background: rgba(14, 143, 92, 0.06); border-left: 3px solid var(--accent); }
+.conv-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+.conv-name { font-size: 13.6px; font-weight: 700; color: var(--ink); }
+.conv-time { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+.conv-prev { font-size: 12.2px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 7px; }
 .conv-tags { display: flex; gap: 5px; flex-wrap: wrap; }
 .tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 6px;
-  border: 1px solid var(--cizgi); color: var(--kul);
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+  padding: 2px 7px; border-radius: 6px; background: #F1F5F9; color: var(--body);
 }
-.tag.wa { color: #4ade80; border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.08); }
-.tag.ig { color: #f472b6; border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.08); }
-.tag.voice { color: var(--blue); border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.08); }
-.tag.web { color: var(--purple); border-color: rgba(192,132,252,0.3); background: rgba(192,132,252,0.08); }
-.tag.alert { color: var(--red); border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.12); font-weight: 700; }
-.tag.vision { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+.tag.wa { color: #059669; background: rgba(16, 185, 129, 0.12); }
+.tag.ig { color: #DB2777; background: rgba(219, 39, 119, 0.10); }
+.tag.voice { color: var(--blue); background: var(--blue-soft); }
+.tag.web { color: var(--purple); background: var(--purple-soft); }
+.tag.alert { color: var(--red); background: var(--red-soft); font-weight: 700; }
+.tag.vision { color: var(--amber); background: var(--amber-soft); }
 
 /* CHAT WINDOW */
 .chat-body {
-  flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;
-  background: radial-gradient(circle at 85% 15%, rgba(24,181,141,0.05), transparent 45%);
+  flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
 }
 .msg {
-  max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 13.3px; line-height: 1.5;
+  max-width: 84%; padding: 11px 14px; border-radius: 16px; font-size: 13.4px; line-height: 1.55;
+  animation: msgPop .22s var(--ease);
 }
-.msg.user { align-self: flex-start; background: var(--gece-k); border: 1px solid var(--cizgi); color: var(--kagit); border-bottom-left-radius: 4px; }
-.msg.ai { align-self: flex-end; background: rgba(24,181,141,0.13); border: 1px solid rgba(24,181,141,0.32); color: var(--kagit); border-bottom-right-radius: 4px; }
-.msg.human { align-self: flex-end; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.38); color: var(--kagit); border-bottom-right-radius: 4px; }
-.msg.sys { align-self: center; max-width: 96%; background: rgba(255,255,255,0.03); border: 1px dashed var(--cizgi-strong); color: var(--kul-s); font-size: 12px; text-align: center; padding: 7px 12px; }
-.msg-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--kul-s); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; }
+@keyframes msgPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg.user {
+  align-self: flex-start; background: #FFFFFF; border: 1px solid var(--border); color: var(--ink);
+  border-bottom-left-radius: 4px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+}
+.msg.ai {
+  align-self: flex-end; background: #ECFDF5; border: 1px solid rgba(16, 185, 129, 0.28); color: #064E3B;
+  border-bottom-right-radius: 4px;
+}
+.msg.human {
+  align-self: flex-end; background: #FFFBEB; border: 1px solid rgba(217, 119, 6, 0.34); color: #78350F;
+  border-bottom-right-radius: 4px;
+}
+.msg.sys {
+  align-self: center; max-width: 94%; background: #FFFFFF; border: 1px dashed var(--border-strong);
+  color: var(--muted); font-size: 11.8px; text-align: center; padding: 7px 13px; border-radius: 999px;
+}
+.msg-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.72; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; }
 .vision-card {
-  margin-top: 8px; padding: 9px 11px; border-radius: 10px;
-  background: rgba(8,9,12,0.7); border: 1px solid rgba(245,158,11,0.35);
-  font-family: 'JetBrains Mono', monospace; font-size: 11.2px; color: var(--amber);
+  margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+  background: #FFFBEB; border: 1px solid rgba(217, 119, 6, 0.30);
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B45309; font-weight: 600;
 }
 .chat-composer {
-  padding: 12px; border-top: 1px solid var(--cizgi); display: flex; gap: 8px; align-items: center;
-  background: var(--gece-k);
+  padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;
+  background: #FFFFFF;
 }
 .chat-composer input {
-  flex: 1; background: var(--gece); border: 1px solid var(--cizgi-strong); border-radius: 10px;
-  padding: 10px 12px; color: var(--kagit); font-size: 13px; font-family: inherit;
+  flex: 1; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 11px;
+  padding: 10px 13px; color: var(--ink); font-size: 13.2px; outline: none; transition: all .16s ease;
 }
-.chat-composer input:focus { outline: none; border-color: var(--accent); }
+.chat-composer input:focus { border-color: var(--accent); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(14,143,92,0.10); }
 
 /* CRM SIDE PANEL */
-.crm-body { padding: 14px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex: 1; }
-.crm-block { background: var(--gece-k); border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px; }
-.crm-block h5 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--kul-s); margin-bottom: 8px; letter-spacing: .06em; }
-.crm-kv { display: flex; justify-content: space-between; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.crm-body { padding: 15px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex: 1; }
+.crm-block { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+.crm-block h5 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); margin-bottom: 8px; letter-spacing: .06em; }
+.crm-kv { display: flex; justify-content: space-between; font-size: 12.6px; padding: 5px 0; border-bottom: 1px solid var(--border); }
 .crm-kv:last-child { border-bottom: none; }
-.crm-kv strong { color: var(--kagit); }
+.crm-kv strong { color: var(--ink); }
 .crm-actions { display: flex; flex-direction: column; gap: 7px; }
 
-/* SECONDARY VIEWS (KB, VISION, CAMPAIGNS, ANALYTICS) */
-.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.panel-card { background: var(--gece-y); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px; }
-.panel-card h3 { font-family: 'Inter Tight', sans-serif; font-size: 17px; color: var(--kagit); margin-bottom: 6px; }
-.panel-card p { font-size: 13.2px; color: var(--kul-s); margin-bottom: 14px; }
+/* SECONDARY VIEWS */
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panel-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); }
+.panel-card h3 { font-family: 'Inter Tight', sans-serif; font-size: 17.5px; color: var(--ink); margin-bottom: 6px; }
+.panel-card p { font-size: 13.3px; color: var(--muted); margin-bottom: 14px; }
 
 .kb-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 11px 12px; background: var(--gece-k); border: 1px solid var(--cizgi);
-  border-radius: 11px; margin-bottom: 8px; font-size: 13px;
+  padding: 12px 14px; background: var(--surface-soft); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 9px; font-size: 13px; transition: border-color .16s ease;
 }
-.kb-row strong { color: var(--kagit); display: block; }
-.kb-row span { font-size: 11.5px; color: var(--kul-s); }
-.kb-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.kb-row:hover { border-color: rgba(14, 143, 92, 0.30); }
+.kb-row strong { color: var(--ink); display: block; margin-bottom: 2px; }
+.kb-row span { font-size: 11.8px; color: var(--muted); }
+.kb-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .kb-form input {
-  flex: 1; min-width: 160px; background: var(--gece); border: 1px solid var(--cizgi-strong);
-  border-radius: 9px; padding: 9px 11px; color: var(--kagit); font-size: 13px; font-family: inherit;
+  flex: 1; min-width: 170px; background: #FFFFFF; border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 10px 12px; color: var(--ink); font-size: 13px; outline: none;
 }
+.kb-form input:focus { border-color: var(--accent); }
 
-.bar-row { margin-bottom: 12px; }
-.bar-head { display: flex; justify-content: space-between; font-size: 12.8px; margin-bottom: 5px; color: var(--kagit); }
-.bar-track { height: 9px; background: var(--gece-k); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); border-radius: 999px; }
+.bar-row { margin-bottom: 14px; }
+.bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+.bar-track { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #0E8F5C, #10B981); border-radius: 999px; transition: width .6s var(--ease); }
 
 .wa-report {
-  background: #0b141a; border: 1px solid rgba(24,181,141,0.35); border-radius: 14px; padding: 15px;
-  font-size: 13px; color: #e9edef; line-height: 1.6;
+  background: #ECFDF5; border: 1px solid rgba(16, 185, 129, 0.32); border-radius: 15px; padding: 16px;
+  font-size: 13.2px; color: #064E3B; line-height: 1.65;
 }
 .toast {
   position: fixed; bottom: 20px; right: 20px; z-index: 90;
-  background: var(--gece-k); border: 1px solid var(--accent); color: var(--kagit);
+  background: #0B1220; color: #FFFFFF;
   padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-  opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .22s ease;
+  box-shadow: 0 14px 32px rgba(11, 18, 32, 0.25);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .22s var(--ease);
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 1120px) {
-  .inbox-shell { grid-template-columns: 250px minmax(0, 1fr); }
+  .inbox-shell { grid-template-columns: 260px minmax(0, 1fr); }
   .crm-col { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { border-right: none; border-bottom: 1px solid var(--cizgi); padding: 12px; overflow: hidden; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 10px 12px; overflow: hidden; }
   .side-nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; max-width: 100%; }
   .side-btn { white-space: nowrap; width: auto; flex-shrink: 0; }
   .side-health { display: none; }
@@ -302,23 +369,18 @@ a { color: inherit; text-decoration: none; }
 <header class="topbar">
   <div class="brand-wrap">
     <a class="brand" href="index.html">
-      <img src="assets/operis_emblem_dark.png" alt="Operis AI">
-      Operis <span>AI</span>
+      <img src="assets/operis_emblem_light.png" alt="Operis AI">
+      operis<span>AI</span>
     </a>
-    <span class="panel-pill"><span class="dot-live"></span> YÖNETİM PANELİ v1.0 · CANLI ÖNİZLEME</span>
+    <span class="panel-pill"><span class="dot-live"></span> YÖNETİM PANELİ · CANLI ÖNİZLEME</span>
   </div>
   <div class="top-actions">
-    <a class="btn btn-ghost hide-sm" href="index.html">← Ana Sayfa</a>
-    <a class="btn btn-ghost" href="app.html" style="border-color:rgba(24,181,141,0.45); color:#18b58d;">🔐 Müşteri Girişi</a>
-    <a class="btn btn-ghost hide-sm" href="karsilastirma.html">Etkin.ai Karşılaştırma</a>
-    <a class="btn btn-primary" href="https://wa.me/905464827930?text=Merhaba%2C%20Operis%20AI%20Y%C3%B6netim%20Paneli%20canl%C4%B1%20%C3%B6nizlemesini%20inceledim.%20%C4%B0%C5%9Fletmem%20i%C3%A7in%2014%20g%C3%BCn%20%C3%BCcretsiz%20pilot%20ba%C5%9Flatmak%20istiyorum." target="_blank" rel="noopener">İşletmem İçin Panel Kur (14 Gün Pilot) →</a>
+    <a class="btn hide-sm" href="index.html">← Ana Sayfa</a>
+    <a class="btn" href="app.html" style="border-color:rgba(14,143,92,0.38); color:var(--accent);">🔐 Müşteri Girişi</a>
+    <a class="btn hide-sm" href="ofis.html">3D AI Ofisi</a>
+    <a class="btn btn-primary" href="https://wa.me/905464827930?text=Merhaba%2C%20Operis%20AI%20Y%C3%B6netim%20Paneli%20canl%C4%B1%20%C3%B6nizlemesini%20inceledim.%20%C4%B0%C5%9Fletmem%20i%C3%A7in%2014%20g%C3%BCn%20%C3%BCcretsiz%20pilot%20ba%C5%9Flatmak%20istiyorum." target="_blank" rel="noopener">14 Gün Ücretsiz Pilot →</a>
   </div>
 </header>
-
-<div class="demo-strip">
-  <div><strong>İnteraktif Patron &amp; Ekip Paneli:</strong> Konuşmalara tıklayın, <strong>“👤 Konuşmayı Devral”</strong> ile AI’yı duraklatıp yanıt yazın veya Bilgi Bankası / Vision AI sekmelerini deneyin.</div>
-  <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent);">WhatsApp Cloud API · Instagram DM · Sesli Hat · Web Chat</div>
-</div>
 
 <div class="workspace">
   <aside class="sidebar">
@@ -373,7 +435,10 @@ a { color: inherit; text-decoration: none; }
         <div class="box">
           <div class="box-head">
             <span class="box-title">Tüm Kanallar</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent);">CANLI AKIŞ</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--accent); font-weight:700;">CANLI AKIŞ</span>
+          </div>
+          <div class="search-wrap">
+            <input class="search-input" id="convSearch" type="text" placeholder="Müşteri veya mesaj ara..." oninput="renderConvList()">
           </div>
           <div class="filter-pills" id="channelFilters">
             <button type="button" class="fpill active" data-filter="all">Tümü (5)</button>
@@ -389,11 +454,9 @@ a { color: inherit; text-decoration: none; }
           <div class="box-head">
             <div>
               <div class="box-title" id="chatTitle">Selin Kaya</div>
-              <div style="font-size:11.5px; color:var(--kul-s);" id="chatSub">WhatsApp · Otel Rezervasyon · AI Aktif</div>
+              <div style="font-size:11.8px; color:var(--muted);" id="chatSub">WhatsApp · Otel Rezervasyon · AI Aktif</div>
             </div>
-            <div style="display:flex; gap:7px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-warn btn-sm" id="takeoverBtn" onclick="toggleTakeover()">👤 Konuşmayı Devral</button>
-            </div>
+            <button type="button" class="btn btn-warn btn-sm" id="takeoverBtn" onclick="toggleTakeover()">👤 Konuşmayı Devral</button>
           </div>
           <div class="chat-body" id="chatBody"></div>
           <form class="chat-composer" onsubmit="sendAgentMsg(event)">
@@ -416,7 +479,7 @@ a { color: inherit; text-decoration: none; }
       <div class="card-grid">
         <div class="panel-card">
           <h3>🧾 IBAN Dekont OCR Doğrulaması</h3>
-          <p>Müşterinin WhatsApp’tan gönderdiği banka dekontunu saniyeler içinde okur; tutar, IBAN son 4 hane ve alıcı adını doğrulayıp ön rezervasyonu kilitler.</p>
+          <p>Müşterinin WhatsApp’tan gönderdiği banka dekontunu saniyeler içinde okur; tutar, IBAN ve alıcı adını doğrulayıp ön rezervasyonu kilitler.</p>
           <div class="kb-row">
             <div><strong>Selin Kaya · Otel Kapora Dekontu</strong><span>Garanti BBVA · ₺14.400,00 · Alıcı eşleşti (%99,4 güven)</span></div>
             <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Dekont onaylandı ve misafire WhatsApp onay fişi iletildi.')">✓ Onayla</button>
@@ -430,11 +493,11 @@ a { color: inherit; text-decoration: none; }
           <h3>📸 Ürün, Beden &amp; Hasar Fotoğraf Analizi</h3>
           <p>Müşteri katalog aramak yerine fotoğraf atar; Vision AI stoktaki en yakın ürünü, bedeni veya servis ön işlem kalemini eşleştirir.</p>
           <div class="kb-row">
-            <div><strong>Instagram DM · Bej Keten Gömlek Fotoğrafı</strong><span>Stok eşleşmesi: SKU-4092 · M ve L beden mevcut · Fiyat: ₺1.290</span></div>
+            <div><strong>Instagram DM · Bej Keten Gömlek Fotoğrafı</strong><span>Stok eşleşmesi: SKU-4092 · M ve L beden mevcut · ₺1.290</span></div>
             <span class="tag vision">OTONOM SATIŞ</span>
           </div>
           <div class="kb-row">
-            <div><strong>Web Chat · Ön Tampon Çizik Fotoğrafı</strong><span>Oto Servis Ön Analiz: Lokal boya + pasta cila tahmini · Randevu #RND-482</span></div>
+            <div><strong>Web Chat · Ön Tampon Çizik Fotoğrafı</strong><span>Oto Servis Ön Analiz: Lokal boya + pasta cila · #RND-482</span></div>
             <span class="tag web">USTA ONAYINDA</span>
           </div>
         </div>
@@ -445,7 +508,7 @@ a { color: inherit; text-decoration: none; }
     <section class="view" id="view-kb">
       <div class="panel-card">
         <h3>🧠 Sıfır Halüsinasyon Bilgi Bankası &amp; Fiyat Kilidi</h3>
-        <p>AI yalnızca burada onayladığınız fiyat, stok ve kurallarla konuşur. Yeni bir kural veya fiyat eklediğinizde tüm kanallara (WhatsApp, IG, Web, Sesli Hat) anında yansır.</p>
+        <p>AI yalnızca burada onayladığınız fiyat, stok ve kurallarla konuşur. Yeni bir kural eklediğinizde tüm kanallara anında yansır.</p>
         <div id="kbList"></div>
         <form class="kb-form" onsubmit="addKbItem(event)">
           <input id="kbTitle" type="text" placeholder="Örn: Hafta Sonu Havale İndirimi" required>
@@ -472,7 +535,7 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div class="panel-card">
           <h3>⭐ Google 5★ Yorum Kalkanı</h3>
-          <p>Hizmet sonrası müşteriye memnuniyet sorar: 5 yıldız olanı Google Yorum linkine, şikayeti olanı doğrudan patronun WhatsApp hattına yönlendirir.</p>
+          <p>Hizmet sonrası müşteriye memnuniyet sorar: 5 yıldız olanı Google’a, şikayeti olanı doğrudan patrona yönlendirir.</p>
           <div class="kb-row">
             <div><strong>Son 7 Gün Korunan Olumsuz Yorum</strong><span>4 şikayet Google’a düşmeden yöneticiye aktarıldı</span></div>
             <span class="tag wa">AKTİF</span>
@@ -514,16 +577,8 @@ a { color: inherit; text-decoration: none; }
 <script>
 const CONVERSATIONS = [
   {
-    id: "c1",
-    name: "Selin Kaya",
-    sector: "Otel · Direkt Rezervasyon",
-    channel: "wa",
-    channelLabel: "WhatsApp",
-    time: "23:42",
-    value: "₺14.400",
-    code: "#OTL-892",
-    status: "Kapora Doğrulandı",
-    aiActive: true,
+    id: "c1", name: "Selin Kaya", sector: "Otel · Direkt Rezervasyon", channel: "wa", channelLabel: "WhatsApp",
+    time: "23:42", value: "₺14.400", code: "#OTL-892", status: "Kapora Doğrulandı", aiActive: true,
     tags: [{ text: "WhatsApp", cls: "wa" }, { text: "Vision OCR", cls: "vision" }],
     preview: "Dekontu gönderdim, ön rezervasyon tamam mı?",
     messages: [
@@ -534,16 +589,8 @@ const CONVERSATIONS = [
     ]
   },
   {
-    id: "c2",
-    name: "Mert Demir",
-    sector: "E-Ticaret · Vision Satış",
-    channel: "ig",
-    channelLabel: "Instagram DM",
-    time: "22:18",
-    value: "₺2.150",
-    code: "#ETC-341",
-    status: "Havale ile Kapandı",
-    aiActive: true,
+    id: "c2", name: "Mert Demir", sector: "E-Ticaret · Vision Satış", channel: "ig", channelLabel: "Instagram DM",
+    time: "22:18", value: "₺2.150", code: "#ETC-341", status: "Havale ile Kapandı", aiActive: true,
     tags: [{ text: "Instagram DM", cls: "ig" }, { text: "Vision AI", cls: "vision" }],
     preview: "Bu fotoğrafını attığım gömleğin M bedeni var mı?",
     messages: [
@@ -553,16 +600,8 @@ const CONVERSATIONS = [
     ]
   },
   {
-    id: "c3",
-    name: "Ayşe Yılmaz",
-    sector: "Diş Kliniği · Acil Triyaj",
-    channel: "wa",
-    channelLabel: "WhatsApp",
-    time: "21:55",
-    value: "Acil Randevu",
-    code: "#ACL-104",
-    status: "Hekime Eskale Edildi",
-    aiActive: false,
+    id: "c3", name: "Ayşe Yılmaz", sector: "Diş Kliniği · Acil Triyaj", channel: "wa", channelLabel: "WhatsApp",
+    time: "21:55", value: "Acil Randevu", code: "#ACL-104", status: "Hekime Eskale Edildi", aiActive: false,
     tags: [{ text: "WhatsApp", cls: "wa" }, { text: "#ACL ACİL", cls: "alert" }],
     preview: "Şiddetli zonklama ve yüzümde şişlik başladı...",
     messages: [
@@ -572,16 +611,8 @@ const CONVERSATIONS = [
     ]
   },
   {
-    id: "c4",
-    name: "Hans Weber",
-    sector: "Sesli Telefon AI (Almanca)",
-    channel: "voice",
-    channelLabel: "Sesli Hat AI",
-    time: "02:15",
-    value: "€680",
-    code: "#SES-209",
-    status: "WA Takibi Gönderildi",
-    aiActive: true,
+    id: "c4", name: "Hans Weber", sector: "Sesli Telefon AI (Almanca)", channel: "voice", channelLabel: "Sesli Hat AI",
+    time: "02:15", value: "€680", code: "#SES-209", status: "WA Takibi Gönderildi", aiActive: true,
     tags: [{ text: "Sesli AI", cls: "voice" }],
     preview: "Guten Abend, haben Sie im Juli noch Suiten frei?",
     messages: [
@@ -591,21 +622,13 @@ const CONVERSATIONS = [
     ]
   },
   {
-    id: "c5",
-    name: "Burak Arslan",
-    sector: "Oto Servis · Hasar Analizi",
-    channel: "web",
-    channelLabel: "Web Chat",
-    time: "19:30",
-    value: "₺8.500",
-    code: "#RND-482",
-    status: "Randevu Alındı",
-    aiActive: true,
+    id: "c5", name: "Burak Arslan", sector: "Oto Servis · Hasar Analizi", channel: "web", channelLabel: "Web Chat",
+    time: "19:30", value: "₺8.500", code: "#RND-482", status: "Randevu Alındı", aiActive: true,
     tags: [{ text: "Web Chat", cls: "web" }, { text: "Vision AI", cls: "vision" }],
     preview: "Ön tampondaki çizik için yarın 11:00 uygun mu?",
     messages: [
       { role: "user", time: "19:28", text: "Merhaba, aracımın ön tamponunda sürtme var, fotoğrafını yükledim. Tahmini işlem ve yarın için saat alabilir miyim?", vision: "📸 VISION AI HASAR ÖN ANALİZ: Sağ ön tampon yüzeysel sürtme · Önerilen: Lokal boya + pasta cila (1 gün)" },
-      { role: "ai", time: "19:28", text: "Fotoğrafı inceledim Burak Bey. Sağ ön tampon için lokal boya + pasta cila işlemi ortalama 1 iş günü sürüyor (kesin fiyat usta kontrolü sonrası netleşir). Yarın 11:00 için #RND-482 randevunuzu oluşturayım mı?" },
+      { role: "ai", time: "19:28", text: "Fotoğrafı inceledim Burak Bey. Sağ ön tampon için lokal boya + pasta cila işlemi ortalama 1 iş günü sürüyor. Yarın 11:00 için #RND-482 randevunuzu oluşturayım mı?" },
       { role: "user", time: "19:30", text: "Evet, yarın 11:00’de geliyorum." }
     ]
   }
@@ -630,8 +653,13 @@ function showToast(msg) {
 }
 
 function renderConvList() {
+  const q = (document.getElementById("convSearch")?.value || "").trim().toLowerCase();
   const list = document.getElementById("convList");
-  const filtered = activeFilter === "all" ? CONVERSATIONS : CONVERSATIONS.filter(c => c.channel === activeFilter);
+  const filtered = CONVERSATIONS.filter(c => {
+    const chOk = activeFilter === "all" || c.channel === activeFilter;
+    const qOk = !q || c.name.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q) || c.sector.toLowerCase().includes(q);
+    return chOk && qOk;
+  });
   list.innerHTML = filtered.map(c => `
     <div class="conv-item ${c.id === activeId ? "active" : ""}" onclick="selectConv('${c.id}')">
       <div class="conv-top">
@@ -688,19 +716,15 @@ function renderChat() {
     <div class="crm-block">
       <h5>HIZLI AKSİYONLAR</h5>
       <div class="crm-actions">
-        <button type="button" class="btn btn-primary btn-sm" onclick="quickAction('Ödeme / randevu onaylandı ve müşteriye özet gönderildi.')">✓ Onayla &amp; Kilitle</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="quickAction('Müşteri kartı CRM ve WhatsApp Patron Hattı’na iletildi.')">↗ Uzmana / Patrona İlet</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="quickAction('Google 5★ memnuniyet akışı kuyruğa eklendi.')">⭐ 5★ Yorum Akışı Başlat</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Ödeme / randevu onaylandı ve müşteriye özet gönderildi.')">✓ Onayla &amp; Kilitle</button>
+        <button type="button" class="btn btn-sm" onclick="showToast('Müşteri kartı CRM ve WhatsApp Patron Hattı’na iletildi.')">↗ Uzmana / Patrona İlet</button>
+        <button type="button" class="btn btn-sm" onclick="showToast('Google 5★ memnuniyet akışı kuyruğa eklendi.')">⭐ 5★ Yorum Akışı Başlat</button>
       </div>
     </div>
   `;
 }
 
-function selectConv(id) {
-  activeId = id;
-  renderConvList();
-  renderChat();
-}
+function selectConv(id) { activeId = id; renderConvList(); renderChat(); }
 
 function toggleTakeover() {
   const c = CONVERSATIONS.find(x => x.id === activeId);
@@ -712,8 +736,7 @@ function toggleTakeover() {
       ? "🤖 Yapay Zekâ tekrar devreye alındı. Yeni müşteri mesajları otomatik yanıtlanacak."
       : "👤 Personel konuşmayı devraldı. Yapay Zekâ bu sohbette otomatik olarak duraklatıldı."
   });
-  renderConvList();
-  renderChat();
+  renderConvList(); renderChat();
   showToast(c.aiActive ? "Konuşma AI’ya devredildi." : "AI duraklatıldı — artık personel olarak yazabilirsiniz.");
 }
 
@@ -728,17 +751,10 @@ function sendAgentMsg(e) {
     c.messages.push({ role: "sys", text: "👤 Personel mesaj gönderdi — AI otomatik duraklatıldı." });
   }
   const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  c.messages.push({ role: "human", time: `${hh}:${mm}`, text: val });
+  c.messages.push({ role: "human", time: `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`, text: val });
   c.preview = val;
   inp.value = "";
-  renderConvList();
-  renderChat();
-}
-
-function quickAction(msg) {
-  showToast(msg);
+  renderConvList(); renderChat();
 }
 
 function renderKb() {
@@ -753,23 +769,20 @@ function renderKb() {
 
 function addKbItem(e) {
   e.preventDefault();
-  const t = document.getElementById("kbTitle");
-  const v = document.getElementById("kbVal");
+  const t = document.getElementById("kbTitle"), v = document.getElementById("kbVal");
   if (!t.value.trim() || !v.value.trim()) return;
   KB_ITEMS.unshift({ title: t.value.trim(), val: v.value.trim() });
-  t.value = "";
-  v.value = "";
+  t.value = ""; v.value = "";
   renderKb();
-  showToast("Yeni kural tüm kanallara (WhatsApp, IG, Web, Sesli Hat) anında senkronize edildi.");
+  showToast("Yeni kural tüm kanallara anında senkronize edildi.");
 }
 
 document.querySelectorAll("#sideNav .side-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#sideNav .side-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    const target = btn.getAttribute("data-view");
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    document.getElementById("view-" + target).classList.add("active");
+    document.getElementById("view-" + btn.getAttribute("data-view")).classList.add("active");
   });
 });
 
@@ -782,9 +795,7 @@ document.querySelectorAll("#channelFilters .fpill").forEach(pill => {
   });
 });
 
-renderConvList();
-renderChat();
-renderKb();
+renderConvList(); renderChat(); renderKb();
 </script>
 </body>
 </html>
