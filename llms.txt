@@ -10,6 +10,7 @@
 
 ## Canlı Sayfalar ve Demolar
 - [Ana Sayfa & Canlı Sohbet/Sesli AI Stüdyosu](https://operisai.com.tr/): 3D interaktif amblem, 5 sektörlü canlı WhatsApp simülatörü, tarayıcıdan canlı Sesli AI & Devralma (Barge-in) demosu, Vision AI vaka senaryoları ve ROI hesaplayıcı.
+- [Operis AI 3D Yapay Zeka Ofisi (Canlı Gezinti)](https://operisai.com.tr/ofis.html): 7/24 çalışan 6 uzman yapay zeka çalışanımızı modern cam-ahşap 3D ofis ortamında 360° gezme, gündüz/gece modu ve masalarına odaklanıp 14 gün ücretsiz deneme sayfası.
 - [Operis AI Müşteri Yönetim Paneli (Canlı Önizleme)](https://operisai.com.tr/panel.html): WhatsApp, Instagram DM, Web Chat ve Sesli Telefon AI görüşmelerini tek ekranda yöneten, tek tıkla insan devralma, Vision AI dekont/ürün analizi, canlı bilgi bankası ve sabah 09:00 patron raporu sunan interaktif panel.
 - [Resmi Tanıtım & Kurulum Videosu (03:34)](https://operisai.com.tr/tanitim.html): 4 adımlı anahtar teslim kurulumu ve 10 canlı gelir/otopilot modülünü gerçek ekranlarla anlatan video sunumu ve bölüm rehberi.
 - [60 Saniyelik Gelir Kaçağı & AI Hazırlık Testi](https://operisai.com.tr/kayip-testi.html): 5 soruda işletmenin geç yanıt ve gece mesajlarından kaynaklı aylık tahmini gelir kaybını, AI Hazırlık Skorunu (0-100) ve sektöre özel 3 kurtarma adımını hesaplayan ücretsiz araç.

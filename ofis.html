@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operis AI 3D Yapay Zeka Ofisi — 7/24 Çalışan Dijital Ekibimiz</title>
+<meta name="description" content="Operis AI 3D Yapay Zeka Ofisi: Otel, e-ticaret, klinik, emlak, restoran ve patron raporu için 7/24 çalışan 6 uzman yapay zeka çalışanımızı gerçekçi 3D ofis ortamında canlı inceleyin.">
+<link rel="canonical" href="https://operisai.com.tr/ofis.html">
+<meta property="og:title" content="Operis AI 3D Yapay Zeka Ofisi — Canlı Gezinti">
+<meta property="og:description" content="7/24 çalışan 6 uzman yapay zeka çalışanımızı modern 3D ofis ortamında canlı izleyin, masalarına odaklanın ve işletmeniz için 14 gün ücretsiz deneyin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://operisai.com.tr/ofis.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<style>
+:root {
+  --ink: #0B1220;
+  --muted: #475569;
+  --accent: #0E8F5C;
+  --accent-bright: #10B981;
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(15, 23, 42, 0.11);
+  --shadow: 0 18px 44px -16px rgba(11, 18, 32, 0.22);
+}
+body.night {
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --glass: rgba(11, 16, 26, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.6);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: #EDF2F7;
+  color: var(--ink);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+body.night { background: #090D16; }
+
+#canvasWrap {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  cursor: grab;
+}
+#canvasWrap:active { cursor: grabbing; }
+
+/* 3D PROJECTED FLOATING LABELS */
+#labelsLayer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden;
+}
+.agent-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 24px -10px rgba(11, 18, 32, 0.28);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+  white-space: nowrap;
+}
+.agent-tag:hover, .agent-tag.active {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), 0 14px 28px -10px rgba(14, 143, 92, 0.35);
+}
+.agent-tag-top {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Inter Tight', sans-serif; font-size: 12px; font-weight: 700; color: var(--ink);
+}
+.agent-tag-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+.agent-tag-task {
+  font-family: 'JetBrains Mono', monospace; font-size: 9.8px; color: var(--accent);
+  margin-top: 2px;
+}
+body.night .agent-tag-task { color: #5EEAD4; }
+
+/* TOP GLASS BAR */
+.topbar {
+  position: fixed; top: 14px; left: 16px; right: 16px; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.topbar-group {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font-family: 'Inter Tight', sans-serif; font-size: 17px; font-weight: 800; color: var(--ink);
+  padding-right: 6px;
+}
+.brand img { width: 24px; height: 24px; object-fit: contain; }
+.brand span { color: var(--accent); }
+body.night .brand span { color: #34D399; }
+.live-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+  color: var(--accent); background: rgba(14, 143, 92, 0.11);
+  border: 1px solid rgba(14, 143, 92, 0.25); padding: 4px 9px; border-radius: 999px;
+}
+body.night .live-badge { color: #5EEAD4; }
+.live-badge i { width: 6px; height: 6px; border-radius: 50%; background: #10B981; animation: pulse 1.6s infinite; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
+  70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--glass-border); background: transparent; color: var(--ink);
+  text-decoration: none; cursor: pointer; font-family: inherit; transition: all .18s ease;
+}
+.btn:hover { border-color: var(--accent-bright); color: var(--accent); }
+body.night .btn:hover { color: #5EEAD4; }
+.btn.active-btn { background: rgba(14,143,92,0.14); border-color: var(--accent); color: var(--accent); }
+body.night .btn.active-btn { color: #5EEAD4; }
+.btn-primary {
+  background: linear-gradient(135deg, #10B981, #0E8F5C); color: #FFFFFF !important;
+  border-color: transparent; font-weight: 700;
+  box-shadow: 0 8px 20px rgba(14, 143, 92, 0.28);
+}
+.btn-primary:hover { filter: brightness(1.06); }
+
+/* LEFT STAFF ROSTER */
+.roster-dock {
+  position: fixed; left: 16px; top: 82px; z-index: 35; width: 228px;
+  background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px; padding: 12px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.dock-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em;
+  color: var(--muted); padding: 2px 6px 4px; display: flex; justify-content: space-between;
+}
+.staff-btn {
+  width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+  border-radius: 11px; padding: 8px 9px; cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; gap: 9px; transition: all .16s ease;
+}
+.staff-btn:hover { background: rgba(14,143,92,0.08); }
+.staff-btn.active {
+  background: rgba(14,143,92,0.13); border-color: rgba(16,185,129,0.42);
+}
+.staff-ava {
+  width: 30px; height: 30px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter Tight', sans-serif; font-size: 11.5px; font-weight: 800; color: #FFFFFF;
+  flex-shrink: 0;
+}
+.staff-name { font-size: 12.8px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.staff-role { font-size: 10.8px; color: var(--muted); }
+
+/* RIGHT INSPECTOR CARD */
+.inspector {
+  position: fixed; right: 16px; top: 82px; z-index: 35; width: 310px;
+  background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 13px;
+}
+.insp-head { display: flex; align-items: center; gap: 11px; }
+.insp-ava {
+  width: 44px; height: 44px; border-radius: 13px; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter Tight', sans-serif; font-size: 16px; font-weight: 800; flex-shrink: 0;
+}
+.insp-name { font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+.insp-role { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+body.night .insp-role { color: #5EEAD4; }
+.insp-live {
+  background: rgba(14,143,92,0.10); border: 1px solid rgba(16,185,129,0.28);
+  border-radius: 11px; padding: 8px 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.8px; color: var(--ink);
+}
+.insp-desc { font-size: 12.8px; color: var(--muted); line-height: 1.55; }
+.insp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.3px; color: var(--ink); }
+.insp-list li { display: flex; gap: 7px; }
+.insp-list li span { color: var(--accent-bright); font-weight: 800; }
+.insp-kpis {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  padding: 9px; border-radius: 12px; background: rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--glass-border);
+}
+body.night .insp-kpis { background: rgba(255,255,255,0.04); }
+.insp-kpis strong { display: block; font-family: 'Inter Tight', sans-serif; font-size: 14.5px; color: var(--ink); }
+.insp-kpis span { font-size: 10px; color: var(--muted); }
+
+/* BOTTOM HINT BAR */
+.bottom-bar {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 35;
+  background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px; padding: 8px 16px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 14px; font-size: 11.8px; color: var(--muted);
+  white-space: nowrap;
+}
+.bottom-bar strong { color: var(--ink); }
+
+@media (max-width: 920px) {
+  .roster-dock { display: none; }
+  .inspector {
+    top: auto; bottom: 12px; left: 12px; right: 12px; width: auto;
+    padding: 14px; gap: 9px;
+  }
+  .insp-list, .bottom-bar, .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="canvasWrap"></div>
+<div id="labelsLayer"></div>
+
+<header class="topbar">
+  <div class="topbar-group">
+    <a class="brand" href="index.html">
+      <img id="brandLogo" src="assets/operis_emblem_light.png" alt="Operis AI">
+      operis<span>AI</span>
+    </a>
+    <span class="live-badge"><i></i> 3D AI OFİSİ · 6 UZMAN AKTİF</span>
+  </div>
+  <div class="topbar-group">
+    <a class="btn hide-sm" href="index.html">← Ana Sayfa</a>
+    <a class="btn hide-sm" href="panel.html">Yönetim Paneli</a>
+    <button type="button" class="btn" id="overviewBtn" onclick="focusOverview()">🏢 Genel Bakış</button>
+    <button type="button" class="btn active-btn" id="orbitBtn" onclick="toggleAutoOrbit()">🎥 Otomatik Tur</button>
+    <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Gece Modu</button>
+    <a class="btn btn-primary" href="https://wa.me/905464827930?text=Merhaba%2C%20Operis%20AI%203D%20Yapay%20Zeka%20Ofisi%20sayfas%C4%B1n%C4%B1%20gezdim.%2014%20g%C3%BCn%20%C3%BCcretsiz%20pilot%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">14 Gün Ücretsiz Pilot →</a>
+  </div>
+</header>
+
+<aside class="roster-dock" id="rosterDock"></aside>
+<aside class="inspector" id="inspectorCard"></aside>
+
+<div class="bottom-bar">
+  <span><strong>Sürükle:</strong> 360° Döndür</span>
+  <span>•</span>
+  <span><strong>Tekerlek:</strong> Yakınlaştır</span>
+  <span>•</span>
+  <span><strong>Tıkla:</strong> Çalışanın Masasına Odaklan</span>
+</div>
+
+<script>
+const STAFF = [
+  {
+    id: "selin", init: "SL", name: "Selin AI", role: "Otel Resepsiyon Uzmanı",
+    color: "#0E8F5C", hex: 0x0E8F5C, pos: [-5.6, 0, -3.2], facing: 0,
+    liveTask: "✓ #OTL-892 IBAN Dekontu Doğrulandı (₺14.400)",
+    desc: "Gece 03:00’te bile 4+ dilde oda müsaitliği ve fotoğraf paylaşır, Booking fiyatını kırıp %0 komisyonla direkt rezervasyon kapatır.",
+    tasks: ["Vision OCR ile IBAN kapora dekontu doğrular", "Booking/ETS fiyat itirazında direkt indirim sunar", "KBS ön kayıt ve sabah 09:00 raporu üretir"],
+    kpis: [{ v: "1,8 sn", l: "İlk Yanıt" }, { v: "%0", l: "Komisyon" }, { v: "4+ Dil", l: "Akıcılık" }],
+    demo: "otel.html", demoLabel: "Otel AI Demosunu Aç →"
+  },
+  {
+    id: "ece", init: "EC", name: "Ece AI", role: "E-Ticaret & Vision Satışçı",
+    color: "#2563EB", hex: 0x2563EB, pos: [0.0, 0, -3.2], facing: 0,
+    liveTask: "📸 Fotoğraftan SKU-4092 Eşleştirildi · %5 Havale",
+    desc: "Instagram DM ve WhatsApp’tan gelen ürün fotoğraflarını Vision AI ile tanır, stoktaki bedeni önerir ve havale indirimiyle siparişi kapatır.",
+    tasks: ["Fotoğraftan ürün & beden eşleştirme", "Shopify / ikas / Ticimax anlık kargo & stok", "Terk edilen sepet ve sohbet geri kazanımı"],
+    kpis: [{ v: "7/24", l: "DM & WA" }, { v: "Vision", l: "Görsel AI" }, { v: "%5", l: "Havale Kapanış" }],
+    demo: "eticaret.html", demoLabel: "E-Ticaret Demosunu Aç →"
+  },
+  {
+    id: "can", init: "CN", name: "Can AI", role: "Klinik & Acil Triyaj Asistanı",
+    color: "#DC2626", hex: 0xDC2626, pos: [5.6, 0, -3.2], facing: 0,
+    liveTask: "⚡ #ACL-104 Acil Ağrı · Hekime Eskale Edildi",
+    desc: "Diş, estetik ve veteriner kliniklerinde standart randevuları kilitler; acil semptom veya hekim görüşü gerektiren anlarda konuşmayı anında devreder.",
+    tasks: ["Sıfır tıbbi halüsinasyon veri kilidi", "#ACL acil bayrakla anında hekim devri", "Otomatik randevu teyit & hatırlatma"],
+    kpis: [{ v: "#ACL", l: "Acil Triyaj" }, { v: "1 Tık", l: "Hekim Devri" }, { v: "%100", l: "Onaylı Veri" }],
+    demo: "randevu.html", demoLabel: "Klinik Demosunu Aç →"
+  },
+  {
+    id: "kerem", init: "KR", name: "Kerem AI", role: "Sesli Telefon & Emlak Uzmanı",
+    color: "#7C3AED", hex: 0x7C3AED, pos: [-5.6, 0, 3.0], facing: Math.PI,
+    liveTask: "📞 Gelen Arama Yanıtlandı · #EML-214 Bütçe OK",
+    desc: "Gelen telefon aramalarını sıcak nöral insan sesiyle karşılar; bütçe/kredi ön elemesi yapıp sıcak alıcıyı tek tık Barge-in ile danışmana bağlar.",
+    tasks: ["Canlı telefon aramasında Barge-in devralma", "Bütçe, kredi ve bölge ön elemesi (#EML)", "Arama sonrası otomatik WhatsApp konum/ilan"],
+    kpis: [{ v: "Sesli", l: "Nöral Hat" }, { v: "1 Tık", l: "Barge-in" }, { v: "#EML", l: "Sıcak CRM" }],
+    demo: "emlak.html", demoLabel: "Emlak Demosunu Aç →"
+  },
+  {
+    id: "burak", init: "BR", name: "Burak AI", role: "Restoran & 80mm POS Uzmanı",
+    color: "#D97706", hex: 0xD97706, pos: [0.0, 0, 3.0], facing: Math.PI,
+    liveTask: "🧾 80mm Termal Mutfak Fişi Otomatik Yazdırıldı",
+    desc: "WhatsApp’tan yazılı veya sesli yemek siparişini %0 komisyonla alır, adres hafızasıyla onaylar ve kasadaki 80mm yazıcıdan mutfak fişini çıkarır.",
+    tasks: ["Komisyonsuz direkt WhatsApp sipariş", "Whisper ile sesli sipariş anlama", "80mm ESC/POS termal mutfak fişi basımı"],
+    kpis: [{ v: "%0", l: "Komisyon" }, { v: "80mm", l: "Mutfak Fişi" }, { v: "Sesli", l: "Sipariş" }],
+    demo: "bandirmapilavcisi.html", demoLabel: "Restoran Demosunu Aç →"
+  },
+  {
+    id: "kaan", init: "KN", name: "Kaan AI", role: "Patron Rapor & Yorum Kalkanı",
+    color: "#0284C7", hex: 0x0284C7, pos: [5.6, 0, 3.0], facing: Math.PI,
+    liveTask: "📊 09:00 Patron Kâr Özeti WhatsApp’a İletildi",
+    desc: "Tüm 6 çalışanın günlük ciro, çözüm oranı ve müşteri memnuniyeti verilerini toplar; her sabah 09:00’da patrona WhatsApp özeti sunar.",
+    tasks: ["Sabah 09:00 otomatik patron kâr özeti", "Google 5★ Kötü Yorum Kalkanı", "Operis Yönetim Paneli canlı KPI akışı"],
+    kpis: [{ v: "09:00", l: "Günlük Özet" }, { v: "5★", l: "Kalkan" }, { v: "Panel", l: "Canlı KPI" }],
+    demo: "panel.html", demoLabel: "Yönetim Panelini Aç →"
+  }
+];
+
+let selectedIdx = 0;
+let autoOrbit = true;
+let isNight = false;
+let scene, camera, renderer, hemiLight, dirLight, warmLights = [];
+let agentGroups = [], dataPackets = [], coreMesh = null, ringMesh = null;
+let camYaw = 0.56, camPitch = 0.54, camDist = 19.5;
+let targetYaw = 0.56, targetPitch = 0.54, targetDist = 19.5;
+let lookAtCur = new THREE.Vector3(0, 0.9, 0);
+let lookAtDes = new THREE.Vector3(0, 0.9, 0);
+let dragging = false, dragX = 0, dragY = 0;
+
+function makeWoodTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#E8DFD1";
+  ctx.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 32) {
+    ctx.fillStyle = y % 64 === 0 ? "#E3D8C8" : "#ECE4D7";
+    ctx.fillRect(0, y, 512, 31);
+    ctx.fillStyle = "rgba(120, 95, 68, 0.08)";
+    ctx.fillRect(0, y + 31, 512, 1);
+    for (let x = 0; x < 512; x += 128) {
+      ctx.fillRect(x + ((y / 32) % 2) * 64, y, 1, 32);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(5, 4);
+  return tex;
+}
+
+function makeScreenTexture(accent, title, stat) {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 144;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#0B1220";
+  ctx.fillRect(0, 0, 256, 144);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, 256, 22);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 11px sans-serif";
+  ctx.fillText(title, 10, 15);
+  ctx.fillStyle = "#1E293B";
+  ctx.fillRect(12, 34, 108, 42);
+  ctx.fillRect(130, 34, 114, 42);
+  ctx.fillStyle = "#5EEAD4";
+  ctx.font = "bold 15px monospace";
+  ctx.fillText(stat, 18, 60);
+  for (let i = 0; i < 6; i++) {
+    ctx.fillStyle = i % 2 === 0 ? accent : "#334155";
+    const h = 14 + ((i * 19) % 34);
+    ctx.fillRect(16 + i * 36, 130 - h, 22, h);
+  }
+  return new THREE.CanvasTexture(c);
+}
+
+function makeWallSign() {
+  const c = document.createElement("canvas");
+  c.width = 1024; c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#0B1220";
+  ctx.fillRect(0, 0, 1024, 256);
+  ctx.strokeStyle = "#10B981";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(10, 10, 1004, 236);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "800 74px sans-serif";
+  ctx.fillText("operis", 190, 138);
+  ctx.fillStyle = "#10B981";
+  ctx.fillText("AI", 440, 138);
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "600 28px monospace";
+  ctx.fillText("7/24 OTONOM OPERASYON MERKEZİ · İZMİR HQ", 192, 188);
+  // Emblem circle
+  ctx.strokeStyle = "#FFFFFF";
+  ctx.lineWidth = 14;
+  ctx.beginPath();
+  ctx.arc(110, 128, 46, 0.35, Math.PI * 1.82);
+  ctx.stroke();
+  ctx.fillStyle = "#10B981";
+  ctx.beginPath();
+  ctx.arc(146, 94, 15, 0, Math.PI * 2);
+  ctx.fill();
+  return new THREE.CanvasTexture(c);
+}
+
+function buildPlant(x, z) {
+  const g = new THREE.Group();
+  const pot = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.24, 0.56, 16),
+    new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.45 })
+  );
+  pot.position.y = 0.28; pot.castShadow = true; pot.receiveShadow = true;
+  g.add(pot);
+  const soil = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.28, 0.28, 0.05, 14),
+    new THREE.MeshStandardMaterial({ color: 0x3F2E21, roughness: 0.9 })
+  );
+  soil.position.y = 0.55; g.add(soil);
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.6 });
+  const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x16A34A, roughness: 0.55 });
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2;
+    const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.26 + (i % 2) * 0.06, 0), i % 2 ? leafMat : leafMat2);
+    leaf.position.set(Math.cos(a) * 0.18, 0.85 + (i % 3) * 0.18, Math.sin(a) * 0.18);
+    leaf.scale.set(1, 1.35, 0.7);
+    leaf.castShadow = true;
+    g.add(leaf);
+  }
+  g.position.set(x, 0, z);
+  return g;
+}
+
+function buildWorkstation(staff, idx) {
+  const g = new THREE.Group();
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0xDFCBB2, roughness: 0.55 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.5, roughness: 0.35 });
+
+  // Desk top
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.09, 1.3), woodMat);
+  top.position.y = 0.76; top.castShadow = true; top.receiveShadow = true;
+  g.add(top);
+
+  // Desk legs
+  [[-1.22, -0.54], [1.22, -0.54], [-1.22, 0.54], [1.22, 0.54]].forEach(([lx, lz]) => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.75, 0.07), metalMat);
+    leg.position.set(lx, 0.375, lz); leg.castShadow = true;
+    g.add(leg);
+  });
+
+  // Dual curved monitors
+  const scrTex = makeScreenTexture(staff.color, staff.name, staff.kpis[0].v);
+  const scrMat = new THREE.MeshBasicMaterial({ map: scrTex });
+  [-0.52, 0.52].forEach((mx, mIdx) => {
+    const mon = new THREE.Group();
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.56, 0.045), metalMat);
+    frame.castShadow = true;
+    mon.add(frame);
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.89, 0.50), scrMat);
+    panel.position.z = 0.025;
+    mon.add(panel);
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.08), metalMat);
+    stand.position.set(0, -0.36, -0.02);
+    mon.add(stand);
+    mon.position.set(mx, 1.24, -0.32);
+    mon.rotation.y = mIdx === 0 ? 0.16 : -0.16;
+    g.add(mon);
+  });
+
+  // Keyboard & mouse
+  const kb = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.025, 0.20), metalMat);
+  kb.position.set(0, 0.815, 0.14); g.add(kb);
+
+  // Desk lamp (glows warmly in night mode)
+  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.04, 14), metalMat);
+  lampBase.position.set(1.06, 0.82, -0.35); g.add(lampBase);
+  const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.45, 10), metalMat);
+  lampStem.position.set(1.06, 1.04, -0.35); g.add(lampStem);
+  const lampBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.07, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xFEF08A })
+  );
+  lampBulb.position.set(1.00, 1.25, -0.32); g.add(lampBulb);
+  const pLight = new THREE.PointLight(0xFDE68A, 0.0, 4.5);
+  pLight.position.set(1.00, 1.22, -0.25);
+  g.add(pLight);
+  warmLights.push(pLight);
+
+  // Accent floor mat under desk
+  const matMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 2.6),
+    new THREE.MeshStandardMaterial({ color: staff.hex, transparent: true, opacity: 0.10, roughness: 0.9 })
+  );
+  matMesh.rotation.x = -Math.PI / 2; matMesh.position.set(0, 0.012, 0.25);
+  g.add(matMesh);
+
+  // Ergonomic Office Chair
+  const chair = new THREE.Group();
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.09, 0.58), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.7 }));
+  seat.position.y = 0.48; seat.castShadow = true; chair.add(seat);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.72, 0.08), new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.65 }));
+  back.position.set(0, 0.86, 0.27); back.castShadow = true; chair.add(back);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.44, 10), metalMat);
+  pole.position.y = 0.24; chair.add(pole);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.05, 16), metalMat);
+  base.position.y = 0.04; chair.add(base);
+  chair.position.set(0, 0, 0.86);
+  g.add(chair);
+
+  // Stylized Executive AI Agent Seated at Desk
+  const agent = new THREE.Group();
+  const suitMat = new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.45 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: staff.hex, roughness: 0.3, metalness: 0.2 });
+  const headMat = new THREE.MeshStandardMaterial({ color: 0xF1F5F9, roughness: 0.3 });
+
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 0.58, 16), suitMat);
+  torso.position.y = 0.84; torso.castShadow = true; agent.add(torso);
+
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 10, 20), accentMat);
+  collar.rotation.x = Math.PI / 2; collar.position.y = 1.13; agent.add(collar);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), headMat);
+  head.position.y = 1.36; head.castShadow = true; agent.add(head);
+
+  // Sleek glowing visor on face
+  const visor = new THREE.Mesh(
+    new THREE.BoxGeometry(0.28, 0.085, 0.14),
+    new THREE.MeshBasicMaterial({ color: staff.hex })
+  );
+  visor.position.set(0, 1.38, -0.15); agent.add(visor);
+
+  // Animated typing arms
+  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.38, 0.11), suitMat);
+  armL.position.set(-0.27, 0.90, -0.18); armL.rotation.x = 0.85; agent.add(armL);
+  const armR = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.38, 0.11), suitMat);
+  armR.position.set(0.27, 0.90, -0.18); armR.rotation.x = 0.85; agent.add(armR);
+
+  agent.position.set(0, 0, 0.72);
+  g.add(agent);
+
+  g.position.set(staff.pos[0], staff.pos[1], staff.pos[2]);
+  g.rotation.y = staff.facing;
+  g.userData = { staffIndex: idx, head, armL, armR, anchor: new THREE.Vector3(staff.pos[0], 2.15, staff.pos[2]) };
+  scene.add(g);
+  agentGroups.push(g);
+}
+
+function init3D() {
+  const wrap = document.getElementById("canvasWrap");
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xEDF2F7);
+  scene.fog = new THREE.Fog(0xEDF2F7, 26, 52);
+
+  camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.appendChild(renderer.domElement);
+
+  // Daylight architectural lighting
+  hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0xCBD5E1, 0.92);
+  scene.add(hemiLight);
+
+  dirLight = new THREE.DirectionalLight(0xFFFDF8, 0.95);
+  dirLight.position.set(12, 20, 14);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.set(2048, 2048);
+  dirLight.shadow.camera.near = 2;
+  dirLight.shadow.camera.far = 48;
+  dirLight.shadow.camera.left = -16;
+  dirLight.shadow.camera.right = 16;
+  dirLight.shadow.camera.top = 14;
+  dirLight.shadow.camera.bottom = -14;
+  dirLight.shadow.bias = -0.0005;
+  scene.add(dirLight);
+
+  // Main Office Floor (Warm Oak Parquet)
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(21, 0.3, 13.5),
+    new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.72 })
+  );
+  floor.position.y = -0.15; floor.receiveShadow = true;
+  scene.add(floor);
+
+  // Outer sleek concrete terrace platform
+  const terrace = new THREE.Mesh(
+    new THREE.BoxGeometry(23.5, 0.24, 16),
+    new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.85 })
+  );
+  terrace.position.y = -0.32; terrace.receiveShadow = true;
+  scene.add(terrace);
+
+  // Back Architectural Wall + Operis AI HQ Illuminated Sign
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.8 });
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(21, 4.2, 0.26), wallMat);
+  backWall.position.set(0, 2.1, -6.75); backWall.receiveShadow = true; backWall.castShadow = true;
+  scene.add(backWall);
+
+  const signBoard = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.2, 1.8),
+    new THREE.MeshBasicMaterial({ map: makeWallSign() })
+  );
+  signBoard.position.set(0, 2.55, -6.60);
+  scene.add(signBoard);
+
+  // Modern Glass Partition Walls with Matte Black Aluminum Mullions
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xD1FAE5, transparent: true, opacity: 0.20, roughness: 0.08, metalness: 0.1
+  });
+  const mullionMat = new THREE.MeshStandardMaterial({ color: 0x0F172A, metalness: 0.6, roughness: 0.35 });
+
+  [-10.45, 10.45].forEach(wx => {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.8, 13.4), glassMat);
+    panel.position.set(wx, 1.9, 0); scene.add(panel);
+    for (let z = -6.6; z <= 6.6; z += 3.3) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.11, 3.9, 0.11), mullionMat);
+      post.position.set(wx, 1.95, z); scene.add(post);
+    }
+    const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.12, 13.5), mullionMat);
+    topRail.position.set(wx, 3.88, 0); scene.add(topRail);
+  });
+
+  // Central Operis AI Holographic Data Core Pedestal
+  const ped = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.75, 0.88, 0.55, 24),
+    new THREE.MeshStandardMaterial({ color: 0x0F172A, metalness: 0.5, roughness: 0.3 })
+  );
+  ped.position.set(0, 0.275, -0.1); ped.castShadow = true; ped.receiveShadow = true;
+  scene.add(ped);
+
+  coreMesh = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.42, 0),
+    new THREE.MeshStandardMaterial({ color: 0x10B981, emissive: 0x059669, emissiveIntensity: 0.45, roughness: 0.2, metalness: 0.4 })
+  );
+  coreMesh.position.set(0, 1.35, -0.1); coreMesh.castShadow = true;
+  scene.add(coreMesh);
+
+  ringMesh = new THREE.Mesh(
+    new THREE.TorusGeometry(0.68, 0.032, 12, 40),
+    new THREE.MeshBasicMaterial({ color: 0x10B981 })
+  );
+  ringMesh.position.set(0, 1.35, -0.1); ringMesh.rotation.x = Math.PI / 2.4;
+  scene.add(ringMesh);
+
+  // Build all 6 AI Workstations
+  STAFF.forEach((s, idx) => buildWorkstation(s, idx));
+
+  // Office Plants in 4 corners + center accents
+  [[-9.3, -5.6], [9.3, -5.6], [-9.3, 5.6], [9.3, 5.6], [-3.0, -5.8], [3.0, -5.8]].forEach(([px, pz]) => {
+    scene.add(buildPlant(px, pz));
+  });
+
+  // Animated Data Packets flying between AI workstations and the central Operis Core
+  STAFF.forEach((s, i) => {
+    const pMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 10, 10),
+      new THREE.MeshBasicMaterial({ color: s.hex })
+    );
+    scene.add(pMesh);
+    dataPackets.push({
+      mesh: pMesh,
+      from: new THREE.Vector3(s.pos[0], 1.25, s.pos[2]),
+      to: new THREE.Vector3(0, 1.35, -0.1),
+      phase: i * 0.17
+    });
+  });
+
+  // Pointer Orbit & Zoom Controls
+  wrap.addEventListener("pointerdown", e => {
+    dragging = true; dragX = e.clientX; dragY = e.clientY;
+    autoOrbit = false; updateOrbitBtn();
+  });
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX;
+    const dy = e.clientY - dragY;
+    dragX = e.clientX; dragY = e.clientY;
+    targetYaw -= dx * 0.0065;
+    targetPitch = Math.max(0.22, Math.min(1.22, targetPitch + dy * 0.005));
+  });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  wrap.addEventListener("wheel", e => {
+    e.preventDefault();
+    targetDist = Math.max(7.5, Math.min(27, targetDist + e.deltaY * 0.012));
+  }, { passive: false });
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  buildLabels();
+  renderUI();
+  animate();
+}
+
+function buildLabels() {
+  const layer = document.getElementById("labelsLayer");
+  layer.innerHTML = STAFF.map((s, idx) => `
+    <div class="agent-tag" id="tag-${idx}" onclick="selectStaff(${idx})">
+      <div class="agent-tag-top"><span class="agent-tag-dot"></span>${s.name}</div>
+      <div class="agent-tag-task">${s.role}</div>
+    </div>
+  `).join("");
+}
+
+function renderUI() {
+  const dock = document.getElementById("rosterDock");
+  dock.innerHTML = `
+    <div class="dock-title"><span>AI EKİBİMİZ (6)</span><span style="color:var(--accent)">7/24</span></div>
+    ${STAFF.map((s, idx) => `
+      <button type="button" class="staff-btn ${idx === selectedIdx ? "active" : ""}" onclick="selectStaff(${idx})">
+        <span class="staff-ava" style="background:${s.color}">${s.init}</span>
+        <span>
+          <div class="staff-name">${s.name}</div>
+          <div class="staff-role">${s.role}</div>
+        </span>
+      </button>
+    `).join("")}
+  `;
+
+  const s = STAFF[selectedIdx];
+  const waMsg = encodeURIComponent(`Merhaba, Operis AI 3D Ofis'te ${s.name} (${s.role}) çalışanını inceledim. İşletmemde 14 gün ücretsiz denemek istiyorum.`);
+  document.getElementById("inspectorCard").innerHTML = `
+    <div class="insp-head">
+      <div class="insp-ava" style="background:${s.color}">${s.init}</div>
+      <div>
+        <div class="insp-name">${s.name}</div>
+        <div class="insp-role">${s.role}</div>
+      </div>
+    </div>
+    <div class="insp-live">${s.liveTask}</div>
+    <p class="insp-desc">${s.desc}</p>
+    <ul class="insp-list">
+      ${s.tasks.map(t => `<li><span>✓</span><div>${t}</div></li>`).join("")}
+    </ul>
+    <div class="insp-kpis">
+      ${s.kpis.map(k => `<div><strong>${k.v}</strong><span>${k.l}</span></div>`).join("")}
+    </div>
+    <div style="display:flex; flex-direction:column; gap:7px;">
+      <a class="btn btn-primary" href="https://wa.me/905464827930?text=${waMsg}" target="_blank" rel="noopener">Bu Çalışanı 14 Gün Ücretsiz Dene →</a>
+      <a class="btn" href="${s.demo}">${s.demoLabel}</a>
+    </div>
+  `;
+
+  STAFF.forEach((_, idx) => {
+    const el = document.getElementById("tag-" + idx);
+    if (el) el.classList.toggle("active", idx === selectedIdx);
+  });
+}
+
+function selectStaff(idx) {
+  selectedIdx = idx;
+  autoOrbit = false; updateOrbitBtn();
+  const s = STAFF[idx];
+  lookAtDes.set(s.pos[0], 1.1, s.pos[2]);
+  targetDist = 9.2;
+  targetPitch = 0.44;
+  renderUI();
+}
+
+function focusOverview() {
+  lookAtDes.set(0, 0.9, 0);
+  targetDist = 19.5;
+  targetPitch = 0.54;
+  autoOrbit = true; updateOrbitBtn();
+}
+
+function toggleAutoOrbit() {
+  autoOrbit = !autoOrbit;
+  updateOrbitBtn();
+}
+
+function updateOrbitBtn() {
+  const b = document.getElementById("orbitBtn");
+  if (b) b.classList.toggle("active-btn", autoOrbit);
+}
+
+function toggleTheme() {
+  isNight = !isNight;
+  document.body.classList.toggle("night", isNight);
+  document.getElementById("themeBtn").textContent = isNight ? "☀️ Gündüz Modu" : "🌙 Gece Modu";
+  document.getElementById("brandLogo").src = isNight ? "assets/operis_emblem_dark.png" : "assets/operis_emblem_light.png";
+  const bg = isNight ? 0x090D16 : 0xEDF2F7;
+  scene.background.setHex(bg);
+  scene.fog.color.setHex(bg);
+  hemiLight.intensity = isNight ? 0.34 : 0.92;
+  dirLight.intensity = isNight ? 0.32 : 0.95;
+  warmLights.forEach(l => { l.intensity = isNight ? 1.45 : 0.0; });
+}
+
+const clock = new THREE.Clock();
+const tmpVec = new THREE.Vector3();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  if (autoOrbit && !dragging) {
+    targetYaw += 0.0022;
+  }
+
+  camYaw += (targetYaw - camYaw) * 0.08;
+  camPitch += (targetPitch - camPitch) * 0.08;
+  camDist += (targetDist - camDist) * 0.08;
+  lookAtCur.lerp(lookAtDes, 0.08);
+
+  camera.position.set(
+    lookAtCur.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist,
+    lookAtCur.y + Math.sin(camPitch) * camDist,
+    lookAtCur.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist
+  );
+  camera.lookAt(lookAtCur);
+
+  if (coreMesh) {
+    coreMesh.rotation.y = t * 0.9;
+    coreMesh.position.y = 1.35 + Math.sin(t * 2.1) * 0.08;
+  }
+  if (ringMesh) {
+    ringMesh.rotation.z = -t * 0.7;
+  }
+
+  // Subtle realistic working animations on agents
+  agentGroups.forEach((g, idx) => {
+    const { head, armL, armR, anchor } = g.userData;
+    head.rotation.y = Math.sin(t * 1.4 + idx * 1.3) * 0.22;
+    armL.rotation.x = 0.85 + Math.sin(t * 8.5 + idx) * 0.07;
+    armR.rotation.x = 0.85 + Math.cos(t * 8.5 + idx) * 0.07;
+
+    // Project 3D anchor to 2D label
+    tmpVec.copy(anchor).project(camera);
+    const el = document.getElementById("tag-" + idx);
+    if (el) {
+      if (tmpVec.z > 1) {
+        el.style.display = "none";
+      } else {
+        el.style.display = "block";
+        const x = (tmpVec.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-tmpVec.y * 0.5 + 0.5) * window.innerHeight;
+        el.style.left = x.toFixed(1) + "px";
+        el.style.top = y.toFixed(1) + "px";
+      }
+    }
+  });
+
+  // Flying data packets
+  dataPackets.forEach(p => {
+    const u = (t * 0.38 + p.phase) % 1;
+    const arc = Math.sin(u * Math.PI) * 1.1;
+    p.mesh.position.lerpVectors(p.from, p.to, u);
+    p.mesh.position.y += arc;
+  });
+
+  renderer.render(scene, camera);
+}
+
+init3D();
+</script>
+</body>
+</html>

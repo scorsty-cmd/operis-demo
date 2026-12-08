@@ -1939,231 +1939,6 @@ footer.corp-footer {
   .flow-grid { grid-template-columns: 1fr; gap: 14px; }
   .beam-svg { display: none; }
 }
-/* CANLI DİJİTAL AI OPERASYON OFİSİ (KURUMSAL MİMARİ STÜDYO) */
-.office-shell {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: 20px;
-  align-items: stretch;
-}
-.office-floor {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(14, 143, 92, 0.06), transparent 60%),
-    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    #FFFFFF;
-  background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
-  border: 1px solid var(--cizgi);
-  border-radius: 24px;
-  padding: 20px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 42px -20px rgba(15, 23, 42, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-.office-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-}
-.office-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  background: rgba(14, 143, 92, 0.09);
-  border: 1px solid rgba(14, 143, 92, 0.24);
-  padding: 5px 11px;
-  border-radius: 999px;
-}
-.office-live-pill i {
-  width: 7px; height: 7px; border-radius: 50%; background: #10B981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
-  animation: officePulse 1.8s infinite;
-}
-@keyframes officePulse {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-.office-desks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.desk-pod {
-  position: relative;
-  text-align: left;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(15, 23, 42, 0.10);
-  border-radius: 16px;
-  padding: 14px 13px;
-  cursor: pointer;
-  font-family: inherit;
-  transition: transform .22s var(--yay), border-color .22s ease, box-shadow .22s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.desk-pod:hover {
-  transform: translateY(-2px);
-  border-color: rgba(14, 143, 92, 0.42);
-  box-shadow: 0 12px 24px -14px rgba(14, 143, 92, 0.25);
-}
-.desk-pod.active {
-  border-color: var(--accent);
-  background: linear-gradient(160deg, rgba(14, 143, 92, 0.07), #FFFFFF 70%);
-  box-shadow: 0 0 0 3px rgba(14, 143, 92, 0.12), 0 14px 28px -14px rgba(14, 143, 92, 0.28);
-}
-.desk-pod.working {
-  border-color: rgba(16, 185, 129, 0.55);
-}
-.desk-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.desk-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #0B1220, #1E293B);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 14px;
-  position: relative;
-  flex-shrink: 0;
-  border: 1px solid rgba(14, 143, 92, 0.35);
-}
-.desk-avatar::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #10B981;
-  border: 2px solid #FFFFFF;
-}
-.desk-name {
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #0B1220;
-  line-height: 1.2;
-}
-.desk-role {
-  font-size: 11.5px;
-  color: #64748B;
-}
-.desk-bubble {
-  background: #F8FAFC;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 10px;
-  padding: 7px 9px;
-  font-family: var(--font-mono);
-  font-size: 10.6px;
-  color: #334155;
-  line-height: 1.4;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-}
-.desk-pod.working .desk-bubble {
-  background: rgba(14, 143, 92, 0.08);
-  border-color: rgba(14, 143, 92, 0.25);
-  color: #065F46;
-}
-.office-ticker {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 13px;
-  border-radius: 12px;
-  background: #F8FAFC;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  font-family: var(--font-mono);
-  font-size: 11.2px;
-  color: #334155;
-}
-.office-ticker strong { color: var(--accent); }
-
-.office-inspector {
-  background: #FFFFFF;
-  border: 1px solid var(--cizgi);
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 42px -20px rgba(15, 23, 42, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-}
-.insp-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.insp-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #0B1220, #102A24);
-  color: #5EEAD4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  flex-shrink: 0;
-}
-.insp-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: #0B1220; line-height: 1.2; }
-.insp-sub { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 2px; }
-.insp-desc { font-size: 13.8px; color: #475569; line-height: 1.6; }
-.insp-tasks { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.insp-tasks li {
-  font-size: 13.3px;
-  color: #1E293B;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-.insp-tasks li span { color: var(--accent); font-weight: 800; }
-.insp-kpis {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 12px;
-  background: #F8FAFC;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 14px;
-}
-.insp-kpis div strong { display: block; font-family: var(--font-display); font-size: 16px; color: #0B1220; }
-.insp-kpis div span { font-size: 11px; color: #64748B; }
-.insp-actions { display: flex; flex-direction: column; gap: 8px; }
-@media (max-width: 980px) {
-  .office-shell { grid-template-columns: 1fr; }
-}
-@media (max-width: 640px) {
-  .office-desks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 </style>
 </head>
 <body>
@@ -2183,12 +1958,12 @@ footer.corp-footer {
 
     <ul class="nav-links">
       <li><a href="#cozumler">Çözümler</a></li>
-      <li><a href="#studyo">Canlı Stüdyo</a></li>
-      <li><a href="panel.html" style="color:var(--accent); font-weight:600;">Yönetim Paneli</a></li>
+      <li><a href="#studyo">Stüdyo</a></li>
+      <li><a href="ofis.html" style="color:var(--accent); font-weight:600;">3D AI Ofisi</a></li>
+      <li><a href="panel.html">Panel</a></li>
       <li><a href="tanitim.html">▶ Tanıtım</a></li>
       <li><a href="otel.html">Otel AI</a></li>
       <li><a href="randevu.html">Randevu AI</a></li>
-      <li><a href="kayip-testi.html">Gelir Testi</a></li>
       <li><a href="#paketler">Paketler</a></li>
     </ul>
 
@@ -2203,7 +1978,8 @@ footer.corp-footer {
     <a href="#cozumler" onclick="this.parentElement.classList.remove('open')">Çözümler</a>
     <a href="#studyo" onclick="this.parentElement.classList.remove('open')">Canlı Stüdyo &amp; ROI</a>
     <a href="#paketler" onclick="this.parentElement.classList.remove('open')">Paketler &amp; SSS</a>
-    <a href="panel.html" style="color:var(--accent);">◫ Canlı Müşteri Yönetim Paneli (Omnichannel) →</a>
+    <a href="ofis.html" style="color:var(--accent);">🏢 3D Yapay Zeka Ofisimizi Gez →</a>
+    <a href="panel.html">◫ Canlı Müşteri Yönetim Paneli (Omnichannel) →</a>
     <a href="tanitim.html">▶ Tanıtım Videosu (03:34 · Canlı Sunum) →</a>
     <a href="otel.html">Otel AI (10 Modül · 61 Otel) →</a>
     <a href="randevu.html">Randevu AI (Diş · Veteriner · Estetik · 6 Sektör) →</a>
@@ -2720,35 +2496,6 @@ footer.corp-footer {
   </div>
 </section>
 
-<!-- CANLI DİJİTAL AI OPERASYON OFİSİ -->
-<section class="dark-section" id="dijital-ofis">
-  <div class="container">
-    <div class="section-head reveal-up">
-      <div class="eyebrow"><span class="nokta3" aria-hidden="true"><i></i><i></i><i></i></span> CANLI DİJİTAL OPERASYON OFİSİ</div>
-      <h2>7/24 masasında çalışan <span class="h-muted">yapay zeka ekibinizle tanışın</span><span class="h-accent">.</span></h2>
-      <p>Tek bir jenerik bot değil; işletmenizin her departmanı için eğitilmiş 6 uzman yapay zeka çalışanı. Bir çalışana tıklayıp görevlerini inceleyin.</p>
-    </div>
-
-    <div class="office-shell reveal-up">
-      <div class="office-floor">
-        <div class="office-topbar">
-          <span class="office-live-pill"><i></i> CANLI OFİS · 6/6 UZMAN AI AKTİF</span>
-          <span style="font-family:var(--font-mono); font-size:11px; color:#64748B;">İZMİR BULUT OPERASYON MERKEZİ · 7/24 VARDİYA</span>
-        </div>
-
-        <div class="office-desks" id="officeDesks"></div>
-
-        <div class="office-ticker">
-          <span><strong>CANLI AKIŞ:</strong> <span id="officeTickerText">Selin · #OTL-892 IBAN dekontunu Vision OCR ile doğruladı (₺14.400)</span></span>
-          <span style="color:#64748B; white-space:nowrap;">Ort. 1,9 sn</span>
-        </div>
-      </div>
-
-      <aside class="office-inspector" id="officeInspector"></aside>
-    </div>
-  </div>
-</section>
-
 <!-- SEKTÖREL OPERASYON SENARYOLARI, VISION AI & YÖNETİM PANELİ -->
 <section class="dark-section" id="vaka-etki">
   <div class="container">
@@ -3148,6 +2895,7 @@ footer.corp-footer {
         <ul>
           <li><a href="#cozumler">Çözümler</a></li>
           <li><a href="#studyo">Canlı AI Stüdyo</a></li>
+          <li><a href="ofis.html">🏢 3D Yapay Zeka Ofisi</a></li>
           <li><a href="panel.html">◫ Yönetim Paneli (Canlı)</a></li>
           <li><a href="tanitim.html">▶ Tanıtım Videosu</a></li>
           <li><a href="#paketler">Paketler &amp; SSS</a></li>
@@ -5439,177 +5187,9 @@ function sesliDemoAcVeKaydir() {
     }
   }
 
-  // 4) Canlı Dijital AI Operasyon Ofisi
-  const OFFICE_STAFF = [
-    {
-      id: "selin",
-      init: "SL",
-      name: "Selin AI",
-      role: "Otel Resepsiyon Uzmanı",
-      bubble: "✓ #OTL-892 dekontu onaylandı (₺14.400)",
-      desc: "Gece 03:00’te bile 4+ dilde oda müsaitliği ve fotoğraf paylaşır, Booking fiyatını kırıp %0 komisyonla direkt rezervasyon kapatır.",
-      tasks: [
-        "IBAN kapora dekontunu Vision OCR ile anında doğrular",
-        "Booking/ETS fiyat itirazında direkt indirim sunar",
-        "Check-in öncesi KBS ön kayıt ve upsell akışını yürütür"
-      ],
-      kpis: [{ v: "1,8 sn", l: "İlk Yanıt" }, { v: "%0", l: "Komisyon" }, { v: "4+ Dil", l: "Akıcılık" }],
-      demoHref: "otel.html",
-      demoLabel: "Otel AI Demosunu Gör →"
-    },
-    {
-      id: "ece",
-      init: "EC",
-      name: "Ece AI",
-      role: "E-Ticaret & Vision Satışçı",
-      bubble: "📸 Fotoğraftan SKU-4092 eşleştirildi",
-      desc: "Instagram DM ve WhatsApp’tan gelen ürün fotoğraflarını analiz eder, stoktaki bedeni bulur ve havale indirimiyle siparişi kapatır.",
-      tasks: [
-        "Müşterinin attığı fotoğraftan doğru ürün ve bedeni bulur",
-        "Shopify / ikas / Ticimax’tan anlık kargo ve stok çeker",
-        "Terk edilen sepet ve sohbetleri otomatik geri kazanır"
-      ],
-      kpis: [{ v: "7/24", l: "DM & WA" }, { v: "Vision", l: "Görsel AI" }, { v: "%5", l: "Havale Kapanış" }],
-      demoHref: "eticaret.html",
-      demoLabel: "E-Ticaret Demosunu Gör →"
-    },
-    {
-      id: "can",
-      init: "CN",
-      name: "Can AI",
-      role: "Klinik & Acil Triyaj Asistanı",
-      bubble: "⚡ #ACL-104 acil hasta hekime devredildi",
-      desc: "Diş, estetik ve veteriner kliniklerinde standart randevuları kilitler; acil ağrı veya hekim görüşü gereken durumları anında uzmana aktarır.",
-      tasks: [
-        "Tıbbi halüsinasyon kilidiyle sadece onaylı bilgileri verir",
-        "Acil semptomları #ACL bayrağıyla anında hekime iletir",
-        "Randevu hatırlatma ve boş saat doldurma yapar"
-      ],
-      kpis: [{ v: "#ACL", l: "Acil Triyaj" }, { v: "1 Tık", l: "Hekim Devri" }, { v: "%100", l: "Veri Kilidi" }],
-      demoHref: "randevu.html",
-      demoLabel: "Klinik Demosunu Gör →"
-    },
-    {
-      id: "kerem",
-      init: "KR",
-      name: "Kerem AI",
-      role: "Sesli Telefon & Emlak Uzmanı",
-      bubble: "📞 Gelen arama yanıtlandı · #EML-214",
-      desc: "Gelen telefon aramalarını doğal insan sesiyle karşılar; bütçe/kredi ön elemesi yapıp sıcak müşteriyi tek tıkla danışmana bağlar.",
-      tasks: [
-        "Canlı telefon aramasında Barge-in (tek tık devralma) destekler",
-        "Emlak alıcısının bütçe, kredi ve bölge kriterlerini süzer",
-        "Arama sonrası konumu ve ilanı WhatsApp’tan otomatik atar"
-      ],
-      kpis: [{ v: "Sesli", l: "Nöral Hat" }, { v: "1 Tık", l: "Barge-in" }, { v: "#EML", l: "Sıcak CRM" }],
-      demoHref: "emlak.html",
-      demoLabel: "Emlak Demosunu Gör →"
-    },
-    {
-      id: "burak",
-      init: "BR",
-      name: "Burak AI",
-      role: "Restoran & 80mm POS Uzmanı",
-      bubble: "🧾 80mm mutfak fişi otomatik yazdırıldı",
-      desc: "WhatsApp’tan yazılı veya sesli yemek siparişini alır, adres hafızasıyla onaylar ve kasadaki 80mm termal yazıcıdan mutfak fişini çıkarır.",
-      tasks: [
-        "Yemeksepeti/Getir komisyonu olmadan direkt sipariş alır",
-        "Sesli mesajları (Whisper) anlayıp sepete ekler",
-        "Kasadaki 80mm ESC/POS yazıcıya anında fiş basar"
-      ],
-      kpis: [{ v: "%0", l: "Sipariş Payı" }, { v: "80mm", l: "Mutfak Fişi" }, { v: "Sesli", l: "Sipariş" }],
-      demoHref: "bandirmapilavcisi.html",
-      demoLabel: "Restoran Demosunu Gör →"
-    },
-    {
-      id: "kaan",
-      init: "KN",
-      name: "Kaan AI",
-      role: "Patron Rapor & Yorum Kalkanı",
-      bubble: "📊 09:00 Patron Kâr Özeti gönderildi",
-      desc: "Tüm ekibin günlük performansını, kurtarılan ciroyu ve kaçan şikayetleri analiz edip her sabah 09:00’da patronun WhatsApp’ına özetler.",
-      tasks: [
-        "Sabah 09:00’da ciro, kapalı işlem ve gece özetini iletir",
-        "Google 5★ Yorum Kalkanı ile memnuniyetsizliği erken yakalar",
-        "Operis Yönetim Paneli’nde tüm KPI’ları canlı tutar"
-      ],
-      kpis: [{ v: "09:00", l: "Günlük Özet" }, { v: "5★", l: "Yorum Kalkanı" }, { v: "Panel", l: "Canlı KPI" }],
-      demoHref: "panel.html",
-      demoLabel: "Yönetim Panelini Aç →"
-    }
-  ];
-
-  const desksEl = document.getElementById("officeDesks");
-  const inspEl = document.getElementById("officeInspector");
-  const tickerEl = document.getElementById("officeTickerText");
-  if (desksEl && inspEl) {
-    let selectedStaff = 0;
-    let workingStaff = 0;
-
-    function renderOffice() {
-      desksEl.innerHTML = OFFICE_STAFF.map((s, idx) => `
-        <button type="button" class="desk-pod ${idx === selectedStaff ? "active" : ""} ${idx === workingStaff ? "working" : ""}" data-staff="${idx}">
-          <div class="desk-head">
-            <div class="desk-avatar">${s.init}</div>
-            <div>
-              <div class="desk-name">${s.name}</div>
-              <div class="desk-role">${s.role}</div>
-            </div>
-          </div>
-          <div class="desk-bubble">${s.bubble}</div>
-        </button>
-      `).join("");
-
-      desksEl.querySelectorAll(".desk-pod").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedStaff = Number(btn.getAttribute("data-staff"));
-          renderOffice();
-        });
-      });
-
-      const cur = OFFICE_STAFF[selectedStaff];
-      const waText = encodeURIComponent(`Merhaba, Operis AI Dijital Ofis'ten ${cur.name} (${cur.role}) çalışanını işletmemde 14 gün ücretsiz denemek istiyorum.`);
-      inspEl.innerHTML = `
-        <div>
-          <div class="insp-head">
-            <div class="insp-avatar">${cur.init}</div>
-            <div>
-              <div class="insp-title">${cur.name}</div>
-              <div class="insp-sub">${cur.role} · 7/24 Aktif</div>
-            </div>
-          </div>
-          <p class="insp-desc" style="margin-top:14px;">${cur.desc}</p>
-          <ul class="insp-tasks" style="margin-top:14px;">
-            ${cur.tasks.map(t => `<li><span>✓</span><div>${t}</div></li>`).join("")}
-          </ul>
-        </div>
-        <div>
-          <div class="insp-kpis" style="margin-bottom:14px;">
-            ${cur.kpis.map(k => `<div><strong>${k.v}</strong><span>${k.l}</span></div>`).join("")}
-          </div>
-          <div class="insp-actions">
-            <a class="btn-primary" style="width:100%; justify-content:center;" href="https://wa.me/905464827930?text=${waText}" target="_blank" rel="noopener">Bu Çalışanı 14 Gün Ücretsiz Dene →</a>
-            <a class="btn-secondary" style="width:100%; justify-content:center;" href="${cur.demoHref}">${cur.demoLabel}</a>
-          </div>
-        </div>
-      `;
-    }
-
-    renderOffice();
-    setInterval(() => {
-      workingStaff = (workingStaff + 1) % OFFICE_STAFF.length;
-      if (tickerEl) {
-        const w = OFFICE_STAFF[workingStaff];
-        tickerEl.textContent = `${w.name} · ${w.bubble.replace(/^[^\w#₺%]+/u, "")}`;
-      }
-      desksEl.querySelectorAll(".desk-pod").forEach((el, idx) => {
-        el.classList.toggle("working", idx === workingStaff);
-      });
-    }, 3400);
-  }
-
   // 3) Cmd+K / Ctrl+K Command Palette
   const items = [
+    { title: "🏢 Operis AI 3D Yapay Zeka Ofisi (Canlı Gezinti)", tag: "3D OFİS", href: "ofis.html" },
     { title: "◫ Operis AI Müşteri Yönetim Paneli (Omnichannel Inbox · Canlı)", tag: "PANEL", href: "panel.html" },
     { title: "▶ Operis AI Resmi Tanıtım & Kurulum Videosu (03:34)", tag: "VİDEO", href: "tanitim.html" },
     { title: "🎙️ Canlı Sesli Asistan AI & Aramayı Devralma (Barge-in) Demosu", tag: "SESLİ AI", action: () => { sesliDemoAcVeKaydir(); } },
