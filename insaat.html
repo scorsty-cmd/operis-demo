@@ -3,39 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operis AI — İnşaat 3D Dijital Satış Ofisi &amp; Drone Vitrini</title>
-<meta name="description" content="Henüz inşaatı bitmemiş projeler için 3D dış cephe drone görünümü, şantiyeden bitmiş hale dönüşüm, fotogerçekçi iç mekan turu ve 7/24 AI satış danışmanı canlı demosu.">
+<title>Operis AI — İnşaat Fotogerçekçi Drone &amp; Dijital Satış Ofisi</title>
+<meta name="description" content="Henüz inşaatı bitmemiş projeler için fotogerçekçi drone açıları, Gündüz/Gece ışık geçişi, şantiye-bitmiş dönüşümü, iç mekan turu ve 7/24 AI satış danışmanı.">
 <link rel="canonical" href="https://operisai.com.tr/insaat.html">
-<meta property="og:title" content="Operis AI — İnşaat 3D Dijital Satış Ofisi Canlı Demo">
-<meta property="og:description" content="Topraktan ve kaba inşaattan satış için 3D drone maketi, şantiye-bitmiş dönüşümü, fotogerçekçi iç mekan turu ve 7/24 AI satış danışmanı.">
+<meta property="og:title" content="Operis AI — İnşaat Fotogerçekçi Drone &amp; Dijital Satış Ofisi">
+<meta property="og:description" content="Topraktan ve kaba inşaattan satış için fotogerçekçi drone vitrini, etkileşimli kat seçici, şantiye-bitmiş dönüşümü, iç mekan turu ve 7/24 AI satış danışmanı.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://operisai.com.tr/insaat.html">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <style>
 :root {
   --bg: #070B12;
-  --surface: rgba(13, 19, 31, 0.84);
-  --surface-solid: #0D131F;
-  --surface-soft: rgba(255, 255, 255, 0.06);
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --surface: rgba(11, 17, 29, 0.84);
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --ink: #F8FAFC;
   --muted: #94A3B8;
   --accent: #10B981;
   --accent-dark: #0E8F5C;
-  --gold: #F59E0B;
-  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.78);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--bg); color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
@@ -46,16 +41,10 @@ a { color: inherit; text-decoration: none; }
   position: fixed; top: 14px; left: 16px; right: 16px; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 14px;
-  background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+  background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow);
 }
-.brand {
-  display: flex; align-items: center; gap: 11px; min-width: 0;
-}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand-mark {
   width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
   background: linear-gradient(135deg, #10B981, #047857);
@@ -73,33 +62,24 @@ a { color: inherit; text-decoration: none; }
   padding: 2px 7px; border-radius: 999px;
   background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35);
 }
-.brand-sub {
-  font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* MODE TABS */
 .mode-tabs {
   display: flex; align-items: center; gap: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
   padding: 4px; border-radius: 12px;
 }
 .mode-tab {
-  padding: 8px 14px; border-radius: 9px;
-  font-size: 12.5px; font-weight: 600; color: var(--muted);
-  display: flex; align-items: center; gap: 7px; white-space: nowrap;
-  transition: all .2s ease;
+  padding: 8px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted);
+  display: flex; align-items: center; gap: 7px; white-space: nowrap; transition: all .2s ease;
 }
 .mode-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
 .mode-tab.active {
-  background: linear-gradient(135deg, #10B981, #0E8F5C);
-  color: #fff;
+  background: linear-gradient(135deg, #10B981, #0E8F5C); color: #fff;
   box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.7);
 }
 
-.top-actions {
-  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-}
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .btn-ghost {
   padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
   border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
@@ -111,80 +91,133 @@ a { color: inherit; text-decoration: none; }
   background: #fff; color: #0B1220;
   display: flex; align-items: center; gap: 7px; white-space: nowrap;
   box-shadow: 0 10px 24px -10px rgba(255, 255, 255, 0.45);
-  transition: transform .15s ease, box-shadow .2s ease;
+  transition: transform .15s ease;
 }
-.btn-ai:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(255, 255, 255, 0.6); }
+.btn-ai:hover { transform: translateY(-1px); }
 .live-dot {
   width: 8px; height: 8px; border-radius: 50%; background: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
-  animation: pulse 1.8s infinite;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28); animation: pulse 1.8s infinite;
 }
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.7; }
-}
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.7; } }
 
-/* VIEWS CONTAINER */
-.stage {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-}
+/* VIEWS */
+.stage { position: fixed; inset: 0; width: 100%; height: 100%; }
 .view {
   position: absolute; inset: 0; width: 100%; height: 100%;
   opacity: 0; pointer-events: none; transition: opacity .35s ease;
 }
 .view.active { opacity: 1; pointer-events: auto; }
 
-/* === VIEW 1: 3D DRONE VIEW === */
-#canvas3d {
-  position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab;
+/* === VIEW 1: PHOTOREALISTIC INTERACTIVE DRONE & FLOOR SELECTOR === */
+.drone-viewport {
+  position: absolute; inset: 0; overflow: hidden; background: #070B12;
+  display: flex; align-items: center; justify-content: center;
 }
-#canvas3d:active { cursor: grabbing; }
-#pinsLayer {
-  position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden;
+.drone-canvas-box {
+  position: relative;
+  /* Always cover viewport while preserving exact 16:9 ratio so SVG floor masks stay pixel-locked */
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  transition: transform .85s cubic-bezier(.22,1,.36,1);
+  will-change: transform;
 }
+.drone-canvas-box.floating {
+  animation: droneFloat 16s ease-in-out infinite alternate;
+}
+@keyframes droneFloat {
+  0% { transform: scale(1.02) translate(0%, 0%); }
+  50% { transform: scale(1.055) translate(-1.1%, -0.6%); }
+  100% { transform: scale(1.03) translate(1.0%, 0.4%); }
+}
+.drone-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .75s ease; pointer-events: none;
+}
+.drone-layer.visible { opacity: 1; }
+
+.drone-vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 8;
+  background: linear-gradient(180deg, rgba(7,11,18,0.45) 0%, transparent 18%, transparent 72%, rgba(7,11,18,0.68) 100%);
+}
+
+/* PIXEL-LOCKED INTERACTIVE FLOOR SVG OVERLAY */
+.floor-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 10;
+  transition: opacity .35s ease;
+}
+.floor-svg.hidden { opacity: 0; pointer-events: none; }
+.floor-poly {
+  fill: rgba(16, 185, 129, 0.0);
+  stroke: rgba(255, 255, 255, 0.0);
+  stroke-width: 2.5;
+  cursor: pointer;
+  transition: fill .22s ease, stroke .22s ease;
+}
+.floor-poly:hover {
+  fill: rgba(16, 185, 129, 0.22);
+  stroke: rgba(52, 211, 153, 0.92);
+}
+.floor-poly.selected {
+  fill: rgba(16, 185, 129, 0.26);
+  stroke: #34D399;
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.75));
+}
+
+/* FLOATING FLOOR PINS LOCKED INSIDE 16:9 BOX */
+.pins-overlay {
+  position: absolute; inset: 0; z-index: 12; pointer-events: none;
+  transition: opacity .35s ease;
+}
+.pins-overlay.hidden { opacity: 0; pointer-events: none; }
 .floor-pin {
-  position: absolute; transform: translate(-50%, -100%);
-  background: rgba(11, 18, 32, 0.86);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 12px; padding: 7px 11px;
-  pointer-events: auto; cursor: pointer;
+  position: absolute; transform: translate(-50%, -50%);
+  background: rgba(11, 18, 32, 0.82); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 11px;
+  padding: 6px 10px; pointer-events: auto; cursor: pointer;
   transition: all .2s ease; white-space: nowrap;
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.75);
 }
 .floor-pin:hover, .floor-pin.selected {
-  border-color: #10B981;
-  background: rgba(14, 143, 92, 0.92);
-  transform: translate(-50%, -106%) scale(1.04);
+  border-color: #34D399; background: rgba(14, 143, 92, 0.92);
+  transform: translate(-50%, -54%) scale(1.05);
 }
 .pin-top {
   display: flex; align-items: center; gap: 6px;
   font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12px; color: #fff;
 }
-.pin-status {
-  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+.pin-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.pin-dot.ok { background: #34D399; }
+.pin-dot.opt { background: #FBBF24; }
+.pin-dot.last { background: #F87171; }
+.pin-price { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: rgba(255,255,255,0.86); margin-top: 1px; }
+
+/* TOP-LEFT ANGLE SWITCHER PILL */
+.angle-bar {
+  position: fixed; top: 82px; left: 16px; z-index: 25;
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  background: var(--surface); backdrop-filter: blur(16px);
+  border: 1px solid var(--border); border-radius: 13px; padding: 5px;
+  box-shadow: var(--shadow);
 }
-.pin-status.ok { background: #34D399; }
-.pin-status.opt { background: #FBBF24; }
-.pin-status.last { background: #F87171; }
-.pin-price {
-  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: rgba(255,255,255,0.82); margin-top: 2px;
+.angle-btn {
+  padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; color: var(--muted);
+  display: flex; align-items: center; gap: 6px; transition: all .2s ease; white-space: nowrap;
+}
+.angle-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.angle-btn.active {
+  background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2);
 }
 
-/* 3D HUD CONTROLS */
+/* BOTTOM-LEFT UNIT CARD */
 .hud-bottom-left {
   position: fixed; left: 16px; bottom: 16px; z-index: 25;
   width: 340px; max-width: calc(100vw - 32px);
-  background: var(--surface);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  border-radius: 16px; padding: 16px;
+  background: var(--surface); backdrop-filter: blur(18px);
+  border: 1px solid var(--border); border-radius: 16px; padding: 16px;
   box-shadow: var(--shadow);
-  transition: transform .25s ease, opacity .25s ease;
 }
-.unit-badge-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
-}
+.unit-badge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .unit-badge {
   font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
   padding: 3px 8px; border-radius: 999px;
@@ -192,17 +225,11 @@ a { color: inherit; text-decoration: none; }
 }
 .unit-badge.opt { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border-color: rgba(245, 158, 11, 0.35); }
 .unit-badge.last { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.35); }
-.unit-title {
-  font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
-}
-.unit-price {
-  font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #34D399; margin: 4px 0 10px;
-}
-.unit-specs {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
-}
+.unit-title { font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.unit-price { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #34D399; margin: 4px 0 10px; }
+.unit-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .spec-box {
-  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
   border-radius: 10px; padding: 8px; text-align: center;
 }
 .spec-label { font-size: 10px; color: var(--muted); display: block; }
@@ -211,8 +238,7 @@ a { color: inherit; text-decoration: none; }
 .btn-primary {
   padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
   background: linear-gradient(135deg, #10B981, #0E8F5C); color: #fff;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  transition: transform .15s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform .15s ease;
 }
 .btn-primary:hover { transform: translateY(-1px); }
 .btn-sec {
@@ -220,8 +246,9 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: #fff;
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
-.btn-sec:hover { background: rgba(255, 255, 255, 0.13); }
+.btn-sec:hover { background: rgba(255, 255, 255, 0.14); }
 
+/* BOTTOM-CENTER LIGHTING & DRONE CONTROLS */
 .hud-bottom-center {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 24;
   display: flex; align-items: center; gap: 6px;
@@ -234,16 +261,8 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: all .2s ease;
 }
 .ctrl-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
-.ctrl-btn.active { background: rgba(16, 185, 129, 0.2); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+.ctrl-btn.active { background: rgba(16, 185, 129, 0.22); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.38); }
 .ctrl-sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
-
-.drone-hint {
-  position: fixed; top: 82px; left: 16px; z-index: 22;
-  background: rgba(13, 19, 31, 0.72); backdrop-filter: blur(12px);
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 6px 12px; font-size: 11.5px; color: var(--muted);
-  display: flex; align-items: center; gap: 8px;
-}
 
 /* === VIEW 2: BEFORE / AFTER DRONE COMPARISON === */
 .compare-wrap {
@@ -256,13 +275,8 @@ a { color: inherit; text-decoration: none; }
   border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong);
   box-shadow: var(--shadow); background: #0B1220; user-select: none; touch-action: none;
 }
-.compare-img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
-}
-.compare-before-clip {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  clip-path: inset(0 50% 0 0);
-}
+.compare-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.compare-before-clip { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 50% 0 0); }
 .compare-divider {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
   background: #fff; box-shadow: 0 0 24px rgba(16, 185, 129, 0.9);
@@ -276,8 +290,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(16, 185, 129, 0.45);
 }
 .compare-tag {
-  position: absolute; top: 18px; z-index: 11;
-  padding: 8px 14px; border-radius: 999px;
+  position: absolute; top: 18px; z-index: 11; padding: 8px 14px; border-radius: 999px;
   font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12.5px;
   backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22);
 }
@@ -286,8 +299,7 @@ a { color: inherit; text-decoration: none; }
 .compare-bar {
   width: 100%; max-width: 1320px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; padding: 12px 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 18px;
 }
 .compare-stats { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .c-stat strong { display: block; font-family: 'Inter Tight', sans-serif; font-size: 15px; color: #34D399; }
@@ -306,8 +318,7 @@ a { color: inherit; text-decoration: none; }
 }
 .interior-img {
   width: 100%; height: 100%; object-fit: cover;
-  transition: transform 8s ease-in-out, opacity .35s ease;
-  transform: scale(1.0);
+  transition: transform 8s ease-in-out, opacity .35s ease; transform: scale(1.0);
 }
 .interior-img.panning { transform: scale(1.09) translate(-1.8%, -1%); }
 .interior-overlay {
@@ -323,20 +334,14 @@ a { color: inherit; text-decoration: none; }
   font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #34D399; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.08em;
 }
-.room-title {
-  font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px;
-}
+.room-title { font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
 .room-desc { font-size: 13px; color: rgba(248, 250, 252, 0.84); max-width: 560px; margin-top: 4px; }
 
-/* HOTSPOTS */
-.hotspot {
-  position: absolute; z-index: 14; transform: translate(-50%, -50%);
-}
+.hotspot { position: absolute; z-index: 14; transform: translate(-50%, -50%); }
 .hotspot-dot {
   width: 28px; height: 28px; border-radius: 50%;
-  background: rgba(16, 185, 129, 0.92); color: #fff;
-  border: 2px solid #fff; display: grid; place-items: center;
-  font-size: 13px; font-weight: 800;
+  background: rgba(16, 185, 129, 0.92); color: #fff; border: 2px solid #fff;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800;
   box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.25), 0 8px 20px rgba(0,0,0,0.45);
   transition: transform .2s ease;
 }
@@ -345,8 +350,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%) translateY(6px);
   min-width: 210px; background: rgba(11, 18, 32, 0.94); backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 10px 12px;
-  opacity: 0; pointer-events: none; transition: all .2s ease;
-  box-shadow: 0 16px 34px rgba(0,0,0,0.55);
+  opacity: 0; pointer-events: none; transition: all .2s ease; box-shadow: 0 16px 34px rgba(0,0,0,0.55);
 }
 .hotspot:hover .hotspot-tip, .hotspot.open .hotspot-tip {
   opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto;
@@ -379,9 +383,9 @@ a { color: inherit; text-decoration: none; }
 .ai-drawer {
   position: fixed; top: 82px; right: 16px; bottom: 16px; width: 390px; max-width: calc(100vw - 32px);
   z-index: 45; display: flex; flex-direction: column;
-  background: rgba(11, 17, 29, 0.94); backdrop-filter: blur(22px);
+  background: rgba(11, 17, 29, 0.95); backdrop-filter: blur(22px);
   border: 1px solid var(--border-strong); border-radius: 18px;
-  box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.82);
+  box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.85);
   transform: translateX(calc(100% + 28px)); opacity: 0;
   transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .25s ease;
 }
@@ -403,12 +407,8 @@ a { color: inherit; text-decoration: none; }
   display: grid; place-items: center; font-size: 16px; color: var(--muted);
 }
 .ai-close:hover { background: rgba(255,255,255,0.14); color: #fff; }
-.ai-messages {
-  flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
-}
-.msg {
-  max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.5;
-}
+.ai-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
 .msg.bot {
   align-self: flex-start; background: rgba(255, 255, 255, 0.07);
   border: 1px solid var(--border); border-bottom-left-radius: 4px;
@@ -422,47 +422,37 @@ a { color: inherit; text-decoration: none; }
   background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
   font-size: 11.5px; color: #A7F3D0;
 }
-.ai-chips {
-  padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px;
-}
+.ai-chips { padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
   font-size: 11.5px; padding: 6px 10px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #CBD5E1;
   transition: all .15s ease;
 }
 .chip:hover { border-color: #10B981; color: #fff; background: rgba(16, 185, 129, 0.18); }
-.ai-form {
-  padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px;
-}
+.ai-form { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
 .ai-input {
   flex: 1; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
   border-radius: 11px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
 }
 .ai-input:focus { border-color: #10B981; }
-.ai-send {
-  padding: 0 16px; border-radius: 11px; background: #10B981; color: #fff; font-weight: 700; font-size: 13px;
-}
+.ai-send { padding: 0 16px; border-radius: 11px; background: #10B981; color: #fff; font-weight: 700; font-size: 13px; }
 .ai-footer-cta {
-  padding: 9px 14px; border-top: 1px solid var(--border);
-  background: rgba(16, 185, 129, 0.08);
+  padding: 9px 14px; border-top: 1px solid var(--border); background: rgba(16, 185, 129, 0.08);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-size: 11.5px; color: #CBD5E1; border-radius: 0 0 18px 18px;
 }
-.ai-footer-cta a {
-  color: #34D399; font-weight: 700; white-space: nowrap;
-}
+.ai-footer-cta a { color: #34D399; font-weight: 700; white-space: nowrap; }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .brand-sub { display: none; }
-  .hud-bottom-center { left: auto; right: 16px; transform: none; flex-wrap: wrap; max-width: 260px; }
+  .hud-bottom-center { left: auto; right: 16px; transform: none; flex-wrap: wrap; max-width: 310px; }
 }
 @media (max-width: 780px) {
   .topbar { top: 10px; left: 10px; right: 10px; padding: 8px 10px; flex-wrap: wrap; gap: 8px; }
   .mode-tabs { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; }
   .mode-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 11.5px; }
   .btn-ghost.hide-sm { display: none; }
-  .drone-hint { top: 118px; left: 10px; font-size: 10.5px; }
+  .angle-bar { top: 118px; left: 10px; right: 10px; justify-content: center; }
   .hud-bottom-left { left: 10px; right: 10px; bottom: 68px; width: auto; padding: 12px; }
   .hud-bottom-center { left: 10px; right: 10px; bottom: 10px; transform: none; max-width: none; justify-content: center; overflow-x: auto; }
   .compare-wrap, .interior-wrap { padding: 118px 10px 10px; }
@@ -480,14 +470,14 @@ a { color: inherit; text-decoration: none; }
     <div class="brand-text">
       <div class="brand-title">
         <span id="projectNameTitle">Vela Urla Residences</span>
-        <span class="brand-pill">3D CANLI DEMO</span>
+        <span class="brand-pill">FOTOGERÇEKÇİ 3D</span>
       </div>
-      <div class="brand-sub">Operis AI · İnşaat 3D Drone &amp; Dijital Satış Ofisi</div>
+      <div class="brand-sub">Operis AI · İnşaat Drone Vitrini &amp; Dijital Satış Ofisi</div>
     </div>
   </div>
 
   <nav class="mode-tabs" aria-label="Görünüm Modları">
-    <button class="mode-tab active" data-view="drone">🚁 3D Drone &amp; Katlar</button>
+    <button class="mode-tab active" data-view="drone">🚁 Drone &amp; Kat Seçimi</button>
     <button class="mode-tab" data-view="compare">⚡ Şantiye → Bitmiş</button>
     <button class="mode-tab" data-view="interior">🛋️ İç Mekan Turu</button>
   </nav>
@@ -501,22 +491,47 @@ a { color: inherit; text-decoration: none; }
 </header>
 
 <main class="stage">
-  <!-- VIEW 1: 3D DRONE & FLOOR SELECTOR -->
+  <!-- VIEW 1: PHOTOREALISTIC MULTI-ANGLE DRONE & FLOOR SELECTOR -->
   <section class="view active" id="view-drone">
-    <div id="canvas3d"></div>
-    <div id="pinsLayer"></div>
+    <div class="drone-viewport" id="droneViewport">
+      <div class="drone-canvas-box floating" id="droneBox">
+        <!-- Pixel-aligned Main Drone Lighting Layers -->
+        <img class="drone-layer" id="imgDay" src="assets/insaat/drone_gunduz.jpg" alt="Gündüz Fotogerçekçi Drone Görünümü">
+        <img class="drone-layer visible" id="imgSunset" src="assets/insaat/bitmis.jpg" alt="Gün Batımı Fotogerçekçi Drone Görünümü">
+        <img class="drone-layer" id="imgNight" src="assets/insaat/drone_gece.jpg" alt="Gece Işıklı Fotogerçekçi Drone Görünümü">
+        <!-- Additional Photorealistic Drone Angles -->
+        <img class="drone-layer" id="imgAerial" src="assets/insaat/drone_kusbakisi.jpg" alt="Kuşbakışı Çatı Drone Görünümü">
+        <img class="drone-layer" id="imgPool" src="assets/insaat/drone_havuz.jpg" alt="Havuz Başı Mimari Cephe Görünümü">
 
-    <div class="drone-hint">
-      <span>🖱️ Sürükle: 360° Drone</span>
-      <span>•</span>
-      <span>🔍 Tekerlek: Yakınlaş</span>
-      <span>•</span>
-      <span>🏢 Kata Tıkla: Daire Seç</span>
+        <!-- Pixel-Locked Interactive SVG Architectural Floor Polygons (Main Drone View) -->
+        <svg class="floor-svg" id="floorSvg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="İnteraktif Kat Seçimi">
+          <!-- Floor 4: Penthouse -->
+          <polygon class="floor-poly" data-unit="3" points="392,158 1030,180 1126,246 1126,282 478,272 296,262" />
+          <!-- Floor 3: 2. Kat -->
+          <polygon class="floor-poly" data-unit="2" points="296,294 478,302 1126,304 1126,386 478,412 296,368" />
+          <!-- Floor 2: 1. Kat -->
+          <polygon class="floor-poly" data-unit="1" points="296,382 478,422 1126,404 1126,496 478,536 296,472" />
+          <!-- Floor 1: Zemin Bahçe Dubleks -->
+          <polygon class="floor-poly selected" data-unit="0" points="282,482 478,546 1126,506 1126,608 478,684 282,586" />
+        </svg>
+
+        <!-- Pixel-Locked Floating Floor Pins -->
+        <div class="pins-overlay" id="pinsOverlay"></div>
+      </div>
+    </div>
+    <div class="drone-vignette"></div>
+
+    <!-- CAMERA ANGLE SELECTOR -->
+    <div class="angle-bar" aria-label="Drone Kamera Açıları">
+      <button class="angle-btn active" data-angle="main">🚁 Ana Drone (Kat Seç)</button>
+      <button class="angle-btn" data-angle="aerial">🦅 Kuşbakışı Çatı</button>
+      <button class="angle-btn" data-angle="pool">🏊 Havuz Cephesi</button>
     </div>
 
+    <!-- SELECTED UNIT CARD -->
     <aside class="hud-bottom-left" id="unitCard">
       <div class="unit-badge-row">
-        <span class="unit-badge" id="uStatus">MÜSAİT · TOPRAKTAN SATIŞ</span>
+        <span class="unit-badge" id="uStatus">MÜSAİT · BAHÇE KULLANIMLI</span>
         <span style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;" id="uDelivery">Teslim: Ara 2027</span>
       </div>
       <div class="unit-title" id="uTitle">Daire 1 · Bahçe Dubleks</div>
@@ -532,13 +547,14 @@ a { color: inherit; text-decoration: none; }
       </div>
     </aside>
 
-    <div class="hud-bottom-center">
-      <button class="ctrl-btn active" data-light="day">☀️ Gündüz</button>
-      <button class="ctrl-btn" data-light="sunset">🌅 Gün Batımı</button>
-      <button class="ctrl-btn" data-light="night">🌙 Gece</button>
+    <!-- LIGHTING & DRONE MOTION BAR -->
+    <div class="hud-bottom-center" id="lightBar">
+      <button class="ctrl-btn" data-light="day">☀️ Gündüz</button>
+      <button class="ctrl-btn active" data-light="sunset">🌅 Gün Batımı</button>
+      <button class="ctrl-btn" data-light="night">🌙 Gece Işıklı</button>
       <div class="ctrl-sep"></div>
-      <button class="ctrl-btn active" id="btnOrbit">🚁 Drone Turu</button>
-      <button class="ctrl-btn" id="btnResetCam">↺ Sıfırla</button>
+      <button class="ctrl-btn active" id="btnFloat">🚁 Drone Süzülüşü</button>
+      <button class="ctrl-btn" id="btnResetZoom">↺ Tam Kadraj</button>
     </div>
   </section>
 
@@ -631,64 +647,53 @@ a { color: inherit; text-decoration: none; }
 </aside>
 
 <script>
-// === PROJECT PERSONALIZATION VIA URL (?proje=...) ===
+// === PROJECT PERSONALIZATION (?proje=...) ===
 const params = new URLSearchParams(window.location.search);
 const PROJECT_NAME = (params.get("proje") || "Vela Urla Residences").trim().slice(0, 48);
 document.getElementById("projectNameTitle").textContent = PROJECT_NAME;
-document.title = `${PROJECT_NAME} — Operis AI 3D Dijital Satış Ofisi`;
+document.title = `${PROJECT_NAME} — Operis AI Fotogerçekçi 3D Dijital Satış Ofisi`;
 
-// === UNITS DATA ===
+// === UNITS DATA (PIXEL-LOCKED % COORDS ON 16:9 MAIN DRONE IMAGE) ===
 const UNITS = [
   {
-    id: 0, floorY: 1.5, pinY: 2.2,
+    id: 0, pinX: 66, pinY: 63, zoomOrigin: "54% 62%",
     code: "Daire 1 · Bahçe Dubleks",
     plan: "3+1", area: "172 m²", down: "%35",
     price: "16.900.000 ₺", delivery: "Teslim: Ara 2027",
     status: "MÜSAİT · BAHÇE KULLANIMLI", statusClass: "ok",
-    camPos: { x: 13.5, y: 6.2, z: 14.5 }, targetY: 2.0,
-    roomKey: "teras",
-    summary: "Özel 65 m² bahçe terası ve sonsuzluk havuzuna doğrudan erişimli 3+1 bahçe dubleks."
+    roomKey: "teras"
   },
   {
-    id: 1, floorY: 4.5, pinY: 5.2,
+    id: 1, pinX: 74, pinY: 50, zoomOrigin: "54% 50%",
     code: "Daire 2 · 1. Kat Ege Manzara",
     plan: "3+1", area: "148 m²", down: "%35",
     price: "13.400.000 ₺", delivery: "Teslim: Ara 2027",
     status: "MÜSAİT · LANSMAN FİYATI", statusClass: "ok",
-    camPos: { x: 15.5, y: 8.5, z: 13.5 }, targetY: 4.8,
-    roomKey: "salon",
-    summary: "Geniş köşe balkonlu, ada mutfaklı ve zeytinlik/deniz manzaralı 3+1 daire."
+    roomKey: "salon"
   },
   {
-    id: 2, floorY: 7.5, pinY: 8.2,
+    id: 2, pinX: 25, pinY: 38, zoomOrigin: "52% 39%",
     code: "Daire 3 · 2. Kat Köşe Suit",
     plan: "3+1", area: "154 m²", down: "%35",
     price: "14.200.000 ₺", delivery: "Teslim: Ara 2027",
     status: "OPSİYONLU · YÜKSEK TALEP", statusClass: "opt",
-    camPos: { x: -14.5, y: 11.0, z: 14.0 }, targetY: 7.5,
-    roomKey: "mutfak",
-    summary: "Çift cephe güneş alan, ebeveyn giyinme odalı ve akıllı ev sistemli 3+1 köşe suit."
+    roomKey: "mutfak"
   },
   {
-    id: 3, floorY: 10.5, pinY: 11.4,
+    id: 3, pinX: 73, pinY: 26, zoomOrigin: "54% 25%",
     code: "Daire 4 · Çatı Penthouse",
     plan: "4+1", area: "215 m²", down: "%40",
     price: "22.800.000 ₺", delivery: "Teslim: Ara 2027",
     status: "SON 1 DAİRE · PANORAMİK", statusClass: "last",
-    camPos: { x: 14.0, y: 15.0, z: 15.0 }, targetY: 10.5,
-    roomKey: "yatak",
-    summary: "Özel ahşap pergoleli çatı terası, 360° Urla deniz manzarası ve özel asansör erişimli 4+1 penthouse."
+    roomKey: "yatak"
   }
 ];
-
 let selectedUnitIdx = 0;
 
-// === INTERIOR ROOMS DATA ===
+// === INTERIOR ROOMS ===
 const ROOMS = [
   {
-    key: "salon",
-    name: "Salon & Yaşam",
-    area: "48 m²",
+    key: "salon", name: "Salon & Yaşam", area: "48 m²",
     kicker: "SALON & YAŞAM ALANI · 48 M²",
     title: "Yerden Tavana Ege Manzaralı Salon",
     desc: "Doğal Denizli traverten duvar kaplama, gizli sıcak LED tavan bandı ve bahçe terasına açılan ısı yalıtımlı sürme cam cephe.",
@@ -700,9 +705,7 @@ const ROOMS = [
     ]
   },
   {
-    key: "mutfak",
-    name: "Ada Mutfak",
-    area: "24 m²",
+    key: "mutfak", name: "Ada Mutfak", area: "24 m²",
     kicker: "ADA MUTFAK & YEMEK · 24 M²",
     title: "Mermer Adalı Şef Mutfağı",
     desc: "Calacatta mermer ada tezgah, oluklu sıcak meşe dolaplar ve tam ankastre mat siyah cihaz seti teslimata dahildir.",
@@ -713,9 +716,7 @@ const ROOMS = [
     ]
   },
   {
-    key: "yatak",
-    name: "Ebeveyn Suit",
-    area: "31 m²",
+    key: "yatak", name: "Ebeveyn Suit", area: "31 m²",
     kicker: "EBEVEYN YATAK ODASI & BALKON · 31 M²",
     title: "Gün Batımı Manzaralı Ebeveyn Suiti",
     desc: "Özel giyinme odası, ebeveyn banyosu ve gün batımına bakan geniş özel balkon çıkışıyla otel konforu.",
@@ -726,9 +727,7 @@ const ROOMS = [
     ]
   },
   {
-    key: "teras",
-    name: "Havuz & Teras",
-    area: "65 m²",
+    key: "teras", name: "Havuz & Teras", area: "65 m²",
     kicker: "SONSUZLUK HAVUZU & LOUNGE · 65 M²",
     title: "Akşam Ateş Çukuru & Sonsuzluk Havuzu",
     desc: "Isıtmalı tuzlu su sonsuzluk havuzu, gömme ateş çukuru oturma grubu ve profesyonel peyzaj aydınlatması.",
@@ -747,17 +746,85 @@ const views = {
   compare: document.getElementById("view-compare"),
   interior: document.getElementById("view-interior")
 };
-let activeView = "drone";
-
 function switchView(name) {
-  activeView = name;
   modeTabs.forEach(t => t.classList.toggle("active", t.dataset.view === name));
   Object.entries(views).forEach(([k, el]) => el.classList.toggle("active", k === name));
 }
 modeTabs.forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
 
-// === UNIT CARD UPDATE ===
-function selectUnit(idx, focusCamera = true) {
+// === PHOTOREALISTIC DRONE STUDIO CONTROLS ===
+const droneBox = document.getElementById("droneBox");
+const floorSvg = document.getElementById("floorSvg");
+const pinsOverlay = document.getElementById("pinsOverlay");
+const layers = {
+  day: document.getElementById("imgDay"),
+  sunset: document.getElementById("imgSunset"),
+  night: document.getElementById("imgNight"),
+  aerial: document.getElementById("imgAerial"),
+  pool: document.getElementById("imgPool")
+};
+
+let currentAngle = "main";
+let currentLight = "sunset";
+let floatEnabled = true;
+
+function renderDroneLayer() {
+  Object.values(layers).forEach(img => img.classList.remove("visible"));
+  if (currentAngle === "main") {
+    layers[currentLight].classList.add("visible");
+    floorSvg.classList.remove("hidden");
+    pinsOverlay.classList.remove("hidden");
+  } else if (currentAngle === "aerial") {
+    layers.aerial.classList.add("visible");
+    floorSvg.classList.add("hidden");
+    pinsOverlay.classList.add("hidden");
+  } else {
+    layers.pool.classList.add("visible");
+    floorSvg.classList.add("hidden");
+    pinsOverlay.classList.add("hidden");
+  }
+}
+
+document.querySelectorAll("[data-angle]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentAngle = btn.dataset.angle;
+    document.querySelectorAll("[data-angle]").forEach(b => b.classList.toggle("active", b.dataset.angle === currentAngle));
+    resetZoom();
+    renderDroneLayer();
+  });
+});
+
+document.querySelectorAll("[data-light]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentLight = btn.dataset.light;
+    if (currentAngle !== "main") {
+      currentAngle = "main";
+      document.querySelectorAll("[data-angle]").forEach(b => b.classList.toggle("active", b.dataset.angle === "main"));
+    }
+    document.querySelectorAll("[data-light]").forEach(b => b.classList.toggle("active", b.dataset.light === currentLight));
+    renderDroneLayer();
+  });
+});
+
+// Build Floating Pins inside 16:9 canvas box
+UNITS.forEach((u, idx) => {
+  const el = document.createElement("button");
+  el.className = "floor-pin" + (idx === 0 ? " selected" : "");
+  el.style.left = u.pinX + "%";
+  el.style.top = u.pinY + "%";
+  el.innerHTML = `
+    <div class="pin-top"><span class="pin-dot ${u.statusClass}"></span>${u.code.split("·")[0].trim()} · ${u.plan}</div>
+    <div class="pin-price">${u.price}</div>
+  `;
+  el.addEventListener("click", () => selectUnit(idx, true));
+  pinsOverlay.appendChild(el);
+});
+
+document.querySelectorAll(".floor-poly").forEach(poly => {
+  poly.addEventListener("click", () => selectUnit(Number(poly.dataset.unit), true));
+});
+
+function selectUnit(idx, zoomIn = false) {
   selectedUnitIdx = idx;
   const u = UNITS[idx];
   const st = document.getElementById("uStatus");
@@ -770,14 +837,48 @@ function selectUnit(idx, focusCamera = true) {
   document.getElementById("uArea").textContent = u.area;
   document.getElementById("uDown").textContent = u.down;
 
+  document.querySelectorAll(".floor-poly").forEach(p => p.classList.toggle("selected", Number(p.dataset.unit) === idx));
   document.querySelectorAll(".floor-pin").forEach((p, i) => p.classList.toggle("selected", i === idx));
-  if (typeof highlightFloorMesh === "function") highlightFloorMesh(idx);
-  if (focusCamera && typeof focusCameraOnUnit === "function") focusCameraOnUnit(u);
+
+  if (zoomIn && currentAngle === "main") {
+    floatEnabled = false;
+    droneBox.classList.remove("floating");
+    document.getElementById("btnFloat").classList.remove("active");
+    droneBox.style.transformOrigin = u.zoomOrigin;
+    droneBox.style.transform = "scale(1.22)";
+  }
 }
 
+function resetZoom() {
+  droneBox.style.transformOrigin = "50% 50%";
+  droneBox.style.transform = "scale(1)";
+}
+
+document.getElementById("btnFloat").addEventListener("click", e => {
+  floatEnabled = !floatEnabled;
+  e.currentTarget.classList.toggle("active", floatEnabled);
+  resetZoom();
+  droneBox.classList.toggle("floating", floatEnabled);
+});
+document.getElementById("btnResetZoom").addEventListener("click", () => {
+  floatEnabled = false;
+  droneBox.classList.remove("floating");
+  document.getElementById("btnFloat").classList.remove("active");
+  resetZoom();
+});
+
+// Subtle mouse parallax when not zoomed/floating
+const droneViewport = document.getElementById("droneViewport");
+droneViewport.addEventListener("pointermove", e => {
+  if (floatEnabled || droneBox.style.transform.includes("1.22")) return;
+  const nx = (e.clientX / window.innerWidth - 0.5) * -1.8;
+  const ny = (e.clientY / window.innerHeight - 0.5) * -1.4;
+  droneBox.style.transform = `scale(1.04) translate(${nx.toFixed(2)}%, ${ny.toFixed(2)}%)`;
+});
+
+// Unit Card CTA buttons
 document.getElementById("btnGoInterior").addEventListener("click", () => {
-  const u = UNITS[selectedUnitIdx];
-  selectRoom(u.roomKey);
+  selectRoom(UNITS[selectedUnitIdx].roomKey);
   switchView("interior");
 });
 document.getElementById("btnAskUnit").addEventListener("click", () => {
@@ -798,43 +899,33 @@ document.getElementById("btnRoomAsk").addEventListener("click", () => {
 const compareStage = document.getElementById("compareStage");
 const beforeClip = document.getElementById("beforeClip");
 const compareDivider = document.getElementById("compareDivider");
-let sliderPct = 50;
-let isSliding = false;
-let autoSlideAnim = null;
+let isSliding = false, autoSlideAnim = null;
 
 function setSlider(pct) {
-  sliderPct = Math.max(4, Math.min(96, pct));
-  beforeClip.style.clipPath = `inset(0 ${100 - sliderPct}% 0 0)`;
-  compareDivider.style.left = `${sliderPct}%`;
+  const clamped = Math.max(4, Math.min(96, pct));
+  beforeClip.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+  compareDivider.style.left = `${clamped}%`;
 }
 function updateSliderFromEvent(e) {
   const rect = compareStage.getBoundingClientRect();
   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const pct = ((clientX - rect.left) / rect.width) * 100;
-  setSlider(pct);
+  setSlider(((clientX - rect.left) / rect.width) * 100);
 }
 compareStage.addEventListener("pointerdown", e => {
   if (autoSlideAnim) { cancelAnimationFrame(autoSlideAnim); autoSlideAnim = null; }
-  isSliding = true;
-  compareStage.setPointerCapture(e.pointerId);
-  updateSliderFromEvent(e);
+  isSliding = true; compareStage.setPointerCapture(e.pointerId); updateSliderFromEvent(e);
 });
 compareStage.addEventListener("pointermove", e => { if (isSliding) updateSliderFromEvent(e); });
 compareStage.addEventListener("pointerup", () => { isSliding = false; });
 
 document.getElementById("btnAutoSlide").addEventListener("click", () => {
   if (autoSlideAnim) cancelAnimationFrame(autoSlideAnim);
-  const start = performance.now();
-  const duration = 3400;
+  const start = performance.now(), duration = 3400;
   function step(now) {
     const t = Math.min(1, (now - start) / duration);
-    // Sweep 88% -> 10% -> 50%
-    const val = t < 0.65
-      ? 88 - (78 * (t / 0.65))
-      : 10 + (40 * ((t - 0.65) / 0.35));
+    const val = t < 0.65 ? 88 - 78 * (t / 0.65) : 10 + 40 * ((t - 0.65) / 0.35);
     setSlider(val);
-    if (t < 1) autoSlideAnim = requestAnimationFrame(step);
-    else autoSlideAnim = null;
+    if (t < 1) autoSlideAnim = requestAnimationFrame(step); else autoSlideAnim = null;
   }
   autoSlideAnim = requestAnimationFrame(step);
 });
@@ -849,10 +940,7 @@ ROOMS.forEach(r => {
   const btn = document.createElement("button");
   btn.className = "room-card";
   btn.dataset.room = r.key;
-  btn.innerHTML = `
-    <img class="room-thumb" src="${r.img}" alt="${r.name}">
-    <div class="room-meta"><strong>${r.name}</strong><span>${r.area}</span></div>
-  `;
+  btn.innerHTML = `<img class="room-thumb" src="${r.img}" alt="${r.name}"><div class="room-meta"><strong>${r.name}</strong><span>${r.area}</span></div>`;
   btn.addEventListener("click", () => selectRoom(r.key));
   roomSwitcher.appendChild(btn);
 });
@@ -862,28 +950,18 @@ function selectRoom(key) {
   document.querySelectorAll(".room-card").forEach(c => c.classList.toggle("active", c.dataset.room === r.key));
   interiorImg.style.opacity = "0.25";
   setTimeout(() => {
-    interiorImg.src = r.img;
-    interiorImg.alt = r.title;
-    interiorImg.style.opacity = "1";
-    interiorImg.classList.remove("panning");
-    void interiorImg.offsetWidth;
+    interiorImg.src = r.img; interiorImg.alt = r.title; interiorImg.style.opacity = "1";
+    interiorImg.classList.remove("panning"); void interiorImg.offsetWidth;
     if (panEnabled) interiorImg.classList.add("panning");
   }, 150);
-
   document.getElementById("roomKicker").textContent = r.kicker;
   document.getElementById("roomTitle").textContent = r.title;
   document.getElementById("roomDesc").textContent = r.desc;
-
   hotspotsLayer.innerHTML = "";
   r.hotspots.forEach(h => {
     const el = document.createElement("div");
-    el.className = "hotspot";
-    el.style.left = h.x + "%";
-    el.style.top = h.y + "%";
-    el.innerHTML = `
-      <button class="hotspot-dot" type="button" aria-label="${h.title}">+</button>
-      <div class="hotspot-tip"><strong>${h.title}</strong><span>${h.text}</span></div>
-    `;
+    el.className = "hotspot"; el.style.left = h.x + "%"; el.style.top = h.y + "%";
+    el.innerHTML = `<button class="hotspot-dot" type="button" aria-label="${h.title}">+</button><div class="hotspot-tip"><strong>${h.title}</strong><span>${h.text}</span></div>`;
     el.querySelector(".hotspot-dot").addEventListener("click", () => el.classList.toggle("open"));
     hotspotsLayer.appendChild(el);
   });
@@ -895,407 +973,6 @@ document.getElementById("btnTogglePan").addEventListener("click", e => {
   interiorImg.classList.toggle("panning", panEnabled);
   e.currentTarget.textContent = `🎥 Sinematik Hareket: ${panEnabled ? "Açık" : "Kapalı"}`;
 });
-
-// === THREE.JS 3D ARCHITECTURAL DRONE SCENE ===
-let highlightFloorMesh, focusCameraOnUnit;
-(function init3D() {
-  const container = document.getElementById("canvas3d");
-  if (!window.THREE) return;
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xCBE4F9);
-  scene.fog = new THREE.FogExp2(0xCBE4F9, 0.0115);
-
-  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 220);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-  container.appendChild(renderer.domElement);
-
-  // LIGHTS
-  const hemiLight = new THREE.HemisphereLight(0xE0F2FE, 0x7C6A58, 0.72);
-  scene.add(hemiLight);
-
-  const sunLight = new THREE.DirectionalLight(0xFFF6E5, 1.45);
-  sunLight.position.set(22, 28, 18);
-  sunLight.castShadow = true;
-  sunLight.shadow.mapSize.width = 2048;
-  sunLight.shadow.mapSize.height = 2048;
-  sunLight.shadow.camera.near = 2;
-  sunLight.shadow.camera.far = 90;
-  sunLight.shadow.camera.left = -26;
-  sunLight.shadow.camera.right = 26;
-  sunLight.shadow.camera.top = 26;
-  sunLight.shadow.camera.bottom = -26;
-  sunLight.shadow.bias = -0.0005;
-  scene.add(sunLight);
-
-  const fillLight = new THREE.DirectionalLight(0x93C5FD, 0.35);
-  fillLight.position.set(-18, 12, -16);
-  scene.add(fillLight);
-
-  // MATERIALS
-  const matGround = new THREE.MeshStandardMaterial({ color: 0x4A6B46, roughness: 0.92 });
-  const matDeck = new THREE.MeshStandardMaterial({ color: 0xDFD5C5, roughness: 0.78 });
-  const matRoad = new THREE.MeshStandardMaterial({ color: 0x2A313D, roughness: 0.88 });
-  const matPlaster = new THREE.MeshStandardMaterial({ color: 0xF5F2EB, roughness: 0.58 });
-  const matTravertine = new THREE.MeshStandardMaterial({ color: 0xD6C7B2, roughness: 0.72 });
-  const matWood = new THREE.MeshStandardMaterial({ color: 0x8F5E38, roughness: 0.62 });
-  const matBronze = new THREE.MeshStandardMaterial({ color: 0x24272D, roughness: 0.35, metalness: 0.65 });
-  const matGlass = new THREE.MeshPhysicalMaterial({
-    color: 0x8CC4E8, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.58
-  });
-  const matRailGlass = new THREE.MeshPhysicalMaterial({
-    color: 0xBCE3FA, roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.36
-  });
-  const matInteriorGlow = new THREE.MeshStandardMaterial({
-    color: 0xFDE68A, emissive: 0xFFB84D, emissiveIntensity: 0.18, roughness: 0.8
-  });
-  const matPool = new THREE.MeshStandardMaterial({
-    color: 0x06B6D4, emissive: 0x0891B2, emissiveIntensity: 0.25, roughness: 0.12, metalness: 0.15
-  });
-
-  // SITE / LANDSCAPE
-  const ground = new THREE.Mesh(new THREE.CylinderGeometry(48, 48, 0.6, 48), matGround);
-  ground.position.y = -0.3;
-  ground.receiveShadow = true;
-  scene.add(ground);
-
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(22, 0.36, 19), matDeck);
-  plinth.position.set(0, 0.18, 1.5);
-  plinth.receiveShadow = true;
-  scene.add(plinth);
-
-  const road = new THREE.Mesh(new THREE.BoxGeometry(44, 0.08, 4.2), matRoad);
-  road.position.set(0, 0.04, 13.5);
-  road.receiveShadow = true;
-  scene.add(road);
-
-  // INFINITY POOL
-  const poolFrame = new THREE.Mesh(new THREE.BoxGeometry(10.6, 0.42, 4.6), matTravertine);
-  poolFrame.position.set(0, 0.26, 7.6);
-  poolFrame.receiveShadow = true;
-  scene.add(poolFrame);
-
-  const poolWater = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.3, 3.8), matPool);
-  poolWater.position.set(0, 0.36, 7.6);
-  scene.add(poolWater);
-
-  const poolLight = new THREE.PointLight(0x22D3EE, 0.0, 14);
-  poolLight.position.set(0, 1.2, 7.6);
-  scene.add(poolLight);
-
-  // SUN LOUNGERS
-  [-3.8, -2.4, 2.4, 3.8].forEach(lx => {
-    const bed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.22, 1.85), matPlaster);
-    bed.position.set(lx, 0.48, 4.8);
-    bed.castShadow = true;
-    scene.add(bed);
-  });
-
-  // BUILDING GROUP & 4 SELECTABLE FLOORS
-  const building = new THREE.Group();
-  scene.add(building);
-  const floorHighlightMeshes = [];
-
-  for (let f = 0; f < 4; f++) {
-    const yBase = 0.36 + f * 3.0;
-    const isGround = f === 0;
-    const isPent = f === 3;
-    const width = isPent ? 11.4 : 13.2;
-    const depth = isPent ? 7.6 : 8.6;
-
-    // Slab
-    const slab = new THREE.Mesh(
-      new THREE.BoxGeometry(width + 1.4, 0.32, depth + 2.0),
-      isGround ? matTravertine : matPlaster
-    );
-    slab.position.set(0, yBase + 2.84, 0.3);
-    slab.castShadow = true;
-    slab.receiveShadow = true;
-    building.add(slab);
-
-    // Wood soffit under balcony
-    const soffit = new THREE.Mesh(new THREE.BoxGeometry(width + 1.1, 0.08, 1.9), matWood);
-    soffit.position.set(0, yBase + 2.66, depth / 2 + 0.35);
-    building.add(soffit);
-
-    // Core structure (interior warm glow box)
-    const core = new THREE.Mesh(new THREE.BoxGeometry(width - 0.5, 2.55, depth - 0.5), matInteriorGlow);
-    core.position.set(0, yBase + 1.4, -0.2);
-    building.add(core);
-
-    // Architectural side walls (travertine on ground, crisp white plaster above)
-    const wallMat = isGround ? matTravertine : matPlaster;
-    [-width / 2, width / 2].forEach(wx => {
-      const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.72, depth), wallMat);
-      sideWall.position.set(wx, yBase + 1.42, -0.2);
-      sideWall.castShadow = true;
-      sideWall.receiveShadow = true;
-      building.add(sideWall);
-    });
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(width, 2.72, 0.4), wallMat);
-    backWall.position.set(0, yBase + 1.42, -depth / 2 - 0.2);
-    backWall.castShadow = true;
-    building.add(backWall);
-
-    // Front floor-to-ceiling glass + dark bronze mullions
-    const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(width - 0.4, 2.56, 0.08), matGlass);
-    frontGlass.position.set(0, yBase + 1.4, depth / 2 - 0.25);
-    building.add(frontGlass);
-
-    for (let m = -2; m <= 2; m++) {
-      const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.68, 0.16), matBronze);
-      mullion.position.set(m * (width / 5.2), yBase + 1.42, depth / 2 - 0.22);
-      building.add(mullion);
-    }
-
-    // Balcony glass railing
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(width + 1.1, 0.92, 0.07), matRailGlass);
-    rail.position.set(0, yBase + 0.62, depth / 2 + 1.2);
-    building.add(rail);
-
-    const railCap = new THREE.Mesh(new THREE.BoxGeometry(width + 1.16, 0.07, 0.11), matBronze);
-    railCap.position.set(0, yBase + 1.08, depth / 2 + 1.2);
-    building.add(railCap);
-
-    // Selection highlight ring per floor
-    const hlMat = new THREE.MeshBasicMaterial({
-      color: 0x10B981, transparent: true, opacity: f === 0 ? 0.85 : 0.0
-    });
-    const hlRing = new THREE.Mesh(new THREE.BoxGeometry(width + 1.65, 0.14, depth + 2.25), hlMat);
-    hlRing.position.set(0, yBase + 0.08, 0.3);
-    building.add(hlRing);
-    floorHighlightMeshes.push(hlMat);
-  }
-
-  // ROOFTOP PERGOLA (OAK WOOD)
-  const roofY = 0.36 + 4 * 3.0;
-  for (let i = -4; i <= 4; i++) {
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 6.4), matWood);
-    beam.position.set(i * 1.15, roofY + 2.35, -0.2);
-    beam.castShadow = true;
-    building.add(beam);
-  }
-  [[-4.8, -3.1], [4.8, -3.1], [-4.8, 2.7], [4.8, 2.7]].forEach(([px, pz]) => {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.4, 0.24), matBronze);
-    post.position.set(px, roofY + 1.18, pz);
-    post.castShadow = true;
-    building.add(post);
-  });
-
-  // OLIVE / MEDITERRANEAN TREES
-  const matTrunk = new THREE.MeshStandardMaterial({ color: 0x5C4636, roughness: 0.95 });
-  const matFoliage = new THREE.MeshStandardMaterial({ color: 0x557A46, roughness: 0.85 });
-  const treeCoords = [
-    [-10.2, 6.2, 1.1], [-11.5, 1.2, 1.25], [-9.8, -5.5, 1.0],
-    [10.2, 6.4, 1.15], [11.6, 0.8, 1.3], [9.5, -5.8, 1.05],
-    [-6.2, 9.6, 0.85], [6.5, 9.5, 0.9]
-  ];
-  treeCoords.forEach(([tx, tz, sc]) => {
-    const g = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * sc, 0.24 * sc, 1.9 * sc, 7), matTrunk);
-    trunk.position.y = 0.95 * sc;
-    trunk.castShadow = true;
-    g.add(trunk);
-    const crown1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15 * sc, 1), matFoliage);
-    crown1.position.set(0, 2.35 * sc, 0);
-    crown1.scale.set(1.2, 0.82, 1.1);
-    crown1.castShadow = true;
-    g.add(crown1);
-    const crown2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8 * sc, 1), matFoliage);
-    crown2.position.set(0.55 * sc, 2.0 * sc, 0.35 * sc);
-    crown2.castShadow = true;
-    g.add(crown2);
-    g.position.set(tx, 0, tz);
-    scene.add(g);
-  });
-
-  // GARDEN BOLLARD LIGHTS
-  const bollardLights = [];
-  const matLampHead = new THREE.MeshStandardMaterial({ color: 0xFEF3C7, emissive: 0xFBBF24, emissiveIntensity: 0.2 });
-  [[-6.4, 10.6], [-2.5, 10.6], [2.5, 10.6], [6.4, 10.6]].forEach(([bx, bz]) => {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.8, 8), matBronze);
-    post.position.set(bx, 0.4, bz);
-    scene.add(post);
-    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.16, 8), matLampHead);
-    head.position.set(bx, 0.82, bz);
-    scene.add(head);
-    const pl = new THREE.PointLight(0xFBBF24, 0, 7);
-    pl.position.set(bx, 1.0, bz);
-    scene.add(pl);
-    bollardLights.push(pl);
-  });
-
-  // STYLIZED MODERN SUV ON DRIVEWAY
-  const car = new THREE.Group();
-  const carBody = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.72, 1.75), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.7, roughness: 0.25 }));
-  carBody.position.y = 0.58;
-  carBody.castShadow = true;
-  car.add(carBody);
-  const carCab = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.56, 1.5), matGlass);
-  carCab.position.set(-0.15, 1.15, 0);
-  car.add(carCab);
-  car.position.set(-5.8, 0.08, 13.5);
-  scene.add(car);
-
-  // FLOATING 3D PINS FOR EACH FLOOR
-  const pinsLayer = document.getElementById("pinsLayer");
-  const pinEls = UNITS.map((u, idx) => {
-    const el = document.createElement("button");
-    el.className = "floor-pin" + (idx === 0 ? " selected" : "");
-    el.innerHTML = `
-      <div class="pin-top"><span class="pin-status ${u.statusClass}"></span>${u.code.split("·")[0].trim()} · ${u.plan}</div>
-      <div class="pin-price">${u.price}</div>
-    `;
-    el.addEventListener("click", () => selectUnit(idx, true));
-    pinsLayer.appendChild(el);
-    return el;
-  });
-
-  // CAMERA ORBIT CONTROLS (SMOOTH CUSTOM DRONE CONTROLLER)
-  let theta = 0.58;
-  let phi = 1.08;
-  let radius = 34.0;
-  let targetY = 6.0;
-  let desiredTheta = theta, desiredPhi = phi, desiredRadius = radius, desiredTargetY = targetY;
-  let autoOrbit = true;
-  let dragging = false, lastX = 0, lastY = 0;
-
-  container.addEventListener("pointerdown", e => {
-    dragging = true; lastX = e.clientX; lastY = e.clientY;
-    autoOrbit = false;
-    document.getElementById("btnOrbit").classList.remove("active");
-  });
-  window.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
-    desiredTheta -= dx * 0.0065;
-    desiredPhi = Math.max(0.32, Math.min(1.42, desiredPhi - dy * 0.0055));
-  });
-  window.addEventListener("pointerup", () => { dragging = false; });
-  container.addEventListener("wheel", e => {
-    e.preventDefault();
-    desiredRadius = Math.max(13, Math.min(40, desiredRadius + e.deltaY * 0.015));
-  }, { passive: false });
-
-  highlightFloorMesh = (idx) => {
-    floorHighlightMeshes.forEach((m, i) => { m.opacity = i === idx ? 0.9 : 0.0; });
-  };
-  focusCameraOnUnit = (u) => {
-    autoOrbit = false;
-    document.getElementById("btnOrbit").classList.remove("active");
-    desiredTargetY = u.targetY;
-    desiredRadius = 28.0;
-    desiredTheta = Math.atan2(u.camPos.x, u.camPos.z);
-    desiredPhi = 1.06;
-  };
-
-  document.getElementById("btnOrbit").addEventListener("click", e => {
-    autoOrbit = !autoOrbit;
-    e.currentTarget.classList.toggle("active", autoOrbit);
-  });
-  document.getElementById("btnResetCam").addEventListener("click", () => {
-    desiredTheta = 0.58; desiredPhi = 1.08; desiredRadius = 34.0; desiredTargetY = 6.0;
-    autoOrbit = true;
-    document.getElementById("btnOrbit").classList.add("active");
-  });
-
-  // LIGHTING MODES: DAY / SUNSET / NIGHT
-  function setLightingMode(mode) {
-    document.querySelectorAll("[data-light]").forEach(b => b.classList.toggle("active", b.dataset.light === mode));
-    if (mode === "day") {
-      scene.background.setHex(0xCBE4F9);
-      scene.fog.color.setHex(0xCBE4F9);
-      sunLight.color.setHex(0xFFF6E5); sunLight.intensity = 1.45; sunLight.position.set(22, 28, 18);
-      hemiLight.color.setHex(0xE0F2FE); hemiLight.groundColor.setHex(0x7C6A58); hemiLight.intensity = 0.72;
-      matInteriorGlow.emissiveIntensity = 0.16;
-      matPool.emissiveIntensity = 0.22;
-      poolLight.intensity = 0;
-      matLampHead.emissiveIntensity = 0.15;
-      bollardLights.forEach(l => l.intensity = 0);
-    } else if (mode === "sunset") {
-      scene.background.setHex(0xF5B789);
-      scene.fog.color.setHex(0xE89D72);
-      sunLight.color.setHex(0xFF944D); sunLight.intensity = 1.6; sunLight.position.set(-28, 10, 14);
-      hemiLight.color.setHex(0xFFD8B0); hemiLight.groundColor.setHex(0x47362E); hemiLight.intensity = 0.55;
-      matInteriorGlow.emissiveIntensity = 0.85;
-      matPool.emissiveIntensity = 0.45;
-      poolLight.intensity = 1.0;
-      matLampHead.emissiveIntensity = 1.2;
-      bollardLights.forEach(l => l.intensity = 0.8);
-    } else {
-      scene.background.setHex(0x0B1324);
-      scene.fog.color.setHex(0x0B1324);
-      sunLight.color.setHex(0x60A5FA); sunLight.intensity = 0.35; sunLight.position.set(-16, 22, -14);
-      hemiLight.color.setHex(0x1E3A5F); hemiLight.groundColor.setHex(0x090D16); hemiLight.intensity = 0.32;
-      matInteriorGlow.emissiveIntensity = 1.55;
-      matPool.emissiveIntensity = 0.95;
-      poolLight.intensity = 2.4;
-      matLampHead.emissiveIntensity = 2.4;
-      bollardLights.forEach(l => l.intensity = 1.6);
-    }
-  }
-  document.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", () => setLightingMode(b.dataset.light)));
-
-  // RESIZE
-  window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  // ANIMATION LOOP
-  const projVec = new THREE.Vector3();
-  let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    t += 0.016;
-    if (activeView !== "drone") return;
-
-    if (autoOrbit && !dragging) desiredTheta += 0.0028;
-
-    theta += (desiredTheta - theta) * 0.08;
-    phi += (desiredPhi - phi) * 0.08;
-    radius += (desiredRadius - radius) * 0.08;
-    targetY += (desiredTargetY - targetY) * 0.08;
-
-    camera.position.set(
-      radius * Math.sin(phi) * Math.sin(theta),
-      targetY + radius * Math.cos(phi) - 1.5,
-      radius * Math.sin(phi) * Math.cos(theta)
-    );
-    camera.lookAt(0, targetY, 0.5);
-
-    // Subtle pool shimmer
-    poolWater.position.y = 0.36 + Math.sin(t * 2.2) * 0.015;
-
-    renderer.render(scene, camera);
-
-    // Project 3D floor pins to screen
-    const w = window.innerWidth, h = window.innerHeight;
-    UNITS.forEach((u, i) => {
-      const sideX = (i % 2 === 0) ? 7.6 : -7.6;
-      projVec.set(sideX, u.pinY, 4.6);
-      projVec.project(camera);
-      const visible = projVec.z < 1;
-      pinEls[i].style.display = visible ? "block" : "none";
-      if (visible) {
-        const sx = (projVec.x * 0.5 + 0.5) * w;
-        const sy = (-projVec.y * 0.5 + 0.5) * h;
-        pinEls[i].style.left = sx + "px";
-        pinEls[i].style.top = sy + "px";
-      }
-    });
-  }
-  animate();
-})();
 
 // === LIVE OPERIS AI SALES ADVISOR ===
 const AI_PROXY_URL = "https://ai.operisai.com.tr/chat";
@@ -1340,32 +1017,20 @@ function appendMsg(role, text, showCrm = false) {
   return div;
 }
 
-appendMsg("bot", `Merhaba! Ben ${PROJECT_NAME} dijital satış danışmanı Selin. 3D maketteki dairelerin fiyatları, %35 peşinatlı 24 ay 0 faiz ödeme planı veya satış ofisi randevusu için hemen sorabilirsiniz.`);
+appendMsg("bot", `Merhaba! Ben ${PROJECT_NAME} dijital satış danışmanı Selin. Fotogerçekçi drone görünümündeki dairelerin fiyatları, %35 peşinatlı 24 ay 0 faiz ödeme planı veya satış ofisi randevusu için hemen sorabilirsiniz.`);
 
 function fallbackReply(q) {
   const s = q.toLowerCase();
   if (s.includes("randevu") || s.includes("hafta sonu") || /05\d{2}/.test(s)) {
-    return {
-      text: "Harika, bu Cumartesi veya Pazar saat 11:00–17:00 arası Urla satış ofisimizde sizi ağırlayabiliriz. Hangi gün/saat ve hangi isim-numara ile kaydınızı oluşturalım?",
-      crm: true
-    };
+    return { text: "Harika, bu Cumartesi veya Pazar saat 11:00–17:00 arası Urla satış ofisimizde sizi ağırlayabiliriz. Hangi gün/saat ve hangi isim-numara ile kaydınızı oluşturalım?", crm: true };
   }
   if (s.includes("tapu") || s.includes("teslim")) {
-    return {
-      text: `${PROJECT_NAME} Aralık 2027 teslim planlıdır ve kat irtifak tapuları sözleşme aşamasında hemen devredilir. Hangi daire tipiyle ilgileniyorsunuz?`,
-      crm: false
-    };
+    return { text: `${PROJECT_NAME} Aralık 2027 teslim planlıdır ve kat irtifak tapuları sözleşme aşamasında hemen devredilir. Hangi daire tipiyle ilgileniyorsunuz?`, crm: false };
   }
   if (s.includes("indirim") || s.includes("lansman") || s.includes("kaba")) {
-    return {
-      text: "Topraktan / kaba inşaat aşamasında peşin alımlarda %8 lansman indirimi, vadeli alımlarda ise %35 peşinat + 24 ay 0 faiz şirket bünyesi taksit avantajımız aktif. Size özel ödeme tablosu çıkarayım mı?",
-      crm: false
-    };
+    return { text: "Topraktan / kaba inşaat aşamasında peşin alımlarda %8 lansman indirimi, vadeli alımlarda ise %35 peşinat + 24 ay 0 faiz şirket bünyesi taksit avantajımız aktif. Size özel ödeme tablosu çıkarayım mı?", crm: false };
   }
-  return {
-    text: "3+1 dairelerimiz 13.400.000 TL'den (148 m²), bahçe dublekslerimiz 16.900.000 TL'den, 4+1 penthouse ise 22.800.000 TL'den başlıyor. %35 peşinat + 24 ay 0 faiz seçeneğimiz mevcut. Hangi katla ilgileniyorsunuz?",
-    crm: false
-  };
+  return { text: "3+1 dairelerimiz 13.400.000 TL'den (148 m²), bahçe dublekslerimiz 16.900.000 TL'den, 4+1 penthouse ise 22.800.000 TL'den başlıyor. %35 peşinat + 24 ay 0 faiz seçeneğimiz mevcut. Hangi katla ilgileniyorsunuz?", crm: false };
 }
 
 async function sendUserMessage(text) {
@@ -1373,7 +1038,6 @@ async function sendUserMessage(text) {
   if (!clean) return;
   appendMsg("user", clean);
   chatHistory.push({ role: "user", content: clean });
-
   const thinking = appendMsg("bot", "Yanıt hazırlanıyor...");
   try {
     const ctrl = new AbortController();
@@ -1381,10 +1045,7 @@ async function sendUserMessage(text) {
     const res = await fetch(AI_PROXY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system: buildSystemPrompt(),
-        messages: chatHistory.slice(-8)
-      }),
+      body: JSON.stringify({ system: buildSystemPrompt(), messages: chatHistory.slice(-8) }),
       signal: ctrl.signal
     });
     clearTimeout(timer);
@@ -1397,7 +1058,7 @@ async function sendUserMessage(text) {
     thinking.remove();
     appendMsg("bot", reply, hasCrm);
     chatHistory.push({ role: "assistant", content: reply });
-  } catch (err) {
+  } catch {
     thinking.remove();
     const fb = fallbackReply(clean);
     appendMsg("bot", fb.text, fb.crm);
@@ -1407,13 +1068,10 @@ async function sendUserMessage(text) {
 
 document.getElementById("aiForm").addEventListener("submit", e => {
   e.preventDefault();
-  const val = aiInput.value;
-  aiInput.value = "";
+  const val = aiInput.value; aiInput.value = "";
   sendUserMessage(val);
 });
-document.querySelectorAll(".chip").forEach(c => {
-  c.addEventListener("click", () => sendUserMessage(c.dataset.q));
-});
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => sendUserMessage(c.dataset.q)));
 </script>
 </body>
 </html>
