@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operis AI — İnşaat 3D Dijital Satış Ofisi &amp; Drone Vitrini</title>
+<meta name="description" content="Henüz inşaatı bitmemiş projeler için 3D dış cephe drone görünümü, şantiyeden bitmiş hale dönüşüm, fotogerçekçi iç mekan turu ve 7/24 AI satış danışmanı canlı demosu.">
+<link rel="canonical" href="https://operisai.com.tr/insaat.html">
+<meta property="og:title" content="Operis AI — İnşaat 3D Dijital Satış Ofisi Canlı Demo">
+<meta property="og:description" content="Topraktan ve kaba inşaattan satış için 3D drone maketi, şantiye-bitmiş dönüşümü, fotogerçekçi iç mekan turu ve 7/24 AI satış danışmanı.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://operisai.com.tr/insaat.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<style>
+:root {
+  --bg: #070B12;
+  --surface: rgba(13, 19, 31, 0.84);
+  --surface-solid: #0D131F;
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --accent: #10B981;
+  --accent-dark: #0E8F5C;
+  --gold: #F59E0B;
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* TOP HEADER */
+.topbar {
+  position: fixed; top: 14px; left: 16px; right: 16px; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.brand {
+  display: flex; align-items: center; gap: 11px; min-width: 0;
+}
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, #10B981, #047857);
+  display: grid; place-items: center;
+  font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 16px; color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.65);
+}
+.brand-text { min-width: 0; }
+.brand-title {
+  font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.brand-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.brand-sub {
+  font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* MODE TABS */
+.mode-tabs {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 4px; border-radius: 12px;
+}
+.mode-tab {
+  padding: 8px 14px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  transition: all .2s ease;
+}
+.mode-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.mode-tab.active {
+  background: linear-gradient(135deg, #10B981, #0E8F5C);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.7);
+}
+
+.top-actions {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.btn-ghost {
+  padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+  color: var(--ink); transition: all .2s ease; white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.09); }
+.btn-ai {
+  padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+  background: #fff; color: #0B1220;
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba(255, 255, 255, 0.45);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.btn-ai:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(255, 255, 255, 0.6); }
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+/* VIEWS CONTAINER */
+.stage {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+}
+.view {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; pointer-events: none; transition: opacity .35s ease;
+}
+.view.active { opacity: 1; pointer-events: auto; }
+
+/* === VIEW 1: 3D DRONE VIEW === */
+#canvas3d {
+  position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab;
+}
+#canvas3d:active { cursor: grabbing; }
+#pinsLayer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden;
+}
+.floor-pin {
+  position: absolute; transform: translate(-50%, -100%);
+  background: rgba(11, 18, 32, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px; padding: 7px 11px;
+  pointer-events: auto; cursor: pointer;
+  transition: all .2s ease; white-space: nowrap;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
+}
+.floor-pin:hover, .floor-pin.selected {
+  border-color: #10B981;
+  background: rgba(14, 143, 92, 0.92);
+  transform: translate(-50%, -106%) scale(1.04);
+}
+.pin-top {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12px; color: #fff;
+}
+.pin-status {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.pin-status.ok { background: #34D399; }
+.pin-status.opt { background: #FBBF24; }
+.pin-status.last { background: #F87171; }
+.pin-price {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: rgba(255,255,255,0.82); margin-top: 2px;
+}
+
+/* 3D HUD CONTROLS */
+.hud-bottom-left {
+  position: fixed; left: 16px; bottom: 16px; z-index: 25;
+  width: 340px; max-width: calc(100vw - 32px);
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, opacity .25s ease;
+}
+.unit-badge-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+}
+.unit-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.unit-badge.opt { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border-color: rgba(245, 158, 11, 0.35); }
+.unit-badge.last { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.35); }
+.unit-title {
+  font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+}
+.unit-price {
+  font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #34D399; margin: 4px 0 10px;
+}
+.unit-specs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.spec-box {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px; text-align: center;
+}
+.spec-label { font-size: 10px; color: var(--muted); display: block; }
+.spec-val { font-family: 'Inter Tight', sans-serif; font-size: 13px; font-weight: 700; margin-top: 2px; display: block; }
+.unit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-primary {
+  padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+  background: linear-gradient(135deg, #10B981, #0E8F5C); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform .15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-sec {
+  padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-sec:hover { background: rgba(255, 255, 255, 0.13); }
+
+.hud-bottom-center {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 24;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface); backdrop-filter: blur(16px);
+  border: 1px solid var(--border); border-radius: 14px; padding: 6px;
+  box-shadow: var(--shadow);
+}
+.ctrl-btn {
+  padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; color: var(--muted);
+  display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: all .2s ease;
+}
+.ctrl-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.ctrl-btn.active { background: rgba(16, 185, 129, 0.2); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+.ctrl-sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+
+.drone-hint {
+  position: fixed; top: 82px; left: 16px; z-index: 22;
+  background: rgba(13, 19, 31, 0.72); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 12px; font-size: 11.5px; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* === VIEW 2: BEFORE / AFTER DRONE COMPARISON === */
+.compare-wrap {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: 86px 20px 20px; gap: 14px;
+  background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.14), transparent 45%), #070B12;
+}
+.compare-stage {
+  position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1320px; margin: 0 auto;
+  border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow); background: #0B1220; user-select: none; touch-action: none;
+}
+.compare-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+}
+.compare-before-clip {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  clip-path: inset(0 50% 0 0);
+}
+.compare-divider {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+  background: #fff; box-shadow: 0 0 24px rgba(16, 185, 129, 0.9);
+  transform: translateX(-50%); z-index: 10; cursor: ew-resize;
+}
+.compare-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: #fff; color: #0B1220; font-weight: 800; font-size: 16px;
+  display: grid; place-items: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(16, 185, 129, 0.45);
+}
+.compare-tag {
+  position: absolute; top: 18px; z-index: 11;
+  padding: 8px 14px; border-radius: 999px;
+  font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12.5px;
+  backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22);
+}
+.tag-before { left: 18px; background: rgba(15, 23, 42, 0.78); color: #F8FAFC; }
+.tag-after { right: 18px; background: rgba(14, 143, 92, 0.88); color: #fff; }
+.compare-bar {
+  width: 100%; max-width: 1320px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px 18px;
+}
+.compare-stats { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.c-stat strong { display: block; font-family: 'Inter Tight', sans-serif; font-size: 15px; color: #34D399; }
+.c-stat span { font-size: 11.5px; color: var(--muted); }
+
+/* === VIEW 3: PHOTOREALISTIC INTERIOR TOUR === */
+.interior-wrap {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: 86px 20px 20px; gap: 14px;
+  background: radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.1), transparent 45%), #070B12;
+}
+.interior-stage {
+  position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1320px; margin: 0 auto;
+  border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow); background: #0B1220;
+}
+.interior-img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 8s ease-in-out, opacity .35s ease;
+  transform: scale(1.0);
+}
+.interior-img.panning { transform: scale(1.09) translate(-1.8%, -1%); }
+.interior-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7,11,18,0.28) 0%, transparent 28%, transparent 65%, rgba(7,11,18,0.82) 100%);
+  pointer-events: none;
+}
+.interior-caption {
+  position: absolute; left: 22px; bottom: 20px; right: 22px; z-index: 12;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.room-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #34D399; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.room-title {
+  font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px;
+}
+.room-desc { font-size: 13px; color: rgba(248, 250, 252, 0.84); max-width: 560px; margin-top: 4px; }
+
+/* HOTSPOTS */
+.hotspot {
+  position: absolute; z-index: 14; transform: translate(-50%, -50%);
+}
+.hotspot-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(16, 185, 129, 0.92); color: #fff;
+  border: 2px solid #fff; display: grid; place-items: center;
+  font-size: 13px; font-weight: 800;
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.25), 0 8px 20px rgba(0,0,0,0.45);
+  transition: transform .2s ease;
+}
+.hotspot:hover .hotspot-dot { transform: scale(1.14); }
+.hotspot-tip {
+  position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%) translateY(6px);
+  min-width: 210px; background: rgba(11, 18, 32, 0.94); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 10px 12px;
+  opacity: 0; pointer-events: none; transition: all .2s ease;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.55);
+}
+.hotspot:hover .hotspot-tip, .hotspot.open .hotspot-tip {
+  opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto;
+}
+.hotspot-tip strong { display: block; font-size: 12.5px; color: #34D399; margin-bottom: 3px; }
+.hotspot-tip span { font-size: 11.5px; color: #E2E8F0; line-height: 1.4; display: block; }
+
+.room-switcher {
+  width: 100%; max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.room-card {
+  display: flex; align-items: center; gap: 10px; padding: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; text-align: left; transition: all .2s ease;
+}
+.room-card:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.08); }
+.room-card.active {
+  border-color: #10B981; background: rgba(16, 185, 129, 0.14);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+.room-thumb {
+  width: 64px; height: 44px; border-radius: 9px; object-fit: cover; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.room-meta strong { display: block; font-size: 13px; font-weight: 700; }
+.room-meta span { font-size: 11px; color: var(--muted); }
+
+/* === AI SALES DRAWER === */
+.ai-drawer {
+  position: fixed; top: 82px; right: 16px; bottom: 16px; width: 390px; max-width: calc(100vw - 32px);
+  z-index: 45; display: flex; flex-direction: column;
+  background: rgba(11, 17, 29, 0.94); backdrop-filter: blur(22px);
+  border: 1px solid var(--border-strong); border-radius: 18px;
+  box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.82);
+  transform: translateX(calc(100% + 28px)); opacity: 0;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+}
+.ai-drawer.open { transform: translateX(0); opacity: 1; }
+.ai-head {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.ai-agent { display: flex; align-items: center; gap: 10px; }
+.ai-avatar {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, #10B981, #047857);
+  display: grid; place-items: center; font-size: 18px;
+}
+.ai-agent strong { display: block; font-size: 14px; font-weight: 700; }
+.ai-agent span { font-size: 11.5px; color: #34D399; display: flex; align-items: center; gap: 5px; }
+.ai-close {
+  width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,0.06);
+  display: grid; place-items: center; font-size: 16px; color: var(--muted);
+}
+.ai-close:hover { background: rgba(255,255,255,0.14); color: #fff; }
+.ai-messages {
+  flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.msg {
+  max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.5;
+}
+.msg.bot {
+  align-self: flex-start; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border); border-bottom-left-radius: 4px;
+}
+.msg.user {
+  align-self: flex-end; background: linear-gradient(135deg, #10B981, #0E8F5C);
+  color: #fff; border-bottom-right-radius: 4px;
+}
+.crm-toast {
+  margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+  background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
+  font-size: 11.5px; color: #A7F3D0;
+}
+.ai-chips {
+  padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px;
+}
+.chip {
+  font-size: 11.5px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #CBD5E1;
+  transition: all .15s ease;
+}
+.chip:hover { border-color: #10B981; color: #fff; background: rgba(16, 185, 129, 0.18); }
+.ai-form {
+  padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px;
+}
+.ai-input {
+  flex: 1; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+  border-radius: 11px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
+}
+.ai-input:focus { border-color: #10B981; }
+.ai-send {
+  padding: 0 16px; border-radius: 11px; background: #10B981; color: #fff; font-weight: 700; font-size: 13px;
+}
+.ai-footer-cta {
+  padding: 9px 14px; border-top: 1px solid var(--border);
+  background: rgba(16, 185, 129, 0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: #CBD5E1; border-radius: 0 0 18px 18px;
+}
+.ai-footer-cta a {
+  color: #34D399; font-weight: 700; white-space: nowrap;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .brand-sub { display: none; }
+  .hud-bottom-center { left: auto; right: 16px; transform: none; flex-wrap: wrap; max-width: 260px; }
+}
+@media (max-width: 780px) {
+  .topbar { top: 10px; left: 10px; right: 10px; padding: 8px 10px; flex-wrap: wrap; gap: 8px; }
+  .mode-tabs { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; }
+  .mode-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 11.5px; }
+  .btn-ghost.hide-sm { display: none; }
+  .drone-hint { top: 118px; left: 10px; font-size: 10.5px; }
+  .hud-bottom-left { left: 10px; right: 10px; bottom: 68px; width: auto; padding: 12px; }
+  .hud-bottom-center { left: 10px; right: 10px; bottom: 10px; transform: none; max-width: none; justify-content: center; overflow-x: auto; }
+  .compare-wrap, .interior-wrap { padding: 118px 10px 10px; }
+  .room-switcher { grid-template-columns: repeat(2, 1fr); }
+  .room-title { font-size: 19px; }
+  .ai-drawer { top: 116px; right: 10px; left: 10px; bottom: 10px; width: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">O</div>
+    <div class="brand-text">
+      <div class="brand-title">
+        <span id="projectNameTitle">Vela Urla Residences</span>
+        <span class="brand-pill">3D CANLI DEMO</span>
+      </div>
+      <div class="brand-sub">Operis AI · İnşaat 3D Drone &amp; Dijital Satış Ofisi</div>
+    </div>
+  </div>
+
+  <nav class="mode-tabs" aria-label="Görünüm Modları">
+    <button class="mode-tab active" data-view="drone">🚁 3D Drone &amp; Katlar</button>
+    <button class="mode-tab" data-view="compare">⚡ Şantiye → Bitmiş</button>
+    <button class="mode-tab" data-view="interior">🛋️ İç Mekan Turu</button>
+  </nav>
+
+  <div class="top-actions">
+    <a class="btn-ghost hide-sm" href="index.html">← Operis AI</a>
+    <button class="btn-ai" id="toggleAiBtn">
+      <span class="live-dot"></span> AI Satış Danışmanı
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <!-- VIEW 1: 3D DRONE & FLOOR SELECTOR -->
+  <section class="view active" id="view-drone">
+    <div id="canvas3d"></div>
+    <div id="pinsLayer"></div>
+
+    <div class="drone-hint">
+      <span>🖱️ Sürükle: 360° Drone</span>
+      <span>•</span>
+      <span>🔍 Tekerlek: Yakınlaş</span>
+      <span>•</span>
+      <span>🏢 Kata Tıkla: Daire Seç</span>
+    </div>
+
+    <aside class="hud-bottom-left" id="unitCard">
+      <div class="unit-badge-row">
+        <span class="unit-badge" id="uStatus">MÜSAİT · TOPRAKTAN SATIŞ</span>
+        <span style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;" id="uDelivery">Teslim: Ara 2027</span>
+      </div>
+      <div class="unit-title" id="uTitle">Daire 1 · Bahçe Dubleks</div>
+      <div class="unit-price" id="uPrice">16.900.000 ₺</div>
+      <div class="unit-specs">
+        <div class="spec-box"><span class="spec-label">Oda Planı</span><span class="spec-val" id="uPlan">3+1</span></div>
+        <div class="spec-box"><span class="spec-label">Brüt Alan</span><span class="spec-val" id="uArea">172 m²</span></div>
+        <div class="spec-box"><span class="spec-label">Peşinat</span><span class="spec-val" id="uDown">%35</span></div>
+      </div>
+      <div class="unit-actions">
+        <button class="btn-primary" id="btnGoInterior">🛋️ İçini Gez</button>
+        <button class="btn-sec" id="btnAskUnit">🤖 Fiyat &amp; Plan Sor</button>
+      </div>
+    </aside>
+
+    <div class="hud-bottom-center">
+      <button class="ctrl-btn active" data-light="day">☀️ Gündüz</button>
+      <button class="ctrl-btn" data-light="sunset">🌅 Gün Batımı</button>
+      <button class="ctrl-btn" data-light="night">🌙 Gece</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn active" id="btnOrbit">🚁 Drone Turu</button>
+      <button class="ctrl-btn" id="btnResetCam">↺ Sıfırla</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: BEFORE / AFTER CONSTRUCTION TO FINISHED -->
+  <section class="view" id="view-compare">
+    <div class="compare-wrap">
+      <div class="compare-stage" id="compareStage">
+        <img class="compare-img" src="assets/insaat/bitmis.jpg" alt="Bitmiş Lüks Proje Drone Görünümü">
+        <div class="compare-before-clip" id="beforeClip">
+          <img class="compare-img" src="assets/insaat/santiye.jpg" alt="Kaba İnşaat Şantiye Drone Görünümü">
+        </div>
+        <div class="compare-divider" id="compareDivider">
+          <div class="compare-handle">⇄</div>
+        </div>
+        <div class="compare-tag tag-before">🏗️ Kaba İnşaat (Şantiye)</div>
+        <div class="compare-tag tag-after">✨ Bitmiş Proje (AI &amp; 3D)</div>
+      </div>
+
+      <div class="compare-bar">
+        <div class="compare-stats">
+          <div class="c-stat"><strong>72 Saat</strong><span>Şantiye fotoğrafından teslim</span></div>
+          <div class="c-stat"><strong>%100 Ölçü Uyumlu</strong><span>Mevcut mimari plana sadık</span></div>
+          <div class="c-stat"><strong>Reels + 3D Web</strong><span>Reklam ve satış ofisine hazır</span></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sec" id="btnAutoSlide">▶ Dönüşümü Oynat</button>
+          <button class="btn-primary" id="btnCompareAsk">🤖 Kendi Projen İçin Teklif Al</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: PHOTOREALISTIC INTERIOR TOUR -->
+  <section class="view" id="view-interior">
+    <div class="interior-wrap">
+      <div class="interior-stage">
+        <img class="interior-img panning" id="interiorImg" src="assets/insaat/salon.jpg" alt="Lüks 3+1 Salon Görünümü">
+        <div class="interior-overlay"></div>
+        <div id="hotspotsLayer"></div>
+
+        <div class="interior-caption">
+          <div>
+            <div class="room-kicker" id="roomKicker">SALON &amp; YAŞAM ALANI · 48 M²</div>
+            <div class="room-title" id="roomTitle">Yerden Tavana Ege Manzaralı Salon</div>
+            <div class="room-desc" id="roomDesc">Doğal Denizli traverten kaplama, gizli LED tavan detayları ve bahçe terasına açılan ısı yalıtımlı sürme cam cephe.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-sec" id="btnTogglePan">🎥 Sinematik Hareket: Açık</button>
+            <button class="btn-primary" id="btnRoomAsk">🤖 Bu Daire İçin Randevu Al</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-switcher" id="roomSwitcher"></div>
+    </div>
+  </section>
+</main>
+
+<!-- LIVE OPERIS AI SALES ADVISOR DRAWER -->
+<aside class="ai-drawer" id="aiDrawer" aria-label="AI Satış Danışmanı">
+  <div class="ai-head">
+    <div class="ai-agent">
+      <div class="ai-avatar">🏗️</div>
+      <div>
+        <strong>Selin · AI Proje Danışmanı</strong>
+        <span><i class="live-dot" style="width:6px;height:6px;"></i> 7/24 Canlı · Operis AI</span>
+      </div>
+    </div>
+    <button class="ai-close" id="closeAiBtn" aria-label="Kapat">✕</button>
+  </div>
+
+  <div class="ai-messages" id="aiMessages"></div>
+
+  <div class="ai-chips" id="aiChips">
+    <button class="chip" data-q="3+1 daire fiyatları ve ödeme planı nedir?">3+1 fiyat &amp; ödeme planı</button>
+    <button class="chip" data-q="Kaba inşaattan alımda lansman indirimi var mı?">Lansman avantajı</button>
+    <button class="chip" data-q="Teslim tarihi ve tapu durumu nedir?">Teslim &amp; tapu</button>
+    <button class="chip" data-q="Bu hafta sonu satış ofisi randevusu almak istiyorum">Satış ofisi randevusu</button>
+  </div>
+
+  <form class="ai-form" id="aiForm">
+    <input class="ai-input" id="aiInput" type="text" placeholder="Fiyat, metrekare, ödeme planı sorun..." autocomplete="off">
+    <button class="ai-send" type="submit">Gönder</button>
+  </form>
+
+  <div class="ai-footer-cta">
+    <span>Kendi inşaat projen için bu sistemi kur:</span>
+    <a href="https://wa.me/905464827930?text=Merhaba%2C%20%C4%B0n%C5%9Faat%203D%20Dijital%20Sat%C4%B1%C5%9F%20Ofisi%20demosunu%20inceledim.%20Kendi%20projemiz%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Pilot →</a>
+  </div>
+</aside>
+
+<script>
+// === PROJECT PERSONALIZATION VIA URL (?proje=...) ===
+const params = new URLSearchParams(window.location.search);
+const PROJECT_NAME = (params.get("proje") || "Vela Urla Residences").trim().slice(0, 48);
+document.getElementById("projectNameTitle").textContent = PROJECT_NAME;
+document.title = `${PROJECT_NAME} — Operis AI 3D Dijital Satış Ofisi`;
+
+// === UNITS DATA ===
+const UNITS = [
+  {
+    id: 0, floorY: 1.5, pinY: 2.2,
+    code: "Daire 1 · Bahçe Dubleks",
+    plan: "3+1", area: "172 m²", down: "%35",
+    price: "16.900.000 ₺", delivery: "Teslim: Ara 2027",
+    status: "MÜSAİT · BAHÇE KULLANIMLI", statusClass: "ok",
+    camPos: { x: 13.5, y: 6.2, z: 14.5 }, targetY: 2.0,
+    roomKey: "teras",
+    summary: "Özel 65 m² bahçe terası ve sonsuzluk havuzuna doğrudan erişimli 3+1 bahçe dubleks."
+  },
+  {
+    id: 1, floorY: 4.5, pinY: 5.2,
+    code: "Daire 2 · 1. Kat Ege Manzara",
+    plan: "3+1", area: "148 m²", down: "%35",
+    price: "13.400.000 ₺", delivery: "Teslim: Ara 2027",
+    status: "MÜSAİT · LANSMAN FİYATI", statusClass: "ok",
+    camPos: { x: 15.5, y: 8.5, z: 13.5 }, targetY: 4.8,
+    roomKey: "salon",
+    summary: "Geniş köşe balkonlu, ada mutfaklı ve zeytinlik/deniz manzaralı 3+1 daire."
+  },
+  {
+    id: 2, floorY: 7.5, pinY: 8.2,
+    code: "Daire 3 · 2. Kat Köşe Suit",
+    plan: "3+1", area: "154 m²", down: "%35",
+    price: "14.200.000 ₺", delivery: "Teslim: Ara 2027",
+    status: "OPSİYONLU · YÜKSEK TALEP", statusClass: "opt",
+    camPos: { x: -14.5, y: 11.0, z: 14.0 }, targetY: 7.5,
+    roomKey: "mutfak",
+    summary: "Çift cephe güneş alan, ebeveyn giyinme odalı ve akıllı ev sistemli 3+1 köşe suit."
+  },
+  {
+    id: 3, floorY: 10.5, pinY: 11.4,
+    code: "Daire 4 · Çatı Penthouse",
+    plan: "4+1", area: "215 m²", down: "%40",
+    price: "22.800.000 ₺", delivery: "Teslim: Ara 2027",
+    status: "SON 1 DAİRE · PANORAMİK", statusClass: "last",
+    camPos: { x: 14.0, y: 15.0, z: 15.0 }, targetY: 10.5,
+    roomKey: "yatak",
+    summary: "Özel ahşap pergoleli çatı terası, 360° Urla deniz manzarası ve özel asansör erişimli 4+1 penthouse."
+  }
+];
+
+let selectedUnitIdx = 0;
+
+// === INTERIOR ROOMS DATA ===
+const ROOMS = [
+  {
+    key: "salon",
+    name: "Salon & Yaşam",
+    area: "48 m²",
+    kicker: "SALON & YAŞAM ALANI · 48 M²",
+    title: "Yerden Tavana Ege Manzaralı Salon",
+    desc: "Doğal Denizli traverten duvar kaplama, gizli sıcak LED tavan bandı ve bahçe terasına açılan ısı yalıtımlı sürme cam cephe.",
+    img: "assets/insaat/salon.jpg",
+    hotspots: [
+      { x: 26, y: 42, title: "Schüco Isı Yalıtımlı Cephe", text: "3.10 m tavan yüksekliği, çift cam güneş kontrollü alüminyum doğrama." },
+      { x: 58, y: 66, title: "Yerden Isıtma & Akıllı Ev", text: "Rehau yerden ısıtma + KNX akıllı aydınlatma ve klima kontrolü." },
+      { x: 76, y: 34, title: "Doğal Meşe Akustik Panel", text: "Gizli LED ambiyans ışıklı 1. sınıf doğal meşe kaplama." }
+    ]
+  },
+  {
+    key: "mutfak",
+    name: "Ada Mutfak",
+    area: "24 m²",
+    kicker: "ADA MUTFAK & YEMEK · 24 M²",
+    title: "Mermer Adalı Şef Mutfağı",
+    desc: "Calacatta mermer ada tezgah, oluklu sıcak meşe dolaplar ve tam ankastre mat siyah cihaz seti teslimata dahildir.",
+    img: "assets/insaat/mutfak.jpg",
+    hotspots: [
+      { x: 48, y: 62, title: "Calacatta Mermer Ada", text: "Leke tutmaz kuvars/mermer yüzey, gizli priz ve bar oturma alanı." },
+      { x: 24, y: 46, title: "Siemens / Gaggenau Ankastre", text: "İndüksiyon ocak, fırın, bulaşık makinesi ve gizli davlumbaz dahil." }
+    ]
+  },
+  {
+    key: "yatak",
+    name: "Ebeveyn Suit",
+    area: "31 m²",
+    kicker: "EBEVEYN YATAK ODASI & BALKON · 31 M²",
+    title: "Gün Batımı Manzaralı Ebeveyn Suiti",
+    desc: "Özel giyinme odası, ebeveyn banyosu ve gün batımına bakan geniş özel balkon çıkışıyla otel konforu.",
+    img: "assets/insaat/yatak.jpg",
+    hotspots: [
+      { x: 45, y: 55, title: "Özel Akustik Yalıtım", text: "Daireler arası çift kat ses yalıtımlı duvar ve sessiz VRF klima." },
+      { x: 78, y: 48, title: "Özel Teras Balkon", text: "14 m² derin balkon, ahşap tavan kaplaması ve cam korkuluk." }
+    ]
+  },
+  {
+    key: "teras",
+    name: "Havuz & Teras",
+    area: "65 m²",
+    kicker: "SONSUZLUK HAVUZU & LOUNGE · 65 M²",
+    title: "Akşam Ateş Çukuru & Sonsuzluk Havuzu",
+    desc: "Isıtmalı tuzlu su sonsuzluk havuzu, gömme ateş çukuru oturma grubu ve profesyonel peyzaj aydınlatması.",
+    img: "assets/insaat/teras.jpg",
+    hotspots: [
+      { x: 42, y: 68, title: "Isıtmalı Sonsuzluk Havuzu", text: "4 mevsim kullanılabilir tuzlu su filtrasyonlu havuz sistemi." },
+      { x: 70, y: 58, title: "Gömme Ateş Çukuru", text: "Doğalgazlı güvenli ateş çukuru ve suya dayanıklı dış mekan oturma alanı." }
+    ]
+  }
+];
+
+// === MODE SWITCHING ===
+const modeTabs = document.querySelectorAll(".mode-tab");
+const views = {
+  drone: document.getElementById("view-drone"),
+  compare: document.getElementById("view-compare"),
+  interior: document.getElementById("view-interior")
+};
+let activeView = "drone";
+
+function switchView(name) {
+  activeView = name;
+  modeTabs.forEach(t => t.classList.toggle("active", t.dataset.view === name));
+  Object.entries(views).forEach(([k, el]) => el.classList.toggle("active", k === name));
+}
+modeTabs.forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+
+// === UNIT CARD UPDATE ===
+function selectUnit(idx, focusCamera = true) {
+  selectedUnitIdx = idx;
+  const u = UNITS[idx];
+  const st = document.getElementById("uStatus");
+  st.textContent = u.status;
+  st.className = "unit-badge" + (u.statusClass === "opt" ? " opt" : u.statusClass === "last" ? " last" : "");
+  document.getElementById("uDelivery").textContent = u.delivery;
+  document.getElementById("uTitle").textContent = u.code;
+  document.getElementById("uPrice").textContent = u.price;
+  document.getElementById("uPlan").textContent = u.plan;
+  document.getElementById("uArea").textContent = u.area;
+  document.getElementById("uDown").textContent = u.down;
+
+  document.querySelectorAll(".floor-pin").forEach((p, i) => p.classList.toggle("selected", i === idx));
+  if (typeof highlightFloorMesh === "function") highlightFloorMesh(idx);
+  if (focusCamera && typeof focusCameraOnUnit === "function") focusCameraOnUnit(u);
+}
+
+document.getElementById("btnGoInterior").addEventListener("click", () => {
+  const u = UNITS[selectedUnitIdx];
+  selectRoom(u.roomKey);
+  switchView("interior");
+});
+document.getElementById("btnAskUnit").addEventListener("click", () => {
+  const u = UNITS[selectedUnitIdx];
+  openAiDrawer();
+  sendUserMessage(`${u.code} (${u.plan}, ${u.area}, ${u.price}) için detaylı ödeme planı ve taksit seçeneklerini öğrenebilir miyim?`);
+});
+document.getElementById("btnCompareAsk").addEventListener("click", () => {
+  openAiDrawer();
+  sendUserMessage("Kaba inşaattan alım yapıldığında fiyat avantajı ve teslim garantisi nasıl işliyor?");
+});
+document.getElementById("btnRoomAsk").addEventListener("click", () => {
+  openAiDrawer();
+  sendUserMessage("Örnek daire ve satış ofisi için bu hafta sonu randevu almak istiyorum.");
+});
+
+// === BEFORE / AFTER SLIDER ===
+const compareStage = document.getElementById("compareStage");
+const beforeClip = document.getElementById("beforeClip");
+const compareDivider = document.getElementById("compareDivider");
+let sliderPct = 50;
+let isSliding = false;
+let autoSlideAnim = null;
+
+function setSlider(pct) {
+  sliderPct = Math.max(4, Math.min(96, pct));
+  beforeClip.style.clipPath = `inset(0 ${100 - sliderPct}% 0 0)`;
+  compareDivider.style.left = `${sliderPct}%`;
+}
+function updateSliderFromEvent(e) {
+  const rect = compareStage.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const pct = ((clientX - rect.left) / rect.width) * 100;
+  setSlider(pct);
+}
+compareStage.addEventListener("pointerdown", e => {
+  if (autoSlideAnim) { cancelAnimationFrame(autoSlideAnim); autoSlideAnim = null; }
+  isSliding = true;
+  compareStage.setPointerCapture(e.pointerId);
+  updateSliderFromEvent(e);
+});
+compareStage.addEventListener("pointermove", e => { if (isSliding) updateSliderFromEvent(e); });
+compareStage.addEventListener("pointerup", () => { isSliding = false; });
+
+document.getElementById("btnAutoSlide").addEventListener("click", () => {
+  if (autoSlideAnim) cancelAnimationFrame(autoSlideAnim);
+  const start = performance.now();
+  const duration = 3400;
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    // Sweep 88% -> 10% -> 50%
+    const val = t < 0.65
+      ? 88 - (78 * (t / 0.65))
+      : 10 + (40 * ((t - 0.65) / 0.35));
+    setSlider(val);
+    if (t < 1) autoSlideAnim = requestAnimationFrame(step);
+    else autoSlideAnim = null;
+  }
+  autoSlideAnim = requestAnimationFrame(step);
+});
+
+// === INTERIOR TOUR ===
+const roomSwitcher = document.getElementById("roomSwitcher");
+const interiorImg = document.getElementById("interiorImg");
+const hotspotsLayer = document.getElementById("hotspotsLayer");
+let panEnabled = true;
+
+ROOMS.forEach(r => {
+  const btn = document.createElement("button");
+  btn.className = "room-card";
+  btn.dataset.room = r.key;
+  btn.innerHTML = `
+    <img class="room-thumb" src="${r.img}" alt="${r.name}">
+    <div class="room-meta"><strong>${r.name}</strong><span>${r.area}</span></div>
+  `;
+  btn.addEventListener("click", () => selectRoom(r.key));
+  roomSwitcher.appendChild(btn);
+});
+
+function selectRoom(key) {
+  const r = ROOMS.find(x => x.key === key) || ROOMS[0];
+  document.querySelectorAll(".room-card").forEach(c => c.classList.toggle("active", c.dataset.room === r.key));
+  interiorImg.style.opacity = "0.25";
+  setTimeout(() => {
+    interiorImg.src = r.img;
+    interiorImg.alt = r.title;
+    interiorImg.style.opacity = "1";
+    interiorImg.classList.remove("panning");
+    void interiorImg.offsetWidth;
+    if (panEnabled) interiorImg.classList.add("panning");
+  }, 150);
+
+  document.getElementById("roomKicker").textContent = r.kicker;
+  document.getElementById("roomTitle").textContent = r.title;
+  document.getElementById("roomDesc").textContent = r.desc;
+
+  hotspotsLayer.innerHTML = "";
+  r.hotspots.forEach(h => {
+    const el = document.createElement("div");
+    el.className = "hotspot";
+    el.style.left = h.x + "%";
+    el.style.top = h.y + "%";
+    el.innerHTML = `
+      <button class="hotspot-dot" type="button" aria-label="${h.title}">+</button>
+      <div class="hotspot-tip"><strong>${h.title}</strong><span>${h.text}</span></div>
+    `;
+    el.querySelector(".hotspot-dot").addEventListener("click", () => el.classList.toggle("open"));
+    hotspotsLayer.appendChild(el);
+  });
+}
+selectRoom("salon");
+
+document.getElementById("btnTogglePan").addEventListener("click", e => {
+  panEnabled = !panEnabled;
+  interiorImg.classList.toggle("panning", panEnabled);
+  e.currentTarget.textContent = `🎥 Sinematik Hareket: ${panEnabled ? "Açık" : "Kapalı"}`;
+});
+
+// === THREE.JS 3D ARCHITECTURAL DRONE SCENE ===
+let highlightFloorMesh, focusCameraOnUnit;
+(function init3D() {
+  const container = document.getElementById("canvas3d");
+  if (!window.THREE) return;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xCBE4F9);
+  scene.fog = new THREE.FogExp2(0xCBE4F9, 0.0115);
+
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 220);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  container.appendChild(renderer.domElement);
+
+  // LIGHTS
+  const hemiLight = new THREE.HemisphereLight(0xE0F2FE, 0x7C6A58, 0.72);
+  scene.add(hemiLight);
+
+  const sunLight = new THREE.DirectionalLight(0xFFF6E5, 1.45);
+  sunLight.position.set(22, 28, 18);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 2048;
+  sunLight.shadow.mapSize.height = 2048;
+  sunLight.shadow.camera.near = 2;
+  sunLight.shadow.camera.far = 90;
+  sunLight.shadow.camera.left = -26;
+  sunLight.shadow.camera.right = 26;
+  sunLight.shadow.camera.top = 26;
+  sunLight.shadow.camera.bottom = -26;
+  sunLight.shadow.bias = -0.0005;
+  scene.add(sunLight);
+
+  const fillLight = new THREE.DirectionalLight(0x93C5FD, 0.35);
+  fillLight.position.set(-18, 12, -16);
+  scene.add(fillLight);
+
+  // MATERIALS
+  const matGround = new THREE.MeshStandardMaterial({ color: 0x4A6B46, roughness: 0.92 });
+  const matDeck = new THREE.MeshStandardMaterial({ color: 0xDFD5C5, roughness: 0.78 });
+  const matRoad = new THREE.MeshStandardMaterial({ color: 0x2A313D, roughness: 0.88 });
+  const matPlaster = new THREE.MeshStandardMaterial({ color: 0xF5F2EB, roughness: 0.58 });
+  const matTravertine = new THREE.MeshStandardMaterial({ color: 0xD6C7B2, roughness: 0.72 });
+  const matWood = new THREE.MeshStandardMaterial({ color: 0x8F5E38, roughness: 0.62 });
+  const matBronze = new THREE.MeshStandardMaterial({ color: 0x24272D, roughness: 0.35, metalness: 0.65 });
+  const matGlass = new THREE.MeshPhysicalMaterial({
+    color: 0x8CC4E8, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.58
+  });
+  const matRailGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xBCE3FA, roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.36
+  });
+  const matInteriorGlow = new THREE.MeshStandardMaterial({
+    color: 0xFDE68A, emissive: 0xFFB84D, emissiveIntensity: 0.18, roughness: 0.8
+  });
+  const matPool = new THREE.MeshStandardMaterial({
+    color: 0x06B6D4, emissive: 0x0891B2, emissiveIntensity: 0.25, roughness: 0.12, metalness: 0.15
+  });
+
+  // SITE / LANDSCAPE
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(48, 48, 0.6, 48), matGround);
+  ground.position.y = -0.3;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(22, 0.36, 19), matDeck);
+  plinth.position.set(0, 0.18, 1.5);
+  plinth.receiveShadow = true;
+  scene.add(plinth);
+
+  const road = new THREE.Mesh(new THREE.BoxGeometry(44, 0.08, 4.2), matRoad);
+  road.position.set(0, 0.04, 13.5);
+  road.receiveShadow = true;
+  scene.add(road);
+
+  // INFINITY POOL
+  const poolFrame = new THREE.Mesh(new THREE.BoxGeometry(10.6, 0.42, 4.6), matTravertine);
+  poolFrame.position.set(0, 0.26, 7.6);
+  poolFrame.receiveShadow = true;
+  scene.add(poolFrame);
+
+  const poolWater = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.3, 3.8), matPool);
+  poolWater.position.set(0, 0.36, 7.6);
+  scene.add(poolWater);
+
+  const poolLight = new THREE.PointLight(0x22D3EE, 0.0, 14);
+  poolLight.position.set(0, 1.2, 7.6);
+  scene.add(poolLight);
+
+  // SUN LOUNGERS
+  [-3.8, -2.4, 2.4, 3.8].forEach(lx => {
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.22, 1.85), matPlaster);
+    bed.position.set(lx, 0.48, 4.8);
+    bed.castShadow = true;
+    scene.add(bed);
+  });
+
+  // BUILDING GROUP & 4 SELECTABLE FLOORS
+  const building = new THREE.Group();
+  scene.add(building);
+  const floorHighlightMeshes = [];
+
+  for (let f = 0; f < 4; f++) {
+    const yBase = 0.36 + f * 3.0;
+    const isGround = f === 0;
+    const isPent = f === 3;
+    const width = isPent ? 11.4 : 13.2;
+    const depth = isPent ? 7.6 : 8.6;
+
+    // Slab
+    const slab = new THREE.Mesh(
+      new THREE.BoxGeometry(width + 1.4, 0.32, depth + 2.0),
+      isGround ? matTravertine : matPlaster
+    );
+    slab.position.set(0, yBase + 2.84, 0.3);
+    slab.castShadow = true;
+    slab.receiveShadow = true;
+    building.add(slab);
+
+    // Wood soffit under balcony
+    const soffit = new THREE.Mesh(new THREE.BoxGeometry(width + 1.1, 0.08, 1.9), matWood);
+    soffit.position.set(0, yBase + 2.66, depth / 2 + 0.35);
+    building.add(soffit);
+
+    // Core structure (interior warm glow box)
+    const core = new THREE.Mesh(new THREE.BoxGeometry(width - 0.5, 2.55, depth - 0.5), matInteriorGlow);
+    core.position.set(0, yBase + 1.4, -0.2);
+    building.add(core);
+
+    // Architectural side walls (travertine on ground, crisp white plaster above)
+    const wallMat = isGround ? matTravertine : matPlaster;
+    [-width / 2, width / 2].forEach(wx => {
+      const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.72, depth), wallMat);
+      sideWall.position.set(wx, yBase + 1.42, -0.2);
+      sideWall.castShadow = true;
+      sideWall.receiveShadow = true;
+      building.add(sideWall);
+    });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(width, 2.72, 0.4), wallMat);
+    backWall.position.set(0, yBase + 1.42, -depth / 2 - 0.2);
+    backWall.castShadow = true;
+    building.add(backWall);
+
+    // Front floor-to-ceiling glass + dark bronze mullions
+    const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(width - 0.4, 2.56, 0.08), matGlass);
+    frontGlass.position.set(0, yBase + 1.4, depth / 2 - 0.25);
+    building.add(frontGlass);
+
+    for (let m = -2; m <= 2; m++) {
+      const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.68, 0.16), matBronze);
+      mullion.position.set(m * (width / 5.2), yBase + 1.42, depth / 2 - 0.22);
+      building.add(mullion);
+    }
+
+    // Balcony glass railing
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(width + 1.1, 0.92, 0.07), matRailGlass);
+    rail.position.set(0, yBase + 0.62, depth / 2 + 1.2);
+    building.add(rail);
+
+    const railCap = new THREE.Mesh(new THREE.BoxGeometry(width + 1.16, 0.07, 0.11), matBronze);
+    railCap.position.set(0, yBase + 1.08, depth / 2 + 1.2);
+    building.add(railCap);
+
+    // Selection highlight ring per floor
+    const hlMat = new THREE.MeshBasicMaterial({
+      color: 0x10B981, transparent: true, opacity: f === 0 ? 0.85 : 0.0
+    });
+    const hlRing = new THREE.Mesh(new THREE.BoxGeometry(width + 1.65, 0.14, depth + 2.25), hlMat);
+    hlRing.position.set(0, yBase + 0.08, 0.3);
+    building.add(hlRing);
+    floorHighlightMeshes.push(hlMat);
+  }
+
+  // ROOFTOP PERGOLA (OAK WOOD)
+  const roofY = 0.36 + 4 * 3.0;
+  for (let i = -4; i <= 4; i++) {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 6.4), matWood);
+    beam.position.set(i * 1.15, roofY + 2.35, -0.2);
+    beam.castShadow = true;
+    building.add(beam);
+  }
+  [[-4.8, -3.1], [4.8, -3.1], [-4.8, 2.7], [4.8, 2.7]].forEach(([px, pz]) => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.4, 0.24), matBronze);
+    post.position.set(px, roofY + 1.18, pz);
+    post.castShadow = true;
+    building.add(post);
+  });
+
+  // OLIVE / MEDITERRANEAN TREES
+  const matTrunk = new THREE.MeshStandardMaterial({ color: 0x5C4636, roughness: 0.95 });
+  const matFoliage = new THREE.MeshStandardMaterial({ color: 0x557A46, roughness: 0.85 });
+  const treeCoords = [
+    [-10.2, 6.2, 1.1], [-11.5, 1.2, 1.25], [-9.8, -5.5, 1.0],
+    [10.2, 6.4, 1.15], [11.6, 0.8, 1.3], [9.5, -5.8, 1.05],
+    [-6.2, 9.6, 0.85], [6.5, 9.5, 0.9]
+  ];
+  treeCoords.forEach(([tx, tz, sc]) => {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * sc, 0.24 * sc, 1.9 * sc, 7), matTrunk);
+    trunk.position.y = 0.95 * sc;
+    trunk.castShadow = true;
+    g.add(trunk);
+    const crown1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15 * sc, 1), matFoliage);
+    crown1.position.set(0, 2.35 * sc, 0);
+    crown1.scale.set(1.2, 0.82, 1.1);
+    crown1.castShadow = true;
+    g.add(crown1);
+    const crown2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8 * sc, 1), matFoliage);
+    crown2.position.set(0.55 * sc, 2.0 * sc, 0.35 * sc);
+    crown2.castShadow = true;
+    g.add(crown2);
+    g.position.set(tx, 0, tz);
+    scene.add(g);
+  });
+
+  // GARDEN BOLLARD LIGHTS
+  const bollardLights = [];
+  const matLampHead = new THREE.MeshStandardMaterial({ color: 0xFEF3C7, emissive: 0xFBBF24, emissiveIntensity: 0.2 });
+  [[-6.4, 10.6], [-2.5, 10.6], [2.5, 10.6], [6.4, 10.6]].forEach(([bx, bz]) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.8, 8), matBronze);
+    post.position.set(bx, 0.4, bz);
+    scene.add(post);
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.16, 8), matLampHead);
+    head.position.set(bx, 0.82, bz);
+    scene.add(head);
+    const pl = new THREE.PointLight(0xFBBF24, 0, 7);
+    pl.position.set(bx, 1.0, bz);
+    scene.add(pl);
+    bollardLights.push(pl);
+  });
+
+  // STYLIZED MODERN SUV ON DRIVEWAY
+  const car = new THREE.Group();
+  const carBody = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.72, 1.75), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.7, roughness: 0.25 }));
+  carBody.position.y = 0.58;
+  carBody.castShadow = true;
+  car.add(carBody);
+  const carCab = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.56, 1.5), matGlass);
+  carCab.position.set(-0.15, 1.15, 0);
+  car.add(carCab);
+  car.position.set(-5.8, 0.08, 13.5);
+  scene.add(car);
+
+  // FLOATING 3D PINS FOR EACH FLOOR
+  const pinsLayer = document.getElementById("pinsLayer");
+  const pinEls = UNITS.map((u, idx) => {
+    const el = document.createElement("button");
+    el.className = "floor-pin" + (idx === 0 ? " selected" : "");
+    el.innerHTML = `
+      <div class="pin-top"><span class="pin-status ${u.statusClass}"></span>${u.code.split("·")[0].trim()} · ${u.plan}</div>
+      <div class="pin-price">${u.price}</div>
+    `;
+    el.addEventListener("click", () => selectUnit(idx, true));
+    pinsLayer.appendChild(el);
+    return el;
+  });
+
+  // CAMERA ORBIT CONTROLS (SMOOTH CUSTOM DRONE CONTROLLER)
+  let theta = 0.62;
+  let phi = 1.12;
+  let radius = 24.5;
+  let targetY = 5.4;
+  let desiredTheta = theta, desiredPhi = phi, desiredRadius = radius, desiredTargetY = targetY;
+  let autoOrbit = true;
+  let dragging = false, lastX = 0, lastY = 0;
+
+  container.addEventListener("pointerdown", e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    autoOrbit = false;
+    document.getElementById("btnOrbit").classList.remove("active");
+  });
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    desiredTheta -= dx * 0.0065;
+    desiredPhi = Math.max(0.32, Math.min(1.42, desiredPhi - dy * 0.0055));
+  });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  container.addEventListener("wheel", e => {
+    e.preventDefault();
+    desiredRadius = Math.max(13, Math.min(40, desiredRadius + e.deltaY * 0.015));
+  }, { passive: false });
+
+  highlightFloorMesh = (idx) => {
+    floorHighlightMeshes.forEach((m, i) => { m.opacity = i === idx ? 0.9 : 0.0; });
+  };
+  focusCameraOnUnit = (u) => {
+    autoOrbit = false;
+    document.getElementById("btnOrbit").classList.remove("active");
+    desiredTargetY = u.targetY;
+    desiredRadius = 20.5;
+    desiredTheta = Math.atan2(u.camPos.x, u.camPos.z);
+    desiredPhi = 1.08;
+  };
+
+  document.getElementById("btnOrbit").addEventListener("click", e => {
+    autoOrbit = !autoOrbit;
+    e.currentTarget.classList.toggle("active", autoOrbit);
+  });
+  document.getElementById("btnResetCam").addEventListener("click", () => {
+    desiredTheta = 0.62; desiredPhi = 1.12; desiredRadius = 24.5; desiredTargetY = 5.4;
+    autoOrbit = true;
+    document.getElementById("btnOrbit").classList.add("active");
+  });
+
+  // LIGHTING MODES: DAY / SUNSET / NIGHT
+  function setLightingMode(mode) {
+    document.querySelectorAll("[data-light]").forEach(b => b.classList.toggle("active", b.dataset.light === mode));
+    if (mode === "day") {
+      scene.background.setHex(0xCBE4F9);
+      scene.fog.color.setHex(0xCBE4F9);
+      sunLight.color.setHex(0xFFF6E5); sunLight.intensity = 1.45; sunLight.position.set(22, 28, 18);
+      hemiLight.color.setHex(0xE0F2FE); hemiLight.groundColor.setHex(0x7C6A58); hemiLight.intensity = 0.72;
+      matInteriorGlow.emissiveIntensity = 0.16;
+      matPool.emissiveIntensity = 0.22;
+      poolLight.intensity = 0;
+      matLampHead.emissiveIntensity = 0.15;
+      bollardLights.forEach(l => l.intensity = 0);
+    } else if (mode === "sunset") {
+      scene.background.setHex(0xF5B789);
+      scene.fog.color.setHex(0xE89D72);
+      sunLight.color.setHex(0xFF944D); sunLight.intensity = 1.6; sunLight.position.set(-28, 10, 14);
+      hemiLight.color.setHex(0xFFD8B0); hemiLight.groundColor.setHex(0x47362E); hemiLight.intensity = 0.55;
+      matInteriorGlow.emissiveIntensity = 0.85;
+      matPool.emissiveIntensity = 0.45;
+      poolLight.intensity = 1.0;
+      matLampHead.emissiveIntensity = 1.2;
+      bollardLights.forEach(l => l.intensity = 0.8);
+    } else {
+      scene.background.setHex(0x0B1324);
+      scene.fog.color.setHex(0x0B1324);
+      sunLight.color.setHex(0x60A5FA); sunLight.intensity = 0.35; sunLight.position.set(-16, 22, -14);
+      hemiLight.color.setHex(0x1E3A5F); hemiLight.groundColor.setHex(0x090D16); hemiLight.intensity = 0.32;
+      matInteriorGlow.emissiveIntensity = 1.55;
+      matPool.emissiveIntensity = 0.95;
+      poolLight.intensity = 2.4;
+      matLampHead.emissiveIntensity = 2.4;
+      bollardLights.forEach(l => l.intensity = 1.6);
+    }
+  }
+  document.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", () => setLightingMode(b.dataset.light)));
+
+  // RESIZE
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // ANIMATION LOOP
+  const projVec = new THREE.Vector3();
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.016;
+    if (activeView !== "drone") return;
+
+    if (autoOrbit && !dragging) desiredTheta += 0.0028;
+
+    theta += (desiredTheta - theta) * 0.08;
+    phi += (desiredPhi - phi) * 0.08;
+    radius += (desiredRadius - radius) * 0.08;
+    targetY += (desiredTargetY - targetY) * 0.08;
+
+    camera.position.set(
+      radius * Math.sin(phi) * Math.sin(theta),
+      targetY + radius * Math.cos(phi) - 1.5,
+      radius * Math.sin(phi) * Math.cos(theta)
+    );
+    camera.lookAt(0, targetY, 0.5);
+
+    // Subtle pool shimmer
+    poolWater.position.y = 0.36 + Math.sin(t * 2.2) * 0.015;
+
+    renderer.render(scene, camera);
+
+    // Project 3D floor pins to screen
+    const w = window.innerWidth, h = window.innerHeight;
+    UNITS.forEach((u, i) => {
+      const sideX = (i % 2 === 0) ? 7.6 : -7.6;
+      projVec.set(sideX, u.pinY, 4.6);
+      projVec.project(camera);
+      const visible = projVec.z < 1;
+      pinEls[i].style.display = visible ? "block" : "none";
+      if (visible) {
+        const sx = (projVec.x * 0.5 + 0.5) * w;
+        const sy = (-projVec.y * 0.5 + 0.5) * h;
+        pinEls[i].style.left = sx + "px";
+        pinEls[i].style.top = sy + "px";
+      }
+    });
+  }
+  animate();
+})();
+
+// === LIVE OPERIS AI SALES ADVISOR ===
+const AI_PROXY_URL = "https://ai.operisai.com.tr/chat";
+const aiDrawer = document.getElementById("aiDrawer");
+const aiMessages = document.getElementById("aiMessages");
+const aiInput = document.getElementById("aiInput");
+const chatHistory = [];
+
+function openAiDrawer() { aiDrawer.classList.add("open"); }
+function closeAiDrawer() { aiDrawer.classList.remove("open"); }
+document.getElementById("toggleAiBtn").addEventListener("click", () => aiDrawer.classList.toggle("open"));
+document.getElementById("closeAiBtn").addEventListener("click", closeAiDrawer);
+
+function buildSystemPrompt() {
+  return `Sen "${PROJECT_NAME}" (Urla, İzmir) projesinin Operis AI destekli kıdemli dijital satış danışmanı Selin'sin.
+Doğal, kibar, güven veren ve kısa Türkçe cevaplar ver (maksimum 3-4 cümle).
+PROJE BİLGİLERİ:
+- Konum: Urla / İzmir (Denize 6 dk, otoban bağlantısına 4 dk).
+- Teslim: Aralık 2027 (Kat irtifak tapusu hemen teslim).
+- Daireler:
+  1) Bahçe Dubleks 3+1 (172 m², 65 m² özel bahçe) — 16.900.000 TL (Müsait)
+  2) 1. Kat Ege Manzara 3+1 (148 m²) — 13.400.000 TL (Müsait, lansman fiyatı)
+  3) 2. Kat Köşe Suit 3+1 (154 m²) — 14.200.000 TL (Opsiyonlu)
+  4) Çatı Penthouse 4+1 (215 m², özel çatı terası) — 22.800.000 TL (Son 1 daire)
+- Ödeme Planı: %35 peşinat, kalanına şirket bünyesinde 24 ay 0 faiz taksit. Peşin alımda %8 lansman indirimi.
+- Amaç: Müşterinin bütçesini veya ilgilendiği daireyi netleştirip satış ofisi randevusu (gün/saat ve isim-telefon) almak.
+Eğer kullanıcı randevu, gün/saat veya telefon numarası verirse cevabının sonuna [CRM_KAYIT] etiketini ekle.`;
+}
+
+function appendMsg(role, text, showCrm = false) {
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.textContent = text;
+  if (showCrm) {
+    const toast = document.createElement("div");
+    toast.className = "crm-toast";
+    toast.textContent = "✅ Sıcak Alıcı CRM'e işlendi · Satış müdürüne WhatsApp bildirimi gönderildi.";
+    div.appendChild(toast);
+  }
+  aiMessages.appendChild(div);
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+  return div;
+}
+
+appendMsg("bot", `Merhaba! Ben ${PROJECT_NAME} dijital satış danışmanı Selin. 3D maketteki dairelerin fiyatları, %35 peşinatlı 24 ay 0 faiz ödeme planı veya satış ofisi randevusu için hemen sorabilirsiniz.`);
+
+function fallbackReply(q) {
+  const s = q.toLowerCase();
+  if (s.includes("randevu") || s.includes("hafta sonu") || /05\d{2}/.test(s)) {
+    return {
+      text: "Harika, bu Cumartesi veya Pazar saat 11:00–17:00 arası Urla satış ofisimizde sizi ağırlayabiliriz. Hangi gün/saat ve hangi isim-numara ile kaydınızı oluşturalım?",
+      crm: true
+    };
+  }
+  if (s.includes("tapu") || s.includes("teslim")) {
+    return {
+      text: `${PROJECT_NAME} Aralık 2027 teslim planlıdır ve kat irtifak tapuları sözleşme aşamasında hemen devredilir. Hangi daire tipiyle ilgileniyorsunuz?`,
+      crm: false
+    };
+  }
+  if (s.includes("indirim") || s.includes("lansman") || s.includes("kaba")) {
+    return {
+      text: "Topraktan / kaba inşaat aşamasında peşin alımlarda %8 lansman indirimi, vadeli alımlarda ise %35 peşinat + 24 ay 0 faiz şirket bünyesi taksit avantajımız aktif. Size özel ödeme tablosu çıkarayım mı?",
+      crm: false
+    };
+  }
+  return {
+    text: "3+1 dairelerimiz 13.400.000 TL'den (148 m²), bahçe dublekslerimiz 16.900.000 TL'den, 4+1 penthouse ise 22.800.000 TL'den başlıyor. %35 peşinat + 24 ay 0 faiz seçeneğimiz mevcut. Hangi katla ilgileniyorsunuz?",
+    crm: false
+  };
+}
+
+async function sendUserMessage(text) {
+  const clean = text.trim();
+  if (!clean) return;
+  appendMsg("user", clean);
+  chatHistory.push({ role: "user", content: clean });
+
+  const thinking = appendMsg("bot", "Yanıt hazırlanıyor...");
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7500);
+    const res = await fetch(AI_PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system: buildSystemPrompt(),
+        messages: chatHistory.slice(-8)
+      }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    let reply = (data.reply || data.content || data.text || "").trim();
+    if (!reply) throw new Error("Empty");
+    const hasCrm = reply.includes("[CRM_KAYIT]");
+    reply = reply.replace(/\[CRM_KAYIT\]/g, "").trim();
+    thinking.remove();
+    appendMsg("bot", reply, hasCrm);
+    chatHistory.push({ role: "assistant", content: reply });
+  } catch (err) {
+    thinking.remove();
+    const fb = fallbackReply(clean);
+    appendMsg("bot", fb.text, fb.crm);
+    chatHistory.push({ role: "assistant", content: fb.text });
+  }
+}
+
+document.getElementById("aiForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const val = aiInput.value;
+  aiInput.value = "";
+  sendUserMessage(val);
+});
+document.querySelectorAll(".chip").forEach(c => {
+  c.addEventListener("click", () => sendUserMessage(c.dataset.q));
+});
+</script>
+</body>
+</html>
