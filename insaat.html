@@ -1158,10 +1158,10 @@ let highlightFloorMesh, focusCameraOnUnit;
   });
 
   // CAMERA ORBIT CONTROLS (SMOOTH CUSTOM DRONE CONTROLLER)
-  let theta = 0.62;
-  let phi = 1.12;
-  let radius = 24.5;
-  let targetY = 5.4;
+  let theta = 0.58;
+  let phi = 1.08;
+  let radius = 34.0;
+  let targetY = 6.0;
   let desiredTheta = theta, desiredPhi = phi, desiredRadius = radius, desiredTargetY = targetY;
   let autoOrbit = true;
   let dragging = false, lastX = 0, lastY = 0;
@@ -1192,9 +1192,9 @@ let highlightFloorMesh, focusCameraOnUnit;
     autoOrbit = false;
     document.getElementById("btnOrbit").classList.remove("active");
     desiredTargetY = u.targetY;
-    desiredRadius = 20.5;
+    desiredRadius = 28.0;
     desiredTheta = Math.atan2(u.camPos.x, u.camPos.z);
-    desiredPhi = 1.08;
+    desiredPhi = 1.06;
   };
 
   document.getElementById("btnOrbit").addEventListener("click", e => {
@@ -1202,7 +1202,7 @@ let highlightFloorMesh, focusCameraOnUnit;
     e.currentTarget.classList.toggle("active", autoOrbit);
   });
   document.getElementById("btnResetCam").addEventListener("click", () => {
-    desiredTheta = 0.62; desiredPhi = 1.12; desiredRadius = 24.5; desiredTargetY = 5.4;
+    desiredTheta = 0.58; desiredPhi = 1.08; desiredRadius = 34.0; desiredTargetY = 6.0;
     autoOrbit = true;
     document.getElementById("btnOrbit").classList.add("active");
   });
