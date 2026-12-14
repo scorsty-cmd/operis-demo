@@ -83,17 +83,21 @@ html { scroll-behavior: smooth; background: var(--gece); }
 
 body {
   font-family: var(--font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   background-color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 82% 6%, rgba(14, 143, 92, 0.035), transparent 34%),
-    linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
-  background-size: 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(circle at 82% 6%, rgba(14, 143, 92, 0.045), transparent 36%),
+    radial-gradient(circle at 12% 18%, rgba(15, 23, 42, 0.025), transparent 32%),
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
   color: var(--kul);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+.kpi-item .num, .voice-timer, .ha-prompt-meta, .bento-metric { font-variant-numeric: tabular-nums; }
 
 /* ===== LINEAR/VERCEL PREMIUM LAYER: SCROLL PROGRESS, SPOTLIGHT, FLOATING TELEMETRY, MARQUEE, CMD+K ===== */
 #scrollProgress {
@@ -123,13 +127,11 @@ body {
 .float-chip {
   position: absolute;
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
-  color: #0B1220;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  padding: 7px 13px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   font-family: var(--font-mono); font-size: 11px; font-weight: 600;
   color: var(--kagit); white-space: nowrap; pointer-events: none;
   animation: floatY 5.5s ease-in-out infinite;
@@ -156,44 +158,44 @@ body {
 
 .cmd-btn {
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--cizgi-strong);
+  background: rgba(15, 23, 42, 0.03); border: 1px solid var(--cizgi-strong);
   color: var(--kul); border-radius: 999px; padding: 7px 12px;
   font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
   cursor: pointer; transition: all 0.2s var(--yay);
 }
-.cmd-btn:hover { border-color: var(--accent); color: var(--kagit-y); background: rgba(24,181,141,0.10); }
+.cmd-btn:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); }
 .cmd-backdrop {
   position: fixed; inset: 0; z-index: 3000;
-  background: rgba(4, 6, 10, 0.72); backdrop-filter: blur(8px);
+  background: rgba(11, 18, 32, 0.48); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
 }
 .cmd-backdrop.open { display: flex; }
 .cmd-dialog {
   width: min(560px, calc(100vw - 28px));
-  background: #0F1219; border: 1px solid rgba(237,234,227,0.18);
+  background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(15, 23, 42, 0.12);
   border-radius: 18px; overflow: hidden;
-  box-shadow: 0 30px 90px rgba(0,0,0,0.68);
+  box-shadow: 0 28px 80px -12px rgba(11, 18, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .cmd-input-wrap {
   display: flex; align-items: center; gap: 10px;
-  padding: 14px 16px; border-bottom: 1px solid var(--cizgi);
+  padding: 14px 18px; border-bottom: 1px solid var(--cizgi);
 }
 .cmd-input-wrap input {
   flex: 1; background: transparent; border: none; outline: none;
-  color: var(--kagit-y); font-family: var(--font-body); font-size: 14.5px; font-weight: 500;
+  color: var(--kagit); font-family: var(--font-body); font-size: 14.5px; font-weight: 500;
 }
 .cmd-input-wrap kbd {
   font-family: var(--font-mono); font-size: 10.5px; color: var(--kul-s);
-  border: 1px solid var(--cizgi-strong); border-radius: 6px; padding: 2px 6px;
+  background: var(--gece-y); border: 1px solid var(--cizgi-strong); border-radius: 6px; padding: 2px 7px;
 }
 .cmd-list { max-height: 340px; overflow-y: auto; padding: 8px; }
 .cmd-item {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 12px; border-radius: 10px; text-decoration: none;
+  padding: 10px 13px; border-radius: 10px; text-decoration: none;
   color: var(--kagit); font-size: 13.5px; font-weight: 600;
-  transition: background 0.15s; cursor: pointer;
+  transition: background 0.15s, color 0.15s; cursor: pointer;
 }
-.cmd-item:hover { background: rgba(24,181,141,0.14); color: #fff; }
+.cmd-item:hover { background: var(--accent-soft); color: var(--accent-deep); }
 .cmd-item small { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
 
 ::selection { background: rgba(24, 181, 141, 0.35); color: var(--kagit-y); }
@@ -292,11 +294,14 @@ header.navbar.navbar--scrolled {
 }
 .mobile-drawer {
   display: none;
-  background: rgba(14, 15, 20, 0.98);
-  border-bottom: 1px solid var(--cizgi);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--cizgi-strong);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
   padding: 16px 24px 22px;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .mobile-drawer.open { display: flex; }
 .mobile-drawer a {
@@ -304,9 +309,10 @@ header.navbar.navbar--scrolled {
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(201, 204, 212, 0.08);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
 }
+.mobile-drawer a:last-child { border-bottom: none; }
 
 /* ===== BUTTONS (DOLUNAY PILL + SPRING) ===== */
 .btn-primary {
@@ -335,14 +341,14 @@ header.navbar.navbar--scrolled {
 .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
 
 .btn-secondary {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.85);
   color: var(--kagit);
   font-weight: 600;
   font-size: 13.5px;
   padding: 11px 20px;
   border-radius: 999px;
   text-decoration: none;
-  border: 1px solid rgba(201, 204, 212, 0.28);
+  border: 1px solid var(--cizgi-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -353,10 +359,62 @@ header.navbar.navbar--scrolled {
   white-space: nowrap;
 }
 .btn-secondary:hover {
-  background: rgba(237, 234, 227, 0.07);
+  background: var(--gece-y);
   border-color: var(--kagit);
   transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
 }
+
+/* ===== 2026 ENTERPRISE AI SAAS: INTENT BAR, STATUS PILL & ASYMMETRIC BENTO ===== */
+.ui-ico { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.edge-status-bar {
+  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 22px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(248, 250, 252, 0.92); border: 1px solid rgba(15, 23, 42, 0.09);
+  font-family: var(--font-mono); font-size: 11px; color: var(--kul-s);
+}
+.edge-status-bar .es-live { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-deep); font-weight: 700; }
+.edge-status-bar .es-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(14, 143, 92, 0.18); display: inline-block; }
+.edge-status-bar .es-sep { color: rgba(15, 23, 42, 0.20); }
+
+.intent-bar {
+  margin-top: 16px; padding: 12px 14px; border-radius: 14px;
+  background: var(--gece-y); border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.intent-label { font-size: 12.5px; font-weight: 600; color: var(--kagit); display: inline-flex; align-items: center; gap: 8px; }
+.intent-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.intent-chip {
+  background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.11); color: var(--kul);
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  transition: all 0.2s var(--yay); text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+}
+.intent-chip:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); transform: translateY(-1px); }
+
+.bento-2026 {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 44px;
+}
+.bento-tile {
+  background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 20px;
+  padding: 26px 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.25s var(--yay), transform 0.25s var(--yay), box-shadow 0.25s var(--yay);
+}
+.bento-tile:hover { border-color: rgba(14, 143, 92, 0.32); transform: translateY(-2px); box-shadow: 0 18px 38px -14px rgba(15, 23, 42, 0.11); }
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-tag {
+  display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-deep); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
+}
+.bento-tile h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--kagit); line-height: 1.25; }
+.bento-tile p { font-size: 13.5px; color: var(--kul-s); line-height: 1.6; max-width: 56ch; }
+.bento-metric-row { display: flex; align-items: baseline; gap: 22px; padding-top: 12px; border-top: 1px solid rgba(15, 23, 42, 0.07); flex-wrap: wrap; }
+.bento-metric { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--kagit); letter-spacing: -0.02em; }
+.bento-metric span { display: block; font-family: var(--font-body); font-size: 11.5px; font-weight: 500; color: var(--kul-s); letter-spacing: 0; margin-top: 2px; }
+@media (max-width: 900px) { .bento-span-7, .bento-span-5 { grid-column: span 12; } }
 .btn-arrow { display: inline-block; transition: transform 0.25s var(--yay); }
 .btn-primary:hover .btn-arrow,
 .btn-secondary:hover .btn-arrow,
@@ -2060,18 +2118,16 @@ footer.corp-footer {
 
     <ul class="nav-links">
       <li><a href="#cozumler">Çözümler</a></li>
-      <li><a href="#studyo">Stüdyo</a></li>
-      <li><a href="ofis.html" style="color:var(--accent); font-weight:600;">3D AI Ofisi</a></li>
-      <li><a href="panel.html">Panel</a></li>
-      <li><a href="tanitim.html">▶ Tanıtım</a></li>
-      <li><a href="otel.html">Otel AI</a></li>
-      <li><a href="randevu.html">Randevu AI</a></li>
+      <li><a href="#studyo">Canlı Stüdyo</a></li>
+      <li><a href="/ofis" style="color:var(--accent); font-weight:700;">3D AI Ofisi</a></li>
+      <li><a href="/panel">Panel</a></li>
+      <li><a href="/randevu">Randevu AI</a></li>
       <li><a href="#paketler">Paketler</a></li>
     </ul>
 
     <div class="nav-actions">
       <button type="button" class="cmd-btn" onclick="openCmdPalette()" title="Hızlı Komut Paleti (Ctrl+K)">⌘K</button>
-      <a href="hub.html" class="btn-secondary">Demo Merkezi</a>
+      <a href="/hub" class="btn-secondary">Demo Merkezi</a>
       <a href="#ucretsiz-pilot" class="btn-primary">Ücretsiz Pilot <span class="btn-arrow">→</span></a>
       <button type="button" class="mobile-toggle" onclick="document.getElementById('mobileDrawer').classList.toggle('open')" aria-label="Menü">☰</button>
     </div>
@@ -2080,15 +2136,15 @@ footer.corp-footer {
     <a href="#cozumler" onclick="this.parentElement.classList.remove('open')">Çözümler</a>
     <a href="#studyo" onclick="this.parentElement.classList.remove('open')">Canlı Stüdyo &amp; ROI</a>
     <a href="#paketler" onclick="this.parentElement.classList.remove('open')">Paketler &amp; SSS</a>
-    <a href="ofis.html" style="color:var(--accent);">🏢 3D Yapay Zeka Ofisimizi Gez →</a>
-    <a href="panel.html">◫ Canlı Müşteri Yönetim Paneli (Omnichannel) →</a>
-    <a href="tanitim.html">▶ Tanıtım Videosu (03:34 · Canlı Sunum) →</a>
-    <a href="otel.html">Otel AI (10 Modül · 61 Otel) →</a>
-    <a href="randevu.html">Randevu AI (Diş · Veteriner · Estetik · 6 Sektör) →</a>
-    <a href="kayip-testi.html">60 Saniyelik Gelir Kaçağı Testi →</a>
-  <a href="karsilastirma.html">Operis AI vs Kendin-Kur Botlar →</a>
-  <a href="yenilikler.html">Yenilikler &amp; Sürüm Notları →</a>
-    <a href="hub.html">Tüm Demo Merkezi →</a>
+    <a href="/ofis" style="color:var(--accent);">3D Yapay Zeka Ofisimizi Gez →</a>
+    <a href="/panel">Canlı Müşteri Yönetim Paneli (Omnichannel) →</a>
+    <a href="/tanitim">Tanıtım Videosu (Canlı Sunum) →</a>
+    <a href="/otel">Otel AI (10 Modül · 61 Otel) →</a>
+    <a href="/randevu">Randevu AI (Diş · Veteriner · Estetik · 6 Sektör) →</a>
+    <a href="/kayip-testi">60 Saniyelik Gelir Kaçağı Testi →</a>
+    <a href="/karsilastirma">Operis AI vs Kendin-Kur Botlar →</a>
+    <a href="/yenilikler">Yenilikler &amp; Sürüm Notları →</a>
+    <a href="/hub">Tüm Demo Merkezi →</a>
   </div>
 </header>
 
@@ -2113,8 +2169,21 @@ footer.corp-footer {
 
         <div class="hero-cta-group">
           <a href="#ucretsiz-pilot" class="btn-primary">14 Gün Ücretsiz Pilot <span class="btn-arrow">→</span></a>
-          <button type="button" class="btn-secondary" onclick="sesliDemoAcVeKaydir()">🎙️ Sesli AI'yı Dene <span class="btn-arrow">→</span></button>
+          <button type="button" class="btn-secondary" onclick="sesliDemoAcVeKaydir()">
+            <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            Sesli AI'yı Dene <span class="btn-arrow">→</span>
+          </button>
           <a href="#studyo" class="btn-secondary">Sohbet Simülatörü</a>
+        </div>
+
+        <div class="edge-status-bar" aria-label="Altyapı ve Güvenlik Durumu">
+          <span class="es-live"><i></i> TÜM SİSTEMLER AKTİF</span>
+          <span class="es-sep">|</span>
+          <span>Cloudflare Global Edge</span>
+          <span class="es-sep">·</span>
+          <span>Resmi Meta Cloud API</span>
+          <span class="es-sep">·</span>
+          <span>KVKK İzolasyonu</span>
         </div>
 
         <div class="hero-kpis">
@@ -2153,9 +2222,9 @@ footer.corp-footer {
       <div class="ha-top">
         <span class="ha-live"><i></i> CANLI AI İŞLEM AKIŞI · SIFIR HALÜSİNASYON &amp; İNSAN DEVRALMA</span>
         <div class="ha-tabs" id="haTabs">
-          <button type="button" class="ha-tab active" data-sc="0">🏨 Otel · Vision OCR</button>
-          <button type="button" class="ha-tab" data-sc="1">🦷 Klinik · İnsan Devralma</button>
-          <button type="button" class="ha-tab" data-sc="2">🛍️ E-Ticaret · Vision Satış</button>
+          <button type="button" class="ha-tab active" data-sc="0">Otel · Vision OCR</button>
+          <button type="button" class="ha-tab" data-sc="1">Klinik · İnsan Devralma</button>
+          <button type="button" class="ha-tab" data-sc="2">E-Ticaret · Vision Satış</button>
         </div>
       </div>
       <div class="ha-body">
@@ -2164,6 +2233,19 @@ footer.corp-footer {
           <div class="ha-prompt-text" id="haPromptText">“18–21 Haziran deniz manzaralı oda müsait mi? Booking’de 16.200 TL görünüyor.”</div>
         </div>
         <div class="ha-steps" id="haSteps"></div>
+      </div>
+      <div class="intent-bar">
+        <span class="intent-label">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          İşletmenizde neyi 7/24 otonom hale getirmek istiyorsunuz?
+        </span>
+        <div class="intent-chips">
+          <a href="/otel" class="intent-chip">Otel Rezervasyon →</a>
+          <a href="/randevu" class="intent-chip">Klinik &amp; Randevu →</a>
+          <a href="/emlak" class="intent-chip">Emlak Ön Eleme →</a>
+          <a href="/eticaret" class="intent-chip">E-Ticaret &amp; Kargo →</a>
+          <a href="/panel" class="intent-chip">Yönetim Paneli →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -2254,6 +2336,58 @@ footer.corp-footer {
         </div>
         <span class="path-cta">Özel Planlama <span class="path-arrow">→</span></span>
       </a>
+    </div>
+
+    <!-- 2026 ASİMETRİK BENTO MİMARİSİ -->
+    <div class="bento-2026 reveal-up">
+      <div class="bento-tile bento-span-7 spotlight-card">
+        <div>
+          <span class="bento-tag">OMNICHANNEL OTONOM İCRA</span>
+          <h3 style="margin-top:12px;">Mesajı yalnızca yanıtlamaz; rezervasyonu, siparişi ve randevuyu uçtan uca kapatır.</h3>
+          <p style="margin-top:8px;">WhatsApp Cloud API, Instagram DM, Web Sohbet ve SIP Telefon hattından gelen tüm müşteri taleplerini tek merkezde birleştirir; takviminize, mutfak yazıcınıza veya CRM'inize hazır kayıt düşer.</p>
+        </div>
+        <div class="bento-metric-row">
+          <div class="bento-metric">1,8 sn<span>Ortalama İlk Yanıt</span></div>
+          <div class="bento-metric">%94,6<span>Otonom Çözüm Oranı</span></div>
+          <div class="bento-metric">5 Dil<span>Anlık Otomatik Algılama</span></div>
+        </div>
+      </div>
+
+      <div class="bento-tile bento-span-5 spotlight-card">
+        <div>
+          <span class="bento-tag">SIFIR HALÜSİNASYON KİLİDİ</span>
+          <h3 style="margin-top:12px;">Onaylı fiyat ve stok dışına tek kelime çıkmaz.</h3>
+          <p style="margin-top:8px;">Deterministik bilgi kilidi ile yalnızca onayladığınız tarife, portföy ve kuralları kullanır; istisna veya özel indirim taleplerinde sohbeti anında yetkilinize aktarır.</p>
+        </div>
+        <div class="bento-metric-row">
+          <div class="bento-metric">%100<span>Veri Kaynaklı Yanıt</span></div>
+          <div class="bento-metric">0,4 sn<span>Tek Tıkla Devralma</span></div>
+        </div>
+      </div>
+
+      <div class="bento-tile bento-span-5 spotlight-card">
+        <div>
+          <span class="bento-tag">HUMAN-IN-THE-LOOP BARGE-IN</span>
+          <h3 style="margin-top:12px;">Kontrol her saniye sizin elinizde.</h3>
+          <p style="margin-top:8px;">Canlı müşteri yönetim panelinden dilediğiniz an yapay zekayı tek tıkla susturup görüşmeyi bizzat devralabilir, işiniz bitince otopilotu yeniden açabilirsiniz.</p>
+        </div>
+        <div class="bento-metric-row">
+          <div class="bento-metric">Tek Tık<span>Canlı Sohbet &amp; Sesli Devir</span></div>
+        </div>
+      </div>
+
+      <div class="bento-tile bento-span-7 spotlight-card">
+        <div>
+          <span class="bento-tag">CLOUDFLARE GLOBAL EDGE · KVKK</span>
+          <h3 style="margin-top:12px;">Kurumsal hız, şube izolasyonu ve %0 satış komisyonu.</h3>
+          <p style="margin-top:8px;">Cloudflare Edge + D1 altyapısı üzerinde her işletme kendi izole veri alanında çalışır. Platform komisyonu veya kredi aşımı sürprizi olmadan 14 gün ücretsiz pilotla başlarsınız.</p>
+        </div>
+        <div class="bento-metric-row">
+          <div class="bento-metric">%99,98<span>Edge Erişilebilirlik</span></div>
+          <div class="bento-metric">%0<span>Satış Komisyonu</span></div>
+          <div class="bento-metric">3–7 Gün<span>Anahtar Teslim Kurulum</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
