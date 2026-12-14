@@ -1,0 +1,12 @@
+# Kirik veya kisaltilmis demo linkleri icin sunucu tarafli 301 yonlendirmeleri
+/randevu.htm /randevu 301
+/randevu.html. /randevu 301
+/otel.htm /otel 301
+/emlak.htm /emlak 301
+/eticaret.htm /eticaret 301
+/panel.htm /panel 301
+/tanitim.htm /tanitim 301
+/kayip-testi.htm /kayip-testi 301
+/karsilastirma.htm /karsilastirma 301
+/insaat.htm /insaat 301
+/ofis.htm /ofis 301
