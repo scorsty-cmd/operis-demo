@@ -282,17 +282,20 @@ button, input, textarea, select { font-family: inherit; }
 </head>
 <body>
 
-<!-- LOGIN VIEW -->
+<!-- LOGIN / REGISTER VIEW -->
 <div class="login-wrap" id="loginView">
   <div class="login-card">
     <a class="brand" href="index.html">
       <img src="assets/operis_emblem_light.png" alt="Operis AI">
       operis<span>AI</span>
     </a>
-    <h1>Operis AI Uygulaması</h1>
-    <p>WhatsApp &amp; Instagram hesaplarınızı tek tıkla bağlayın, 7/24 AI asistanınızı, otomasyonlarınızı ve sıcak müşterilerinizi tek ekrandan yönetin.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--surface-2); padding:4px; border-radius:12px; margin:16px 0 14px;">
+      <button type="button" class="btn btn-sm btn-primary" id="tabLoginBtn" onclick="switchAuthTab('login')">Giriş Yap</button>
+      <button type="button" class="btn btn-sm" id="tabRegBtn" style="border:none; background:transparent;" onclick="switchAuthTab('register')">14 Gün Ücretsiz Başla</button>
+    </div>
     <div class="err-box" id="loginErr"></div>
-    <form onsubmit="handleLogin(event)">
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="field">
         <label>Kurumsal E-Posta</label>
         <input id="loginEmail" type="email" placeholder="ornek@isletmeniz.com" required>
@@ -303,6 +306,26 @@ button, input, textarea, select { font-family: inherit; }
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;" id="loginBtn">Uygulamaya Giriş Yap →</button>
     </form>
+
+    <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+      <div class="field"><label>İşletme Adı</label><input id="regName" type="text" placeholder="Örn: Nova Dental Klinik" required></div>
+      <div class="field">
+        <label>Sektör</label>
+        <select id="regSector">
+          <option value="genel">Genel / Hizmet</option>
+          <option value="otel">Otel &amp; Turizm</option>
+          <option value="dis">Diş / Sağlık Kliniği</option>
+          <option value="eticaret">E-Ticaret / Mağaza</option>
+          <option value="emlak">Gayrimenkul / İnşaat</option>
+          <option value="restoran">Restoran / Kafe</option>
+          <option value="veteriner">Veteriner</option>
+        </select>
+      </div>
+      <div class="field"><label>Kurumsal E-Posta</label><input id="regEmail" type="email" placeholder="info@isletmeniz.com" required></div>
+      <div class="field"><label>Şifre (en az 6 karakter)</label><input id="regPass" type="password" minlength="6" placeholder="••••••••" required></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;" id="regBtn">Ücretsiz Hesabı Oluştur →</button>
+    </form>
+
     <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
       <a href="panel.html" style="color:var(--accent); font-weight:600; text-decoration:none;">Önizleme Turu</a>
       <a href="index.html" style="color:var(--muted); text-decoration:none;">← operisai.com.tr</a>
@@ -340,6 +363,7 @@ button, input, textarea, select { font-family: inherit; }
         <button type="button" class="nav-btn" data-view="studio" onclick="showView('studio')"><span>🧠 AI Stüdyo &amp; Bilgi</span><span class="cnt" id="cntKb">0</span></button>
         <button type="button" class="nav-btn" data-view="automations" onclick="showView('automations')"><span>⚡ Otomasyonlar</span><span class="cnt" id="cntAuto">0</span></button>
         <button type="button" class="nav-btn" data-view="crm" onclick="showView('crm')"><span>👥 CRM &amp; Randevu</span><span class="cnt" id="cntLeads">0</span></button>
+        <button type="button" class="nav-btn" data-view="account" onclick="showView('account')"><span>🔔 Bildirim &amp; Güvenlik</span></button>
         <button type="button" class="nav-btn" id="adminNavBtn" style="display:none;" data-view="admin" onclick="showView('admin')"><span>🏢 Müşteriler (Admin)</span></button>
       </div>
       <div style="font-size:11.5px; color:var(--muted); padding:8px 10px; background:var(--bg); border-radius:12px;">
@@ -418,6 +442,7 @@ button, input, textarea, select { font-family: inherit; }
               <button type="button" class="pill-btn active" onclick="setChannelFilter('all', this)">Tümü</button>
               <button type="button" class="pill-btn" onclick="setChannelFilter('whatsapp', this)">WhatsApp</button>
               <button type="button" class="pill-btn" onclick="setChannelFilter('instagram', this)">Instagram</button>
+              <button type="button" class="pill-btn" onclick="setChannelFilter('web', this)">Web Chat</button>
             </div>
             <div class="conv-list" id="convList">
               <div class="pad" style="font-size:13px; color:var(--muted);">Sohbetler yükleniyor...</div>
@@ -448,10 +473,14 @@ button, input, textarea, select { font-family: inherit; }
 
       <!-- VIEW 3: CHANNELS (WHATSAPP & INSTAGRAM CONNECT) -->
       <section class="view" id="view-channels">
-        <div style="margin-bottom:14px;">
-          <h2 style="font-family:'Inter Tight',sans-serif; font-size:20px;">🔌 Kanallar &amp; Hesap Bağlama Merkezi</h2>
-          <p style="font-size:13px; color:var(--muted); margin-top:3px;">WhatsApp Business ve Instagram İşletme hesaplarınızı tek tıkla Meta üzerinden veya API bilgileriyle doğrudan Operis AI’a bağlayın.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-family:'Inter Tight',sans-serif; font-size:20px;">🔌 Kanallar &amp; Hesap Bağlama Merkezi</h2>
+            <p style="font-size:13px; color:var(--muted); margin-top:3px;">WhatsApp Business ve Instagram İşletme hesaplarınızı tek tıkla Meta üzerinden veya API bilgileriyle doğrudan Operis AI’a bağlayın.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="healthCheckBtn" onclick="runChannelHealthCheck()">🩺 Token &amp; Hat Sağlığını Kontrol Et</button>
         </div>
+        <div id="healthBanner" style="display:none; margin-bottom:14px;" class="card pad"></div>
 
         <div class="grid-2" style="margin-bottom:16px;">
           <!-- WHATSAPP CARD -->
@@ -678,6 +707,43 @@ button, input, textarea, select { font-family: inherit; }
         </div>
       </section>
 
+      <!-- VIEW 6B: NOTIFICATIONS & SECURITY -->
+      <section class="view" id="view-account">
+        <div class="grid-2">
+          <div class="card pad">
+            <h2 class="card-title" style="margin-bottom:6px;">🔔 Anlık Bildirimler (PWA + Telegram)</h2>
+            <p style="font-size:12.6px; color:var(--muted); margin-bottom:14px;">Yeni sıcak müşteri veya Web/WhatsApp mesajı geldiğinde telefonunuza anlık bildirim alın.</p>
+            <div class="row-item" style="margin-bottom:14px;">
+              <div><strong>Tarayıcı / Telefon Push Bildirimi</strong><span id="pushStatusText">İzin durumu kontrol ediliyor...</span></div>
+              <button type="button" class="btn btn-sm btn-primary" onclick="enableBrowserNotifications()">İzin Ver</button>
+            </div>
+            <form onsubmit="saveNotificationSettings(event)">
+              <div class="field"><label>Telegram Bot Token (Opsiyonel)</label><input id="tgBotTokenIn" type="password" placeholder="123456:ABC-DEF..."></div>
+              <div class="field"><label>Telegram Chat ID</label><input id="tgChatIdIn" type="text" placeholder="Örn: 123456789"></div>
+              <div class="field" style="display:flex; align-items:center; gap:8px;">
+                <input id="tgNotifyNewIn" type="checkbox" style="width:auto;" checked>
+                <label for="tgNotifyNewIn" style="margin:0;">Yeni müşteri mesajlarında anlık bildirim gönder</label>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Bildirimleri Kaydet</button>
+                <button type="button" class="btn btn-sm" onclick="testNotification()">🔔 Test Bildirimi Gönder</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card pad">
+            <h2 class="card-title" style="margin-bottom:6px;">🔒 Şifre &amp; Hesap Güvenliği</h2>
+            <p style="font-size:12.6px; color:var(--muted); margin-bottom:14px;">Uygulama giriş şifrenizi istediğiniz zaman güvenli bir şifreyle güncelleyebilirsiniz.</p>
+            <form onsubmit="changePassword(event)">
+              <div class="field"><label>Mevcut Şifre</label><input id="curPassIn" type="password" required></div>
+              <div class="field"><label>Yeni Şifre (en az 6 karakter)</label><input id="newPassIn" type="password" minlength="6" required></div>
+              <div class="field"><label>Yeni Şifre (Tekrar)</label><input id="newPass2In" type="password" minlength="6" required></div>
+              <button type="submit" class="btn btn-primary btn-sm">Şifreyi Güncelle →</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <!-- VIEW 7: SUPER ADMIN -->
       <section class="view" id="view-admin">
         <div class="card pad" style="margin-bottom:16px;">
@@ -762,6 +828,7 @@ let studioHistory = [];
 let pollTimer = null;
 let deferredInstallPrompt = null;
 let fbSdkLoaded = false;
+let lastKnownMsgCount = null;
 
 // PWA Service Worker & Install Prompt
 if ("serviceWorker" in navigator) {
@@ -840,6 +907,47 @@ function ensureMetaSDK() {
   });
 }
 
+function switchAuthTab(mode) {
+  const isLogin = mode === "login";
+  document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+  document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
+  document.getElementById("loginErr").style.display = "none";
+  const bL = document.getElementById("tabLoginBtn");
+  const bR = document.getElementById("tabRegBtn");
+  bL.className = isLogin ? "btn btn-sm btn-primary" : "btn btn-sm";
+  bL.style.background = isLogin ? "" : "transparent"; bL.style.border = isLogin ? "" : "none";
+  bR.className = !isLogin ? "btn btn-sm btn-primary" : "btn btn-sm";
+  bR.style.background = !isLogin ? "" : "transparent"; bR.style.border = !isLogin ? "" : "none";
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const errBox = document.getElementById("loginErr");
+  errBox.style.display = "none";
+  const btn = document.getElementById("regBtn");
+  btn.textContent = "Hesap oluşturuluyor...";
+  try {
+    const data = await api("/api/register", {
+      method: "POST",
+      body: JSON.stringify({
+        name: document.getElementById("regName").value.trim(),
+        sector: document.getElementById("regSector").value,
+        email: document.getElementById("regEmail").value.trim(),
+        password: document.getElementById("regPass").value
+      })
+    });
+    authToken = data.token;
+    localStorage.setItem("operis_panel_token", authToken);
+    toast("14 günlük ücretsiz Operis AI hesabınız hazır!");
+    await bootApp();
+  } catch (err) {
+    errBox.textContent = err.message || "Kayıt başarısız";
+    errBox.style.display = "block";
+  } finally {
+    btn.textContent = "Ücretsiz Hesabı Oluştur →";
+  }
+}
+
 async function handleLogin(e) {
   e.preventDefault();
   const errBox = document.getElementById("loginErr");
@@ -912,6 +1020,15 @@ function applyMeData(me) {
   document.getElementById("setHours").value = me.tenant.working_hours || "7/24";
   document.getElementById("setPrompt").value = me.tenant.system_prompt || "";
   document.getElementById("setAiEnabled").checked = me.tenant.ai_enabled === 1;
+  if (document.getElementById("tgChatIdIn")) {
+    document.getElementById("tgChatIdIn").value = me.tenant.notify_telegram_chat_id || "";
+    document.getElementById("tgNotifyNewIn").checked = me.tenant.notify_on_new_msg !== 0;
+  }
+  updatePushStatusUI();
+  if (lastKnownMsgCount !== null && me.stats.messages > lastKnownMsgCount && "Notification" in window && Notification.permission === "granted") {
+    new Notification("Operis AI — Yeni Müşteri Mesajı", { body: `${me.tenant.name} hesabına yeni mesaj geldi.`, icon: "/assets/icon-192.png?v=2" });
+  }
+  lastKnownMsgCount = me.stats.messages;
   const aiSt = document.getElementById("dashAiStatus");
   aiSt.textContent = me.tenant.ai_enabled === 1 ? "AI AKTİF" : "AI DURAKLATILDI";
   aiSt.className = "badge " + (me.tenant.ai_enabled === 1 ? "ok" : "warn");
@@ -929,6 +1046,84 @@ async function refreshInboxSilent() {
     await loadConversations();
     if (activeConvId) await openConversation(activeConvId, true);
   } catch {}
+}
+
+async function runChannelHealthCheck() {
+  const btn = document.getElementById("healthCheckBtn");
+  const box = document.getElementById("healthBanner");
+  btn.textContent = "Kontrol ediliyor...";
+  try {
+    const h = await api("/api/channels/health");
+    const fmt = (st) => st === "ok" ? `<span class="badge ok">SAĞLIKLI</span>` : (st === "not_connected" ? `<span class="badge off">BAĞLI DEĞİL</span>` : `<span class="badge warn">KONTROL GEREKLİ</span>`);
+    box.style.display = "block";
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>🩺 Canlı Kanal &amp; Token Sağlık Raporu</strong>
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('healthBanner').style.display='none'">Kapat</button>
+      </div>
+      <div class="row-item"><div><strong>WhatsApp</strong><span>${escapeHtml(h.whatsapp.detail)}</span></div>${fmt(h.whatsapp.status)}</div>
+      <div class="row-item"><div><strong>Instagram</strong><span>${escapeHtml(h.instagram.detail)}</span></div>${fmt(h.instagram.status)}</div>
+      <div class="row-item" style="margin-bottom:0;"><div><strong>Web Chat Widget</strong><span>${escapeHtml(h.web_widget.detail)}</span></div>${fmt(h.web_widget.status)}</div>
+    `;
+    toast("Sağlık kontrolü tamamlandı!");
+  } catch (err) { toast("Hata: " + err.message); }
+  finally { btn.textContent = "🩺 Token & Hat Sağlığını Kontrol Et"; }
+}
+
+function updatePushStatusUI() {
+  const el = document.getElementById("pushStatusText");
+  if (!el) return;
+  if (!("Notification" in window)) { el.textContent = "Bu tarayıcı bildirim desteklemiyor"; return; }
+  el.textContent = Notification.permission === "granted" ? "Aktif — yeni mesajlarda anlık bildirim gelir" : (Notification.permission === "denied" ? "Tarayıcı ayarlarından engellenmiş" : "Henüz izin verilmedi");
+}
+
+async function enableBrowserNotifications() {
+  if (!("Notification" in window)) return toast("Bu cihazda tarayıcı bildirimi desteklenmiyor.");
+  const perm = await Notification.requestPermission();
+  updatePushStatusUI();
+  if (perm === "granted") {
+    toast("Anlık bildirimler açıldı!");
+    new Notification("Operis AI Bildirimleri Aktif", { body: "Artık yeni müşteri mesajlarında anlık uyarı alacaksınız.", icon: "/assets/icon-192.png?v=2" });
+  } else {
+    toast("Bildirim izni verilmedi.");
+  }
+}
+
+async function saveNotificationSettings(e) {
+  e.preventDefault();
+  await api("/api/notifications/settings", {
+    method: "POST",
+    body: JSON.stringify({
+      telegram_token: document.getElementById("tgBotTokenIn").value.trim(),
+      telegram_chat_id: document.getElementById("tgChatIdIn").value.trim(),
+      notify_on_new_msg: document.getElementById("tgNotifyNewIn").checked
+    })
+  });
+  document.getElementById("tgBotTokenIn").value = "";
+  toast("Bildirim ayarları kaydedildi!");
+}
+
+async function testNotification() {
+  try {
+    await api("/api/notifications/test", { method: "POST" });
+    toast("Test bildirimi Telegram’a gönderildi!");
+  } catch (err) { toast(err.message); }
+}
+
+async function changePassword(e) {
+  e.preventDefault();
+  const cur = document.getElementById("curPassIn").value;
+  const p1 = document.getElementById("newPassIn").value;
+  const p2 = document.getElementById("newPass2In").value;
+  if (p1 !== p2) return toast("Yeni şifreler eşleşmiyor!");
+  try {
+    await api("/api/change-password", {
+      method: "POST",
+      body: JSON.stringify({ current_password: cur, new_password: p1 })
+    });
+    e.target.reset();
+    toast("Şifreniz başarıyla güncellendi!");
+  } catch (err) { toast("Hata: " + err.message); }
 }
 
 // ===== CHANNELS =====
@@ -1105,7 +1300,7 @@ function renderConversations() {
       </div>
       <div class="conv-prev">${escapeHtml(c.last_message || "")}</div>
       <div>
-        <span class="tag ${c.channel === 'instagram' ? 'ig' : 'wa'}">${c.channel === 'instagram' ? 'IG' : 'WP'}</span>
+        <span class="tag ${c.channel === 'instagram' ? 'ig' : (c.channel === 'web' ? '' : 'wa')}">${c.channel === 'instagram' ? 'IG' : (c.channel === 'web' ? 'WEB' : 'WP')}</span>
         <span class="tag ${c.ai_paused ? 'paused' : 'ai'}">${c.ai_paused ? '👤 Devralındı' : '🤖 AI'}</span>
         ${c.tag ? `<span class="tag">${escapeHtml(c.tag)}</span>` : ""}
       </div>

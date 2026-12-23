@@ -1,5 +1,5 @@
-// Operis AI PWA Service Worker v3
-const CACHE_NAME = "operis-ai-app-v3";
+// Operis AI PWA Service Worker v4
+const CACHE_NAME = "operis-ai-app-v4";
 const APP_SHELL = [
   "/app.html",
   "/manifest.webmanifest",
