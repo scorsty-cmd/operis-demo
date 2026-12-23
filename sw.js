@@ -1,11 +1,11 @@
-// Operis AI PWA Service Worker v1
-const CACHE_NAME = "operis-ai-app-v1";
+// Operis AI PWA Service Worker v2
+const CACHE_NAME = "operis-ai-app-v2";
 const APP_SHELL = [
   "/app.html",
   "/manifest.webmanifest",
   "/assets/operis_emblem_light.png",
-  "/assets/operis_app_icon_1024.png",
-  "/assets/favicon.png"
+  "/assets/icon-192.png",
+  "/assets/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

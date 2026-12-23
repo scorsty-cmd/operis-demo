@@ -322,7 +322,7 @@ button, input, textarea, select { font-family: inherit; }
       <select id="tenantSwitcher" style="display:none; padding:6px 10px; border-radius:9px; border:1px solid var(--border-strong); font-size:12.3px; font-weight:600;" onchange="switchTenant(this.value)"></select>
     </div>
     <div class="top-right">
-      <button type="button" class="btn btn-sm btn-primary" id="installAppBtn" style="display:none;" onclick="installPWA()">📲 Uygulamayı Kur</button>
+      <button type="button" class="btn btn-sm btn-primary" id="installAppBtn" onclick="installPWA()">📲 Uygulamayı Kur</button>
       <span id="userBadge" style="font-size:12.2px; color:var(--muted); font-weight:600;"></span>
       <button type="button" class="btn btn-sm" onclick="refreshAll()">↻ Yenile</button>
       <button type="button" class="btn btn-sm btn-danger" onclick="logout()">Çıkış</button>
@@ -721,6 +721,32 @@ button, input, textarea, select { font-family: inherit; }
 
 <div class="toast" id="toast"></div>
 
+<!-- PWA KURULUM REHBERİ MODALI -->
+<div id="installModal" style="display:none; position:fixed; inset:0; z-index:200; background:rgba(11,18,32,0.55); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#FFFFFF; border-radius:20px; max-width:420px; width:100%; padding:24px; box-shadow:0 24px 60px rgba(0,0,0,0.28);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-family:'Inter Tight',sans-serif; font-size:18px;">📲 Operis AI’yı Uygulama Olarak Kur</h3>
+      <button type="button" class="btn btn-sm" onclick="document.getElementById('installModal').style.display='none'">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Cihazınıza göre aşağıdaki 2 adımı uygulayın, Operis AI ana ekranınıza uygulama ikonuyla kurulur:</p>
+    <div style="display:flex; flex-direction:column; gap:10px; font-size:12.8px;">
+      <div style="background:var(--bg); padding:11px 13px; border-radius:12px; border:1px solid var(--border);">
+        <strong>💻 Bilgisayar (Chrome / Edge):</strong><br>
+        Adres çubuğunun sağındaki <b>“Uygulamayı Yükle”</b> ikonuna (veya sağ üst <b>⋮ → Yayınla, kaydet ve paylaş → Operis AI’yı yükle</b>) tıklayın.
+      </div>
+      <div style="background:var(--bg); padding:11px 13px; border-radius:12px; border:1px solid var(--border);">
+        <strong>📱 Android (Chrome):</strong><br>
+        Sağ üstteki <b>⋮</b> menüsüne dokunun → <b>“Uygulamayı yükle”</b> veya <b>“Ana ekrana ekle”</b> seçin.
+      </div>
+      <div style="background:var(--bg); padding:11px 13px; border-radius:12px; border:1px solid var(--border);">
+        <strong>🍎 iPhone / iPad (Safari):</strong><br>
+        Alttaki <b>Paylaş (⬆️)</b> butonuna dokunun → <b>“Ana Ekrana Ekle”</b> → <b>Ekle</b>.
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="document.getElementById('installModal').style.display='none'">Tamam, Anladım</button>
+  </div>
+</div>
+
 <script>
 const API_BASE = "https://ai.operisai.com.tr";
 const META_APP_ID = "3147211445610282";
@@ -741,18 +767,33 @@ let fbSdkLoaded = false;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
+if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+  const b = document.getElementById("installAppBtn");
+  if (b) b.style.display = "none";
+}
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
   const btn = document.getElementById("installAppBtn");
   if (btn) btn.style.display = "inline-flex";
 });
-async function installPWA() {
-  if (!deferredInstallPrompt) return toast("Tarayıcı menüsünden 'Ana Ekrana Ekle' seçebilirsiniz.");
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
+window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
-  document.getElementById("installAppBtn").style.display = "none";
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "none";
+  toast("Operis AI uygulaması cihazınıza kuruldu!");
+});
+async function installPWA() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const res = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (res && res.outcome === "accepted") {
+      document.getElementById("installAppBtn").style.display = "none";
+    }
+    return;
+  }
+  document.getElementById("installModal").style.display = "flex";
 }
 
 function toast(msg) {
